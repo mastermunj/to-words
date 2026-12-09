@@ -509,14 +509,16 @@ export class ToWordsCore {
       throw new Error(`Invalid Number "${String(number)}"`);
     }
 
-    // Detect string inputs like "123.00" or "5.0" where the caller has explicitly expressed
-    // a zero fractional part. Number() coercion loses this info, so we capture it here.
+    // Detect amounts that should spell out a zero fractional unit even though the rounded
+    // amount is whole. `true` covers string inputs like "123.00" (Number() coercion loses the
+    // explicit zero fraction, so we capture it here); 'always' covers any whole amount.
     const forceZeroFractional =
-      !!mergedOptions.includeZeroFractional &&
-      typeof number === 'string' &&
       !mergedOptions.ignoreDecimal &&
-      /\.\d+$/.test(number.trim()) &&
-      Number(number.trim().split('.')[1]) === 0;
+      (mergedOptions.includeZeroFractional === 'always' ||
+        (!!mergedOptions.includeZeroFractional &&
+          typeof number === 'string' &&
+          /\.\d+$/.test(number.trim()) &&
+          Number(number.trim().split('.')[1]) === 0));
 
     let words: string[] = [];
     const localeOverride = this.resolveLocale(mergedOptions.formal);

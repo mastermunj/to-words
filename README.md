@@ -497,21 +497,21 @@ new ToWords({ localeCode: 'ja-JP' }).convert(100000000); // "一億"
 
 ### Converter options
 
-| Option                  | Type    | Default    | Description                                                                                                                                                        |
-| ----------------------- | ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `currency`              | boolean | `false`    | Convert as a currency amount, with the locale's currency                                                                                                           |
-| `currencyOptions`       | object  | —          | Replace the locale's currency (`name`, `plural`, `singular`, `symbol`, `precision`, `fractionalUnit`); see [Currency](#currency)                                   |
-| `ignoreDecimal`         | boolean | `false`    | Drop the fractional part                                                                                                                                           |
-| `ignoreZeroCurrency`    | boolean | `false`    | Skip a zero main amount ("Thirty Six Paise Only")                                                                                                                  |
-| `doNotAddOnly`          | boolean | `false`    | Omit the "Only" word in currency mode                                                                                                                              |
-| `includeZeroFractional` | boolean | `false`    | For string input like `"123.00"`, include "And Zero Paise"                                                                                                         |
-| `gender`                | string  | —          | `'masculine'` or `'feminine'`, in locales with gendered number words                                                                                               |
-| `useAnd`                | boolean | —          | Insert the locale's "and" before the last part ("One Hundred And Twenty Three"); default `true` for da-DK and nb-NO                                                |
-| `formal`                | boolean | —          | Formal/financial characters (zh-CN, zh-TW)                                                                                                                         |
-| `decimalStyle`          | string  | `'digit'`  | `'digit'` reads the digits after the point as a number; `'digit-by-digit'` reads each digit; `'fraction'` reads "Forty Five Hundredths"; see [Decimals](#decimals) |
-| `casing`                | string  | `'title'`  | `'title'`, `'lower'`, `'upper'`, `'natural'` or `'sentence'`; see [Letter Case & Hyphens](#letter-case--hyphens) (also for `toOrdinal`)                            |
-| `hyphenate`             | boolean | `false`    | Hyphenate English compounds ("Twenty-One"); no effect in other languages (also for `toOrdinal`)                                                                    |
-| `rangeMode`             | string  | `'strict'` | `'strict'` throws above the locale's verified range; `'compose'` composes larger numbers from smaller scale words                                                  |
+| Option                  | Type                  | Default    | Description                                                                                                                                                        |
+| ----------------------- | --------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `currency`              | boolean               | `false`    | Convert as a currency amount, with the locale's currency                                                                                                           |
+| `currencyOptions`       | object                | —          | Replace the locale's currency (`name`, `plural`, `singular`, `symbol`, `precision`, `fractionalUnit`); see [Currency](#currency)                                   |
+| `ignoreDecimal`         | boolean               | `false`    | Drop the fractional part                                                                                                                                           |
+| `ignoreZeroCurrency`    | boolean               | `false`    | Skip a zero main amount ("Thirty Six Paise Only")                                                                                                                  |
+| `doNotAddOnly`          | boolean               | `false`    | Omit the "Only" word in currency mode                                                                                                                              |
+| `includeZeroFractional` | boolean \| `'always'` | `false`    | `true`: for string input like `"123.00"`, include "And Zero Paise"; `'always'`: include it for any whole amount (incl. zero) after rounding                        |
+| `gender`                | string                | —          | `'masculine'` or `'feminine'`, in locales with gendered number words                                                                                               |
+| `useAnd`                | boolean               | —          | Insert the locale's "and" before the last part ("One Hundred And Twenty Three"); default `true` for da-DK and nb-NO                                                |
+| `formal`                | boolean               | —          | Formal/financial characters (zh-CN, zh-TW)                                                                                                                         |
+| `decimalStyle`          | string                | `'digit'`  | `'digit'` reads the digits after the point as a number; `'digit-by-digit'` reads each digit; `'fraction'` reads "Forty Five Hundredths"; see [Decimals](#decimals) |
+| `casing`                | string                | `'title'`  | `'title'`, `'lower'`, `'upper'`, `'natural'` or `'sentence'`; see [Letter Case & Hyphens](#letter-case--hyphens) (also for `toOrdinal`)                            |
+| `hyphenate`             | boolean               | `false`    | Hyphenate English compounds ("Twenty-One"); no effect in other languages (also for `toOrdinal`)                                                                    |
+| `rangeMode`             | string                | `'strict'` | `'strict'` throws above the locale's verified range; `'compose'` composes larger numbers from smaller scale words                                                  |
 
 Option objects, `LOCALES` and the default option objects are frozen or copied when used, so changing them later has no effect on an instance. The [API reference](https://mastermunj.github.io/to-words/guide/api-reference) on the docs site also covers `setLocaleDetector()`, the utility methods and locale inspection.
 
