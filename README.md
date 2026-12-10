@@ -172,7 +172,15 @@ tw.convert(0.36, { currency: true, ignoreZeroCurrency: true });
 // Show a zero fractional part (string input keeps the .00)
 tw.convert('452.00', { currency: true, includeZeroFractional: true });
 // "Four Hundred Fifty Two Rupees And Zero Paise Only"
+
+// Show a zero fractional part when the amount is whole after rounding
+tw.convert(452, { currency: true, includeZeroFractional: 'always' });
+// "Four Hundred Fifty Two Rupees And Zero Paise Only"
 ```
+
+`'always'` applies when the currency has a named fractional unit and the locale uses a separate unit for the fractional amount. Persian (`fa-IR`) keeps its positional currency wording. The default currencies for Korean (`ko-KR`) and Lao (`lo-LA`) have no configured fractional unit name.
+
+`ignoreDecimal: true` suppresses the fractional unit. With `ignoreZeroCurrency: true`, an amount that rounds to zero returns an empty string even when `includeZeroFractional` is set to `'always'`.
 
 `toCurrency(n, options)` is shorthand for `toWords(n, { currency: true, ...options })`.
 
@@ -504,7 +512,7 @@ new ToWords({ localeCode: 'ja-JP' }).convert(100000000); // "一億"
 | `ignoreDecimal`         | boolean               | `false`    | Drop the fractional part                                                                                                                                           |
 | `ignoreZeroCurrency`    | boolean               | `false`    | Skip a zero main amount ("Thirty Six Paise Only")                                                                                                                  |
 | `doNotAddOnly`          | boolean               | `false`    | Omit the "Only" word in currency mode                                                                                                                              |
-| `includeZeroFractional` | boolean \| `'always'` | `false`    | `true`: for string input like `"123.00"`, include "And Zero Paise"; `'always'`: include it for any whole amount (incl. zero) after rounding                        |
+| `includeZeroFractional` | boolean \| `'always'` | `false`    | Include a zero fractional unit for an explicit zero fraction in a string (`true`) or for whole amounts after rounding (`'always'`). See [Currency](#currency)      |
 | `gender`                | string                | —          | `'masculine'` or `'feminine'`, in locales with gendered number words                                                                                               |
 | `useAnd`                | boolean               | —          | Insert the locale's "and" before the last part ("One Hundred And Twenty Three"); default `true` for da-DK and nb-NO                                                |
 | `formal`                | boolean               | —          | Formal/financial characters (zh-CN, zh-TW)                                                                                                                         |
