@@ -130,6 +130,7 @@ export default class Locale implements LocaleInterface {
     currencyScaleConnector: { word: 'De', minScale: 1000000, elidedWord: "D'" },
     // Only the last word turns ordinal; in compounds 1–4 are unè, dosè, tresè, quatrè (vint-i-unè; GIEC).
     ordinalComposition: 'last-token',
+    ordinalGenderOnLastTokenOnly: true,
     // Feminine: -è → -ena (vint-i-dosena; IEC, Gramàtica bàsica 18.5), the others take -a.
     ordinalGenderSuffixMapping: { masculine: 'è', feminine: 'ena' },
     ordinalWordsMapping: [

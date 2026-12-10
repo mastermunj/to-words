@@ -280,6 +280,21 @@ describe('1e ordinal composition', () => {
   ])('fr last-token %i → %s', (input, expected) => {
     expect(french.toOrdinal(input)).toBe(expected);
   });
+
+  test('custom last-token ordinals keep gendered cardinal words and explicit compound forms by default', () => {
+    const custom = variant(EnUs, (base) => ({
+      ordinalComposition: 'last-token',
+      numberWordsMapping: base.numberWordsMapping.map((entry) =>
+        entry.number === 20 ? { ...entry, feminineValue: 'Feminine Twenty' } : entry,
+      ),
+      ordinalWordsMapping: base.ordinalWordsMapping!.map((entry) =>
+        entry.number === 1 ? { ...entry, compoundValue: 'Compound First' } : entry,
+      ),
+      ordinalGenderSuffixMapping: { masculine: 'First', feminine: 'Feminine First' },
+    }));
+
+    expect(custom.toOrdinal(21, { gender: 'feminine' })).toBe('Feminine Twenty Compound First');
+  });
 });
 
 describe('1f currency phrasing', () => {

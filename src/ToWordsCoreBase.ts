@@ -823,9 +823,10 @@ export class ToWordsCore {
       }
     }
 
-    // last-token: only the last word is ordinal and takes the gender; the words before it stay in
-    // their base form (ca 222nd, feminine → Dos-Cents Vint-I-Dosena).
-    const cardinalGender = localeConfig.ordinalComposition === 'last-token' ? undefined : options.gender;
+    const cardinalGender =
+      localeConfig.ordinalComposition === 'last-token' && localeConfig.ordinalGenderOnLastTokenOnly
+        ? undefined
+        : options.gender;
     const cardinalWords = this.convertInternal(number, true, undefined, localeInstance, cardinalGender);
 
     // cardinal: past the ordinal words the ordinal is the masculine cardinal (he 21st → עשרים ואחד),
@@ -1093,13 +1094,14 @@ export class ToWordsCore {
     gender: OrdinalOptions['gender'],
     localeInstance: InstanceType<ConstructorOf<LocaleInterface>>,
   ): string[] | undefined {
+    const config = localeInstance.config;
     const cache = this.getLocaleCache(localeInstance);
     // Always matches: an optional head ending in a space or hyphen, then the last token.
     const [, head = '', token] = /^(.*[\s-])?([^\s-]*)$/su.exec(cardinalWords[cardinalWords.length - 1])!;
     // ordinalLastTokenForms: the ordinal form of the last word itself (ro Sute → Sutelea, Unu → Unulea).
-    const tokenForm = localeInstance.config.ordinalLastTokenForms?.[token];
+    const tokenForm = config.ordinalLastTokenForms?.[token];
     if (tokenForm !== undefined) {
-      const prefix = localeInstance.config.ordinalCompoundPrefix;
+      const prefix = config.ordinalCompoundPrefix;
       const formed = [...cardinalWords.slice(0, -1), head + tokenForm];
       return prefix ? [prefix, ...formed] : formed;
     }
@@ -1109,11 +1111,15 @@ export class ToWordsCore {
     if (!entry) {
       return undefined;
     }
-    const ordinal = this.resolveOrdinalValue(
-      tokenNumber !== number && entry.compoundValue ? { number: entry.number, value: entry.compoundValue } : entry,
-      gender,
-      localeInstance.config,
-    );
+    const compoundValue = tokenNumber === number ? undefined : entry.compoundValue;
+    const ordinal =
+      compoundValue && !config.ordinalGenderOnLastTokenOnly
+        ? compoundValue
+        : this.resolveOrdinalValue(
+            compoundValue ? { number: entry.number, value: compoundValue } : entry,
+            gender,
+            config,
+          );
     return [...cardinalWords.slice(0, -1), head + ordinal];
   }
 
