@@ -366,6 +366,8 @@ export type LocaleConfig = {
     | 'fused-prefix'
     | 'cardinal'
     | 'remainder-first';
+  /** With `ordinalComposition: 'last-token'`, use base cardinal words and inflect the final ordinal, including compound forms. */
+  ordinalGenderOnLastTokenOnly?: boolean;
   /**
    * With `ordinalComposition: 'remainder-first'`: `word` precedes each larger group, `definitePrefix`
    * is written onto the group's first word, and `afterForms` replaces that word after `word`
