@@ -58,7 +58,7 @@ function getFaqHead(pageFaq: unknown) {
 export default defineConfig({
   title: 'to-words',
   description:
-    'Convert numbers to words in 137 locales — JavaScript, TypeScript, ESM/CJS/UMD, BigInt, currency, ordinal.',
+    'Convert numbers to words in 138 locales — JavaScript, TypeScript, ESM/CJS/UMD, BigInt, currency, ordinal.',
   base: '/to-words/',
   lang: 'en-US',
   cleanUrls: true,
@@ -86,7 +86,7 @@ export default defineConfig({
       {
         property: 'og:description',
         content:
-          'Convert numbers to words in 137 locales — JavaScript, TypeScript, ESM/CJS/UMD, BigInt, currency, ordinal.',
+          'Convert numbers to words in 138 locales — JavaScript, TypeScript, ESM/CJS/UMD, BigInt, currency, ordinal.',
       },
     ],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
@@ -112,13 +112,14 @@ export default defineConfig({
       {
         text: 'Locales',
         items: [
-          { text: 'Browse All 137 Locales', link: '/locales/' },
+          { text: 'Browse All 138 Locales', link: '/locales/' },
           { text: 'Afrikaans', link: '/locales/afrikaans' },
           { text: 'Albanian', link: '/locales/albanian' },
           { text: 'Amharic', link: '/locales/amharic' },
           { text: 'Arabic (9 locales)', link: '/locales/arabic' },
           { text: 'Assamese', link: '/locales/assamese' },
           { text: 'Azerbaijani', link: '/locales/azerbaijani' },
+          { text: 'Basque', link: '/locales/basque' },
           { text: 'Belarusian', link: '/locales/belarusian' },
           { text: 'Bengali (2 locales)', link: '/locales/bengali' },
           { text: 'Bulgarian', link: '/locales/bulgarian' },
@@ -225,7 +226,7 @@ export default defineConfig({
       '/locales/': [
         {
           text: 'Locale Directory',
-          items: [{ text: 'Browse All 137 Locales', link: '/locales/' }],
+          items: [{ text: 'Browse All 138 Locales', link: '/locales/' }],
         },
         {
           text: 'Language Guides',
@@ -236,6 +237,7 @@ export default defineConfig({
             { text: 'Arabic', link: '/locales/arabic' },
             { text: 'Assamese', link: '/locales/assamese' },
             { text: 'Azerbaijani', link: '/locales/azerbaijani' },
+            { text: 'Basque', link: '/locales/basque' },
             { text: 'Belarusian', link: '/locales/belarusian' },
             { text: 'Bengali', link: '/locales/bengali' },
             { text: 'Bulgarian', link: '/locales/bulgarian' },

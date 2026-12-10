@@ -1,17 +1,17 @@
 ---
-title: All 137 Locales — Number to Words | to-words
-description: Complete list of all 137 language and regional locales supported by to-words. Arabic, Chinese, Devanagari, Latin, CJK, Cyrillic scripts and more.
+title: All 138 Locales — Number to Words | to-words
+description: Complete list of all 138 language and regional locales supported by to-words. Arabic, Chinese, Devanagari, Latin, CJK, Cyrillic scripts and more.
 head:
   - - meta
     - name: keywords
-      content: number to words supported locales, number to words 137 languages, to-words all locales list
+      content: number to words supported locales, number to words 138 languages, to-words all locales list
 ---
 
 <script setup>
 import LocaleDirectory from '../.vitepress/components/LocaleDirectory.vue'
 </script>
 
-# All 137 Supported Locales
+# All 138 Supported Locales
 
 Use this directory when you need the exact locale code, currency setup, or feature coverage before wiring `to-words` into a real product. The table below is generated from the library's source locale registry, so it stays aligned with the package rather than drifting from it.
 
@@ -34,6 +34,7 @@ These are dedicated language guides covering every supported language. Each guid
 | Arabic                | [arabic](/locales/arabic)           | ar-AE, ar-DZ, ar-EG, ar-IQ, ar-LB, ar-MA, ar-SA, ar-SD, ar-YE                                                                                                                                                           |
 | Assamese              | [assamese](/locales/assamese)       | as-IN                                                                                                                                                                                                                   |
 | Azerbaijani           | [azerbaijani](/locales/azerbaijani) | az-AZ                                                                                                                                                                                                                   |
+| Basque                | [basque](/locales/basque)           | eu-ES                                                                                                                                                                                                                   |
 | Belarusian            | [belarusian](/locales/belarusian)   | be-BY                                                                                                                                                                                                                   |
 | Bengali               | [bengali](/locales/bengali)         | bn-BD, bn-IN                                                                                                                                                                                                            |
 | Bulgarian             | [bulgarian](/locales/bulgarian)     | bg-BG                                                                                                                                                                                                                   |

@@ -346,6 +346,12 @@ export type LocaleConfig = {
    */
   andBeforeLastComponent?: boolean;
   /**
+   * With `andBeforeLastComponent`: a number below 100 is one component, its tens and units joined
+   * without `texts.and` (eu Hogeita Bost), so the conjunction precedes it whole (Berrehun Eta Hogeita
+   * Bost, Bi Mila Eta Hogeita Sei).
+   */
+  tensAndUnitsAsOneComponent?: boolean;
+  /**
    * Default for the `useAnd` option when the caller passes none, for languages whose written norm
    * includes the connector (da 120 → Hundrede Og Tyve, nb 1005 → Tusen Og Fem). `useAnd: false` opts out.
    */

@@ -63,6 +63,7 @@ import esMx from './es-MX.js';
 import esPe from './es-PE.js';
 import esUs from './es-US.js';
 import etEE from './et-EE.js';
+import euES from './eu-ES.js';
 import faIr from './fa-IR.js';
 import fiFi from './fi-FI.js';
 import frBe from './fr-BE.js';
@@ -203,6 +204,7 @@ const LOCALES: Readonly<Record<string, ConstructorOf<LocaleInterface>>> = Object
   'es-PE': esPe,
   'es-US': esUs,
   'et-EE': etEE,
+  'eu-ES': euES,
   'fa-IR': faIr,
   'fi-FI': fiFi,
   'fil-PH': filPh,

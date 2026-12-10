@@ -102,7 +102,7 @@
 
     <!-- Stats bar -->
     <div class="demo-stats-bar">
-      <span class="demo-stat">🌍 137 Locales</span>
+      <span class="demo-stat">🌍 138 Locales</span>
       <span class="demo-stat">⚡ 4M+ ops/sec</span>
       <span class="demo-stat">📦 ~3 KB gzip</span>
       <span class="demo-stat">🔷 TypeScript</span>
@@ -217,6 +217,7 @@ const LOCALES: Locale[] = [
   { code: 'es-US', language: 'Spanish', country: 'USA', flag: '🇺🇸' },
   { code: 'es-VE', language: 'Spanish', country: 'Venezuela', flag: '🇻🇪' },
   { code: 'et-EE', language: 'Estonian', country: 'Estonia', flag: '🇪🇪' },
+  { code: 'eu-ES', language: 'Basque', country: 'Spain', flag: '🇪🇸' },
   { code: 'fa-IR', language: 'Persian', country: 'Iran', flag: '🇮🇷' },
   { code: 'fi-FI', language: 'Finnish', country: 'Finland', flag: '🇫🇮' },
   { code: 'fil-PH', language: 'Filipino', country: 'Philippines', flag: '🇵🇭' },
