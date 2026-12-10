@@ -39,7 +39,7 @@ tw.convert('452.00', { currency: true, includeZeroFractional: true });
 - `doNotAddOnly` removes the trailing `Only`
 - `ignoreDecimal` drops the fractional unit entirely
 - `ignoreZeroCurrency` is useful for values like `0.36`
-- `includeZeroFractional` only works reliably with string input because `123.00` loses precision as a JavaScript `number`
+- `includeZeroFractional: true` only works reliably with string input because `123.00` loses precision as a JavaScript `number`; `includeZeroFractional: 'always'` instead spells out the zero fractional unit for any amount that is whole after rounding (including zero), whatever the input type
 
 ## Custom Currency
 

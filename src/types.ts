@@ -71,7 +71,9 @@ export type ConverterOptions = OutputStyleOptions & {
   ignoreDecimal?: boolean;
   ignoreZeroCurrency?: boolean;
   doNotAddOnly?: boolean; // applicable only when currency = true
-  includeZeroFractional?: boolean; // applicable only when currency = true — when input is a string like "123.00", includes "And Zero <unit>" instead of omitting it
+  // true: string inputs with an explicit zero fraction ("123.00") only.
+  // 'always': any amount that is whole after precision rounding, incl. zero.
+  includeZeroFractional?: boolean | 'always';
   currencyOptions?: CurrencyOptions; // applicable only when currency = true, overwrites options from locales
   gender?: 'masculine' | 'feminine';
   useAnd?: boolean;
