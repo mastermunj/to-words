@@ -56,14 +56,12 @@ export default class Locale implements LocaleInterface {
       { number: 1000000000000, value: 'Bilió' },
       { number: 1000000, value: 'Milió' },
       { number: 1000, value: 'Mil' },
-      { number: 900, value: 'Nou-Cents', feminineValue: 'Nou-Centes' },
-      { number: 800, value: 'Vuit-Cents', feminineValue: 'Vuit-Centes' },
-      { number: 700, value: 'Set-Cents', feminineValue: 'Set-Centes' },
-      { number: 600, value: 'Sis-Cents', feminineValue: 'Sis-Centes' },
-      { number: 500, value: 'Cinc-Cents', feminineValue: 'Cinc-Centes' },
-      { number: 400, value: 'Quatre-Cents', feminineValue: 'Quatre-Centes' },
-      { number: 300, value: 'Tres-Cents', feminineValue: 'Tres-Centes' },
-      { number: 200, value: 'Dos-Cents', feminineValue: 'Dues-Centes' },
+      // 900 … 200
+      ...UNITS.slice(0, -1).map(([unit, value, feminineValue = value]) => ({
+        number: unit * 100,
+        value: `${value}-Cents`,
+        feminineValue: `${feminineValue}-Centes`,
+      })),
       { number: 100, value: 'Cent' },
       ...tensWithUnits(90, 'Noranta'),
       ...tensWithUnits(80, 'Vuitanta'),
@@ -132,19 +130,19 @@ export default class Locale implements LocaleInterface {
     currencyScaleConnector: { word: 'De', minScale: 1000000, elidedWord: "D'" },
     // Only the last word turns ordinal; in compounds 1–4 are unè, dosè, tresè, quatrè (vint-i-unè; GIEC).
     ordinalComposition: 'last-token',
+    // Feminine: -è → -ena (vint-i-dosena; IEC, Gramàtica bàsica 18.5), the others take -a.
+    ordinalGenderSuffixMapping: { masculine: 'è', feminine: 'ena' },
     ordinalWordsMapping: [
-      { number: 1000000000000, value: 'Bilionèsim' },
-      { number: 1000000, value: 'Milionèsim' },
-      { number: 1000, value: 'Mil·lèsim' },
-      { number: 900, value: 'Nou-Centèsim' },
-      { number: 800, value: 'Vuit-Centèsim' },
-      { number: 700, value: 'Set-Centèsim' },
-      { number: 600, value: 'Sis-Centèsim' },
-      { number: 500, value: 'Cinc-Centèsim' },
-      { number: 400, value: 'Quatre-Centèsim' },
-      { number: 300, value: 'Tres-Centèsim' },
-      { number: 200, value: 'Dos-Centèsim' },
-      { number: 100, value: 'Centèsim' },
+      { number: 1000000000000, value: 'Bilionèsim', feminineValue: 'Bilionèsima' },
+      { number: 1000000, value: 'Milionèsim', feminineValue: 'Milionèsima' },
+      { number: 1000, value: 'Mil·lèsim', feminineValue: 'Mil·lèsima' },
+      // 900 … 200
+      ...UNITS.slice(0, -1).map(([unit, value]) => ({
+        number: unit * 100,
+        value: `${value}-Centèsim`,
+        feminineValue: `${value}-Centèsima`,
+      })),
+      { number: 100, value: 'Centèsim', feminineValue: 'Centèsima' },
       { number: 90, value: 'Norantè' },
       { number: 80, value: 'Vuitantè' },
       { number: 70, value: 'Setantè' },
@@ -168,10 +166,10 @@ export default class Locale implements LocaleInterface {
       { number: 7, value: 'Setè' },
       { number: 6, value: 'Sisè' },
       { number: 5, value: 'Cinquè' },
-      { number: 4, value: 'Quart', compoundValue: 'Quatrè' },
-      { number: 3, value: 'Tercer', compoundValue: 'Tresè' },
-      { number: 2, value: 'Segon', compoundValue: 'Dosè' },
-      { number: 1, value: 'Primer', compoundValue: 'Unè' },
+      { number: 4, value: 'Quart', feminineValue: 'Quarta', compoundValue: 'Quatrè' },
+      { number: 3, value: 'Tercer', feminineValue: 'Tercera', compoundValue: 'Tresè' },
+      { number: 2, value: 'Segon', feminineValue: 'Segona', compoundValue: 'Dosè' },
+      { number: 1, value: 'Primer', feminineValue: 'Primera', compoundValue: 'Unè' },
       { number: 0, value: 'Zero' },
     ],
     fractionDenominatorMapping: {
@@ -223,8 +221,5 @@ export function toOrdinal(number: NumberInput, options?: OrdinalOptions): string
  * Shorthand for toWords(number, { currency: true, ...options }).
  */
 export function toCurrency(number: NumberInput, options?: ConverterOptions): string {
-  return (instance ??= new ToWords()).convert(number, {
-    ...options,
-    currency: true,
-  });
+  return (instance ??= new ToWords()).convert(number, { ...options, currency: true });
 }

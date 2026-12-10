@@ -297,6 +297,40 @@ describe('Test Ordinals', () => {
   });
 });
 
+// CLDR ca spellout-ordinal-feminine: only the last word is ordinal, the words before it stay masculine.
+const testFeminineOrdinals: [number, string][] = [
+  [0, 'Zero'],
+  [1, 'Primera'],
+  [2, 'Segona'],
+  [3, 'Tercera'],
+  [4, 'Quarta'],
+  [5, 'Cinquena'],
+  [10, 'Desena'],
+  [20, 'Vintena'],
+  [21, 'Vint-I-Unena'],
+  [22, 'Vint-I-Dosena'],
+  [23, 'Vint-I-Tresena'],
+  [24, 'Vint-I-Quatrena'],
+  [31, 'Trenta-Unena'],
+  [32, 'Trenta-Dosena'],
+  [40, 'Quarantena'],
+  [99, 'Noranta-Novena'],
+  [100, 'Centèsima'],
+  [101, 'Cent Unena'],
+  [122, 'Cent Vint-I-Dosena'],
+  [200, 'Dos-Centèsima'],
+  [222, 'Dos-Cents Vint-I-Dosena'],
+  [900, 'Nou-Centèsima'],
+  [1000, 'Mil·lèsima'],
+  [1002, 'Mil Dosena'],
+];
+
+describe("Test Ordinals with { gender: 'feminine' }", () => {
+  test.concurrent.each(testFeminineOrdinals)('toOrdinal %d => %s', (input, expected) => {
+    expect(toWords.toOrdinal(input, { gender: 'feminine' })).toBe(expected);
+  });
+});
+
 describe('Test Ordinal Error Cases', () => {
   test('should throw error for negative numbers', () => {
     expect(() => toWords.toOrdinal(-1)).toThrow('Ordinal numbers must be non-negative integers');

@@ -389,6 +389,14 @@ describe('Test Ordinal Numbers', () => {
   test.concurrent.each(testOrdinalNumbers)('toOrdinal %d => %s', (input, expected) => {
     expect(toWords.toOrdinal(input as number)).toBe(expected);
   });
+
+  // Was Douăzeci Și Primul and O Sută Al Doisprezecelea.
+  test.concurrent.each([
+    [21, 'Al Douăzeci Și Unulea'],
+    [112, 'Al O Sută Doisprezecelea'],
+  ])("toOrdinal %d with gender 'feminine' => %s", (input, expected) => {
+    expect(toWords.toOrdinal(input, { gender: 'feminine' })).toBe(expected);
+  });
 });
 
 describe('Test Ordinal Error Cases', () => {
