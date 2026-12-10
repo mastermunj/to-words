@@ -823,7 +823,10 @@ export class ToWordsCore {
       }
     }
 
-    const cardinalWords = this.convertInternal(number, true, undefined, localeInstance, options.gender);
+    // last-token: only the last word is ordinal and takes the gender; the words before it stay in
+    // their base form (ca 222nd, feminine → Dos-Cents Vint-I-Dosena).
+    const cardinalGender = localeConfig.ordinalComposition === 'last-token' ? undefined : options.gender;
+    const cardinalWords = this.convertInternal(number, true, undefined, localeInstance, cardinalGender);
 
     // cardinal: past the ordinal words the ordinal is the masculine cardinal (he 21st → עשרים ואחד),
     // with `ordinalPrefix` written onto its first word when set (he definite ה: העשרים ואחד).
@@ -1106,10 +1109,11 @@ export class ToWordsCore {
     if (!entry) {
       return undefined;
     }
-    const ordinal =
-      tokenNumber !== number && entry.compoundValue
-        ? entry.compoundValue
-        : this.resolveOrdinalValue(entry, gender, localeInstance.config);
+    const ordinal = this.resolveOrdinalValue(
+      tokenNumber !== number && entry.compoundValue ? { number: entry.number, value: entry.compoundValue } : entry,
+      gender,
+      localeInstance.config,
+    );
     return [...cardinalWords.slice(0, -1), head + ordinal];
   }
 

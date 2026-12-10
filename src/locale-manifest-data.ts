@@ -335,7 +335,7 @@ export const LOCALE_CAPABILITY_DATA: Readonly<Record<GeneratedLocaleCode, Locale
     true,
     false,
     true,
-    false,
+    true,
     [1, 2, 3, 4, 5, 6],
     2,
     'base-thousand',
