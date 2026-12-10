@@ -130,7 +130,7 @@ Every locale entry point (`to-words/<locale>`) also exports a pre-configured `To
 | Locale chosen at runtime (per user, per request) | `to-words`, passing `localeCode`        | ~89.7 KiB |
 | Server code (Node.js, SSR, APIs)                 | `to-words` — bundle size rarely matters | —         |
 
-Sizes are for the minified UMD builds of 7.2.0 (en-US for a single locale); the build enforces size budgets, and `npm run size:check` prints the current figures.
+Sizes are for the minified UMD builds of 7.2.0 (en-US for a single locale). Builds warn when a size budget is exceeded. Run `npm run size:check` to print the current sizes or `npm run size:check -- --strict-size` to fail the check on an overrun.
 
 > **Default locale:** when no `localeCode` is given, the runtime locale is **auto-detected** (see [Locale Detection](#locale-detection)), falling back to `en-IN` if it cannot be matched.
 
