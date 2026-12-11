@@ -665,6 +665,40 @@ describe('Gender-aware cardinals', () => {
 });
 
 describe('Gender-aware ordinals', () => {
+  test.each<LocaleCode>(['fr-BE', 'fr-CA', 'fr-CH', 'fr-CI', 'fr-CM', 'fr-DZ', 'fr-FR', 'fr-MA', 'fr-MG', 'fr-SA'])(
+    '%s inflects premier and keeps compound ordinals invariable',
+    (localeCode) => {
+      const toWords = new ToWords({ localeCode });
+      expect(toWords.toOrdinal(1, { gender: 'feminine' })).toBe('Première');
+      expect(toWords.toOrdinal(1)).toBe('Premier');
+      expect(toWords.toOrdinal(21, { gender: 'feminine' })).toBe(toWords.toOrdinal(21));
+      expect(toWords.toOrdinal(101, { gender: 'feminine' })).toBe(toWords.toOrdinal(101));
+    },
+  );
+
+  test('it-IT inflects standalone and compound ordinals', () => {
+    const toWords = new ToWords({ localeCode: 'it-IT' });
+    expect(toWords.toOrdinal(1, { gender: 'feminine' })).toBe('Prima');
+    expect(toWords.toOrdinal(21, { gender: 'feminine' })).toBe('Ventunesima');
+    expect(toWords.toOrdinal(1006, { gender: 'feminine' })).toBe('Milleseiesima');
+    expect(toWords.toOrdinal(1006)).toBe('Milleseiesimo');
+    expect(toWords.toOrdinal(0, { gender: 'feminine' })).toBe('Zero');
+  });
+
+  test.each<LocaleCode>(['pt-AO', 'pt-BR', 'pt-MZ', 'pt-PT'])(
+    '%s agrees throughout a feminine ordinal',
+    (localeCode) => {
+      const toWords = new ToWords({ localeCode });
+      expect(toWords.toOrdinal(1, { gender: 'feminine' })).toBe('Primeira');
+      expect(toWords.toOrdinal(11, { gender: 'feminine' })).toBe('Décima Primeira');
+      expect(toWords.toOrdinal(1018, { gender: 'feminine' })).toBe('Milésima Décima Oitava');
+      expect(toWords.toOrdinal(2345, { gender: 'feminine' })).toBe('Duas Milésima Tricentésima Quadragésima Quinta');
+      expect(toWords.toOrdinal(2_000_000, { gender: 'feminine' })).toBe('Duas Milionésima');
+      expect(toWords.toOrdinal(2345)).toBe('Dois Milésimo Tricentésimo Quadragésimo Quinto');
+      expect(toWords.toOrdinal(0, { gender: 'feminine' })).toBe('Zero');
+    },
+  );
+
   test.each(['es-AR', 'es-CL', 'es-CO', 'es-DO', 'es-ES', 'es-MX', 'es-PE', 'es-US', 'es-VE'])(
     '%s resolves feminine Spanish ordinal forms',
     (localeCode) => {

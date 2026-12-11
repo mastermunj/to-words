@@ -95,13 +95,15 @@ function parseArgs(args: string[]): CliOptions | string {
 }
 
 export function runCli(args: string[]): void {
-  if (args.length === 0 || args.includes('-h') || args.includes('--help')) {
+  const optionsEnd = args.indexOf('--');
+  const optionArgs = optionsEnd === -1 ? args : args.slice(0, optionsEnd);
+  if (args.length === 0 || optionArgs.includes('-h') || optionArgs.includes('--help')) {
     printHelp();
     process.exit(0);
     return;
   }
 
-  if (args.includes('--detect-locale')) {
+  if (optionArgs.includes('--detect-locale')) {
     console.log(detectLocale());
     process.exit(0);
     return;

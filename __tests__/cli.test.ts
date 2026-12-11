@@ -90,6 +90,13 @@ describe('CLI', () => {
     expect(exitSpy).not.toHaveBeenCalled();
   });
 
+  test.each(['-h', '--help', '--detect-locale'])('treats %s after -- as a number argument', (argument) => {
+    runCli(['--locale', 'en-US', '--', argument]);
+    expect(errorSpy).toHaveBeenCalledWith(expect.stringContaining(`Invalid Number "${argument}"`));
+    expect(logSpy).not.toHaveBeenCalled();
+    expect(exitSpy).toHaveBeenCalledWith(1);
+  });
+
   test('converts with --currency flag', () => {
     runCli(['100', '--locale', 'en-US', '--currency']);
     expect(logSpy).toHaveBeenCalledWith('One Hundred Dollars Only');

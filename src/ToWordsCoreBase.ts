@@ -829,7 +829,16 @@ export class ToWordsCore {
       localeConfig.ordinalComposition === 'last-token' && localeConfig.ordinalGenderOnLastTokenOnly
         ? undefined
         : options.gender;
-    const cardinalWords = this.convertInternal(number, true, undefined, localeInstance, cardinalGender);
+    const cardinalWords = this.convertInternal(
+      number,
+      true,
+      undefined,
+      localeInstance,
+      cardinalGender,
+      undefined,
+      true,
+      localeConfig.wordJoining?.compoundOrdinals,
+    );
 
     // cardinal: past the ordinal words the ordinal is the masculine cardinal (he 21st → עשרים ואחד),
     // with `ordinalPrefix` written onto its first word when set (he definite ה: העשרים ואחד).
@@ -1075,7 +1084,10 @@ export class ToWordsCore {
           }
           words.push(...multiplier);
         } else if (quotient > BIGINT_1) {
-          const multiplierGender = localeConfig.multiplierFollowsGender?.includes(Number(unit)) ? gender : undefined;
+          const multiplierGender =
+            localeConfig.ordinalMultiplierFollowsGender || localeConfig.multiplierFollowsGender?.includes(Number(unit))
+              ? gender
+              : undefined;
           words.push(...this.convertInternal(quotient, false, undefined, localeInstance, multiplierGender));
         }
         words.push(unitWord);
@@ -1672,6 +1684,7 @@ export class ToWordsCore {
     gender?: 'masculine' | 'feminine',
     useAnd?: boolean,
     leading: boolean = true,
+    compoundOrdinal: boolean = false,
   ): string[] {
     const locale = localeInstance ?? this.getLocale();
     const localeConfig = locale.config;
@@ -1729,7 +1742,16 @@ export class ToWordsCore {
           : this.resolveGenderedValue(match, gender, trailing, leading),
       );
       if (remainder > BIGINT_0) {
-        const remainderWords = this.convertInternal(remainder, trailing, overrides, locale, gender, useAnd, false);
+        const remainderWords = this.convertInternal(
+          remainder,
+          trailing,
+          overrides,
+          locale,
+          gender,
+          useAnd,
+          false,
+          compoundOrdinal,
+        );
         // splitWord (pt Vinte E Um) or andBeforeLastComponent (bg Двадесет И Едно) joins tens and units.
         const connector =
           localeConfig.splitWord ?? (localeConfig.andBeforeLastComponent ? localeConfig.texts.and : undefined);
@@ -1757,6 +1779,12 @@ export class ToWordsCore {
 
     const matchNumberNum = Number(matchNumber);
     const pluralForms = localeConfig.pluralForms?.[matchNumberNum];
+    // German uses a declined final «eine» with a singular scale noun. A fused ordinal
+    // still takes the combining stem, as in zweihunderteinmillionste.
+    const compoundOne =
+      localeConfig.scaleAgreementWithFinalOne && !compoundOrdinal && quotient % BIGINT_100 === BIGINT_1
+        ? match.multiplierForms?.[1]
+        : undefined;
     let usedPluralForm = false;
 
     // Check if this word uses ignoreOneForWords - use O(1) Set lookup
@@ -1769,7 +1797,7 @@ export class ToWordsCore {
 
     if (pluralForms && localeConfig.pluralRule) {
       // CLDR-style categories; legacy keys stand in for the matching categories.
-      const category = selectPluralCategory(localeConfig.pluralRule, quotient);
+      const category = compoundOne === undefined ? selectPluralCategory(localeConfig.pluralRule, quotient) : 'one';
       matchValue =
         category === 'one'
           ? (pluralForms.one ?? match.singularValue ?? match.resolvedValue)
@@ -1846,6 +1874,8 @@ export class ToWordsCore {
       // (ru Тысяча: Две Тысячи), never with the gender of the number being described.
       // multiplierForms: an exact multiplier word for this scale (sk 2000 → Dvetisíc).
       const multiplierForm = match.multiplierForms?.[Number(quotient)];
+      const multiplierOverrides =
+        compoundOne === undefined ? match.multiplierOverrides : { ...match.multiplierOverrides, 1: compoundOne };
       // multiplierPhrases: the whole multiplier-and-scale phrase (he 3000 → שלושת אלפים, 2000 → אלפיים);
       // multiplierPhrasesBeforeRemainder when more of the number follows (ml രണ്ടായിരം, രണ്ടായിരത്തി അഞ്ഞൂറ്).
       const phrase =
@@ -1858,11 +1888,12 @@ export class ToWordsCore {
               // trailingBeforeScales: a multiplier before a noun scale ends the numeral adjective
               // (fr deux cents millions, but deux cent mille).
               localeConfig.trailingBeforeScales?.includes(Number(match.numberBigInt)) ?? false,
-              match.multiplierOverrides ? { ...overrides, ...match.multiplierOverrides } : overrides,
+              multiplierOverrides ? { ...overrides, ...multiplierOverrides } : overrides,
               locale,
               localeConfig.multiplierFollowsGender?.includes(Number(match.numberBigInt)) ? gender : match.gender,
               useAnd,
               leading,
+              compoundOrdinal,
             )
           : [multiplierForm];
       // Scale-first ordering (e.g. Igbo: "Puku Abụọ" = Thousand Two = 2000)
@@ -1926,7 +1957,16 @@ export class ToWordsCore {
       if (localeConfig.unitsAfterScaleWord && remainder < BIGINT_10 && matchNumber >= BIGINT_100) {
         connectors.push(localeConfig.unitsAfterScaleWord);
       }
-      const remainderWords = this.convertInternal(remainder, trailing, overrides, locale, gender, useAnd, false);
+      const remainderWords = this.convertInternal(
+        remainder,
+        trailing,
+        overrides,
+        locale,
+        gender,
+        useAnd,
+        false,
+        compoundOrdinal,
+      );
       // splitWordAfterVowel: fil Isang Libo't Isa.
       if (connectors.length === 1 && this.contractSplitWord(words, connectors[0], localeConfig)) {
         connectors.length = 0;
