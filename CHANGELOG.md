@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.6.0](https://github.com/mastermunj/to-words/compare/v7.5.1...v7.6.0) (2026-12-10)
+
+
+### Features
+
+* **currency:** add includeZeroFractional 'always' ([0a24406](https://github.com/mastermunj/to-words/commit/0a24406e0d5ad97725de0589175d5da3243411b6))
+
+
+### Bug Fixes
+
+* **ca-ES:** join tens and units with a hyphen (Trenta-Dos) ([0f19ae5](https://github.com/mastermunj/to-words/commit/0f19ae57c13eec8c0827c565fce1e62be3295171))
+* **ca-ES:** restrict the new ordinal gender rules to Catalan ([cb03b21](https://github.com/mastermunj/to-words/commit/cb03b211533399ec65a36d86ee93e07e97b01bbb))
+* **ca-ES:** return the feminine ordinal (Vint-I-Dosena), not the cardinal ([bc95171](https://github.com/mastermunj/to-words/commit/bc9517163f831b4dc26ce68ebd08c774db297990))
+
+
+### Documentation
+
+* clarify zero fractional currency behavior ([d60a2c9](https://github.com/mastermunj/to-words/commit/d60a2c9dce6e5beade161f899e1fcca46858a263))
+
 ## [7.5.1](https://github.com/mastermunj/to-words/compare/v7.5.0...v7.5.1) (2026-11-22)
 
 
