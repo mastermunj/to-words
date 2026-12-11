@@ -318,6 +318,33 @@ describe('Test Ordinals', () => {
   });
 });
 
+// [input, masculine (default), feminine]. Past ten the ordinal is the cardinal of that gender.
+const testOrdinalGenders: [number, string, string][] = [
+  [0, 'האפס', 'האפס'],
+  [1, 'הראשון', 'הראשונה'],
+  [2, 'השני', 'השנייה'],
+  [3, 'השלישי', 'השלישית'],
+  [4, 'הרביעי', 'הרביעית'],
+  [5, 'החמישי', 'החמישית'],
+  [6, 'השישי', 'השישית'],
+  [7, 'השביעי', 'השביעית'],
+  [8, 'השמיני', 'השמינית'],
+  [9, 'התשיעי', 'התשיעית'],
+  [10, 'העשירי', 'העשירית'],
+  [11, 'האחד עשר', 'האחת עשרה'],
+  [20, 'העשרים', 'העשרים'],
+  [21, 'העשרים ואחד', 'העשרים ואחת'],
+  [101, 'המאה ואחד', 'המאה ואחת'],
+];
+
+describe('Test Ordinals by gender', () => {
+  test.concurrent.each(testOrdinalGenders)('toOrdinal %d => %s / %s', (input, masculine, feminine) => {
+    expect(toWords.toOrdinal(input)).toBe(masculine);
+    expect(toWords.toOrdinal(input, { gender: 'masculine' })).toBe(masculine);
+    expect(toWords.toOrdinal(input, { gender: 'feminine' })).toBe(feminine);
+  });
+});
+
 const testPowersOfTen: [number, string][] = [
   [10, 'עשר'],
   [100, 'מאה'],
