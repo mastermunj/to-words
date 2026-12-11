@@ -9,7 +9,7 @@ description: Generated, machine-verifiable feature support for every to-words lo
 
 This reference is generated from the locale configurations shipped by the package. It is checked in CI, so the documentation and runtime manifest cannot silently drift apart.
 
-**137 locales** · **137 ordinal** · **101 fraction style** · **41 cardinal gender** · **27 ordinal gender** · **2 formal numeral locales**
+**138 locales** · **138 ordinal** · **101 fraction style** · **41 cardinal gender** · **27 ordinal gender** · **2 formal numeral locales**
 
 ## Programmatic Usage
 
@@ -126,6 +126,7 @@ Cardinal, currency, and digit-style decimal conversion are part of every locale 
 | `es-US`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `es-VE`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `et-EE`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
+| `eu-ES`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `fa-IR`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `fi-FI`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `fil-PH` | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |

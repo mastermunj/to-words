@@ -12,6 +12,7 @@ import BgBg from '../src/locales/bg-BG.js';
 import DeDe from '../src/locales/de-DE.js';
 import EnUs from '../src/locales/en-US.js';
 import EsEs from '../src/locales/es-ES.js';
+import EuEs from '../src/locales/eu-ES.js';
 import HeIl from '../src/locales/he-IL.js';
 import KaGe from '../src/locales/ka-GE.js';
 import FilPh from '../src/locales/fil-PH.js';
@@ -541,6 +542,16 @@ describe('andBeforeLastComponent and wholeUsesDefaultGender (bg)', () => {
     }));
     expect(feminine.convert(1.1)).toBe('Една Цяло И Една Десета');
     expect(variant(BgBg, () => ({})).convert(1.1)).toBe('Едно Цяло И Една Десета');
+  });
+});
+
+describe('tensAndUnitsAsOneComponent (eu)', () => {
+  test('a number below 100 is one component: «eta» precedes it, not its units', () => {
+    expect(variant(EuEs, () => ({})).convert(225)).toBe('Berrehun Eta Hogeita Bost');
+    expect(variant(EuEs, () => ({})).convert(2026)).toBe('Bi Mila Eta Hogeita Sei');
+    const split = variant(EuEs, () => ({ tensAndUnitsAsOneComponent: false }));
+    expect(split.convert(225)).toBe('Berrehun Hogeita Eta Bost');
+    expect(split.convert(2026)).toBe('Bi Mila Hogeita Eta Sei');
   });
 });
 

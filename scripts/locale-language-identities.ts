@@ -32,6 +32,7 @@ export const LOCALE_LANGUAGE_IDENTITIES: Readonly<Record<string, LocaleLanguageI
   en: { displayName: 'English', registryDescription: 'English', page: '/locales/english' },
   es: { displayName: 'Spanish', registryDescription: 'Spanish', page: '/locales/spanish' },
   et: { displayName: 'Estonian', registryDescription: 'Estonian', page: '/locales/estonian' },
+  eu: { displayName: 'Basque', registryDescription: 'Basque', page: '/locales/basque' },
   fa: { displayName: 'Persian', registryDescription: 'Persian', page: '/locales/persian' },
   fi: { displayName: 'Finnish', registryDescription: 'Finnish', page: '/locales/finnish' },
   fil: { displayName: 'Filipino', registryDescription: 'Filipino', page: '/locales/filipino' },

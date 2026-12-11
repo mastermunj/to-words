@@ -48,12 +48,12 @@ const VOWEL_INITIAL = /^[aeiouàâäéèêëîïôöùûüœæ]/iu;
  * True when the number is one additive component: a unit, a teen, a round ten or a round hundred,
  * optionally times one power of 1000 with nothing below it (100, 20, 15, 100 000, 2 000 000).
  */
-function isSingleComponent(value: bigint): boolean {
+function isSingleComponent(value: bigint, tensAndUnitsAsOne = false): boolean {
   let rest = value;
   while (rest >= 1000n && rest % 1000n === 0n) {
     rest /= 1000n;
   }
-  return rest < 1000n && (rest <= 20n || (rest < 100n ? rest % 10n === 0n : rest % 100n === 0n));
+  return rest < 1000n && (rest <= 20n || (rest < 100n ? tensAndUnitsAsOne || rest % 10n === 0n : rest % 100n === 0n));
 }
 
 /** One non-zero group of three, below 100 or a whole hundred, then only zeros (pt mil e cem, um milhão e duzentos mil). */
@@ -986,7 +986,11 @@ export class ToWordsCore {
     const higher = number - group * scale;
     const prefix = higher > BIGINT_0 ? this.convertInternal(higher, false, undefined, localeInstance) : [];
     // andBeforeLastComponent: bg 1 100 000 → Милион И Стохиляден.
-    if (prefix.length > 0 && localeConfig.andBeforeLastComponent && isSingleComponent(group * scale)) {
+    if (
+      prefix.length > 0 &&
+      localeConfig.andBeforeLastComponent &&
+      isSingleComponent(group * scale, localeConfig.tensAndUnitsAsOneComponent)
+    ) {
       prefix.push(localeConfig.texts.and);
     }
     return [...prefix, fused];
@@ -1752,9 +1756,13 @@ export class ToWordsCore {
           false,
           compoundOrdinal,
         );
-        // splitWord (pt Vinte E Um) or andBeforeLastComponent (bg Двадесет И Едно) joins tens and units.
+        // splitWord (pt Vinte E Um) or andBeforeLastComponent (bg Двадесет И Едно) joins tens and units,
+        // unless they form one component (eu Hogeita Bat).
         const connector =
-          localeConfig.splitWord ?? (localeConfig.andBeforeLastComponent ? localeConfig.texts.and : undefined);
+          localeConfig.splitWord ??
+          (localeConfig.andBeforeLastComponent && !localeConfig.tensAndUnitsAsOneComponent
+            ? localeConfig.texts.and
+            : undefined);
         // splitWordAfterVowel: fil Dalawampu't Isa.
         if (connector !== undefined && this.contractSplitWord(words, connector, localeConfig)) {
           words.push(...remainderWords);
@@ -1934,7 +1942,7 @@ export class ToWordsCore {
       // andBeforeLastComponent: the conjunction always precedes the last component instead
       // (bg сто и двадесет, сто двадесет и едно, хиляда и сто, два милиона и петстотин хиляди).
       const andAdded = localeConfig.andBeforeLastComponent
-        ? isSingleComponent(remainder)
+        ? isSingleComponent(remainder, localeConfig.tensAndUnitsAsOneComponent)
         : Boolean(useAnd && remainder < BIGINT_100 && !localeConfig.splitWord && andWord);
       if (andAdded) {
         connectors.push(localeConfig.texts.and);

@@ -65,6 +65,7 @@ export type GeneratedLocaleCode =
   | 'es-US'
   | 'es-VE'
   | 'et-EE'
+  | 'eu-ES'
   | 'fa-IR'
   | 'fi-FI'
   | 'fil-PH'
@@ -964,6 +965,7 @@ export const LOCALE_CAPABILITY_DATA: Readonly<Record<GeneratedLocaleCode, Locale
     21,
   ],
   'et-EE': [true, false, false, false, [], 2, 'base-thousand', [3], [3, 6, 9, 12, 15], '1000000000000000', 15, 18],
+  'eu-ES': [true, false, false, false, [], 2, 'base-thousand', [3], [3, 6, 12, 18], '1000000000000000000', 18, 21],
   'fa-IR': [
     true,
     false,

@@ -7,7 +7,7 @@
 [![license](https://img.shields.io/npm/l/to-words)](https://github.com/mastermunj/to-words/blob/main/LICENSE)
 [![node](https://img.shields.io/node/v/to-words)](https://www.npmjs.com/package/to-words)
 
-Convert numbers and currency amounts into words across 137 locales — production-ready BigInt, ordinal, and TypeScript support.
+Convert numbers and currency amounts into words across 138 locales — production-ready BigInt, ordinal, and TypeScript support.
 
 ```js
 import { toWords } from 'to-words';
@@ -42,7 +42,7 @@ toWords(452.36, { localeCode: 'en-IN', currency: true });
 
 ## ✨ Features
 
-- **137 Locales** — 72 languages with their regional currencies, from English, Hindi and Arabic to Georgian, Yoruba and Khmer
+- **138 Locales** — 73 languages with their regional currencies, from English, Hindi and Arabic to Georgian, Yoruba and Khmer
 - **Verified Output** — Every locale's cardinals, ordinals, currency and decimals are checked against independent references: CLDR number rules, dictionaries, language-authority guidance and real-world usage
 - **Currency** — Locale-specific currency and fractional units, custom currencies, and 3-decimal currencies (KWD, OMR, BHD)
 - **Ordinals** — First, Second, Third, and their equivalents in every locale
@@ -238,7 +238,7 @@ tw.toOrdinal(21); // "Twenty First"
 tw.toOrdinal(100); // "One Hundredth"
 ```
 
-Ordinals are available in all 137 locales. They accept non-negative integers, plus the `gender` and `formal` options where the locale supports them.
+Ordinals are available in all 138 locales. They accept non-negative integers, plus the `gender` and `formal` options where the locale supports them.
 
 ### Gender
 
@@ -376,7 +376,7 @@ isSupportedLocale('en-US'); // true
 getLocaleCapabilities('zh-CN')?.formal; // true
 getLocaleMetadata('hi-IN')?.numbering.grouping; // [3, 2]
 getLocaleMetadata('en-US')?.range.maximumSupported.cardinal; // exact inclusive ceiling
-SUPPORTED_LOCALES.length; // 137
+SUPPORTED_LOCALES.length; // 138
 ```
 
 The same data is published as the [capability matrix](https://mastermunj.github.io/to-words/guide/locale-capabilities).
@@ -553,18 +553,18 @@ try {
 
 ## 🗺️ Supported Locales
 
-| Group                              | Locales                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **English** (31)                   | en-AE, en-AU, en-BD, en-CA, en-GB, en-GH, en-HK, en-IE, en-IN, en-IQ, en-JM, en-KE, en-LK, en-MA, en-MM, en-MU, en-MY, en-NG, en-NP, en-NZ, en-OM, en-PH, en-PK, en-SA, en-SG, en-TT, en-TZ, en-UG, en-US, en-ZA, en-ZW                                                                                                                                                                                                                  |
-| **French** (10)                    | fr-BE, fr-CA, fr-CH, fr-CI, fr-CM, fr-DZ, fr-FR, fr-MA, fr-MG, fr-SA                                                                                                                                                                                                                                                                                                                                                                     |
-| **Arabic** (9)                     | ar-AE, ar-DZ, ar-EG, ar-IQ, ar-LB, ar-MA, ar-SA, ar-SD, ar-YE                                                                                                                                                                                                                                                                                                                                                                            |
-| **Spanish** (9)                    | es-AR, es-CL, es-CO, es-DO, es-ES, es-MX, es-PE, es-US, es-VE                                                                                                                                                                                                                                                                                                                                                                            |
-| **Portuguese** (4)                 | pt-AO, pt-BR, pt-MZ, pt-PT                                                                                                                                                                                                                                                                                                                                                                                                               |
-| **Other European** (29)            | Albanian sq-AL, Belarusian be-BY, Bulgarian bg-BG, Catalan ca-ES, Croatian hr-HR, Czech cs-CZ, Danish da-DK, Dutch nl-NL / nl-SR, Estonian et-EE, Finnish fi-FI, German de-AT / de-CH / de-DE, Greek el-GR, Hungarian hu-HU, Icelandic is-IS, Italian it-IT, Latvian lv-LV, Lithuanian lt-LT, Norwegian nb-NO, Polish pl-PL, Romanian ro-RO, Russian ru-RU, Serbian sr-RS, Slovak sk-SK, Slovenian sl-SI, Swedish sv-SE, Ukrainian uk-UA |
-| **South Asian** (15)               | Assamese as-IN, Bengali bn-BD / bn-IN, Gujarati gu-IN, Hindi hi-IN, Kannada kn-IN, Malayalam ml-IN, Marathi mr-IN, Nepali ne-NP, Odia or-IN, Punjabi pa-IN, Sinhala si-LK, Tamil ta-IN, Telugu te-IN, Urdu ur-PK                                                                                                                                                                                                                         |
-| **East & Southeast Asian** (15)    | Burmese my-MM, Cantonese yue-HK, Chinese zh-CN / zh-TW, Filipino fil-PH, Indonesian id-ID, Japanese ja-JP, Javanese jv-ID, Khmer km-KH, Korean ko-KR, Lao lo-LA, Malay ms-MY / ms-SG, Thai th-TH, Vietnamese vi-VN                                                                                                                                                                                                                       |
-| **Middle East & Central Asia** (7) | Azerbaijani az-AZ, Georgian ka-GE, Hebrew he-IL, Biblical Hebrew hbo-IL, Persian fa-IR, Turkish tr-TR, Uzbek uz-UZ                                                                                                                                                                                                                                                                                                                       |
-| **African** (8)                    | Afrikaans af-ZA, Amharic am-ET, Hausa ha-NG, Igbo ig-NG, Swahili sw-KE / sw-TZ, Yoruba yo-NG, Zulu zu-ZA                                                                                                                                                                                                                                                                                                                                 |
+| Group                              | Locales                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **English** (31)                   | en-AE, en-AU, en-BD, en-CA, en-GB, en-GH, en-HK, en-IE, en-IN, en-IQ, en-JM, en-KE, en-LK, en-MA, en-MM, en-MU, en-MY, en-NG, en-NP, en-NZ, en-OM, en-PH, en-PK, en-SA, en-SG, en-TT, en-TZ, en-UG, en-US, en-ZA, en-ZW                                                                                                                                                                                                                                |
+| **French** (10)                    | fr-BE, fr-CA, fr-CH, fr-CI, fr-CM, fr-DZ, fr-FR, fr-MA, fr-MG, fr-SA                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Arabic** (9)                     | ar-AE, ar-DZ, ar-EG, ar-IQ, ar-LB, ar-MA, ar-SA, ar-SD, ar-YE                                                                                                                                                                                                                                                                                                                                                                                          |
+| **Spanish** (9)                    | es-AR, es-CL, es-CO, es-DO, es-ES, es-MX, es-PE, es-US, es-VE                                                                                                                                                                                                                                                                                                                                                                                          |
+| **Portuguese** (4)                 | pt-AO, pt-BR, pt-MZ, pt-PT                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| **Other European** (30)            | Albanian sq-AL, Basque eu-ES, Belarusian be-BY, Bulgarian bg-BG, Catalan ca-ES, Croatian hr-HR, Czech cs-CZ, Danish da-DK, Dutch nl-NL / nl-SR, Estonian et-EE, Finnish fi-FI, German de-AT / de-CH / de-DE, Greek el-GR, Hungarian hu-HU, Icelandic is-IS, Italian it-IT, Latvian lv-LV, Lithuanian lt-LT, Norwegian nb-NO, Polish pl-PL, Romanian ro-RO, Russian ru-RU, Serbian sr-RS, Slovak sk-SK, Slovenian sl-SI, Swedish sv-SE, Ukrainian uk-UA |
+| **South Asian** (15)               | Assamese as-IN, Bengali bn-BD / bn-IN, Gujarati gu-IN, Hindi hi-IN, Kannada kn-IN, Malayalam ml-IN, Marathi mr-IN, Nepali ne-NP, Odia or-IN, Punjabi pa-IN, Sinhala si-LK, Tamil ta-IN, Telugu te-IN, Urdu ur-PK                                                                                                                                                                                                                                       |
+| **East & Southeast Asian** (15)    | Burmese my-MM, Cantonese yue-HK, Chinese zh-CN / zh-TW, Filipino fil-PH, Indonesian id-ID, Japanese ja-JP, Javanese jv-ID, Khmer km-KH, Korean ko-KR, Lao lo-LA, Malay ms-MY / ms-SG, Thai th-TH, Vietnamese vi-VN                                                                                                                                                                                                                                     |
+| **Middle East & Central Asia** (7) | Azerbaijani az-AZ, Georgian ka-GE, Hebrew he-IL, Biblical Hebrew hbo-IL, Persian fa-IR, Turkish tr-TR, Uzbek uz-UZ                                                                                                                                                                                                                                                                                                                                     |
+| **African** (8)                    | Afrikaans af-ZA, Amharic am-ET, Hausa ha-NG, Igbo ig-NG, Swahili sw-KE / sw-TZ, Yoruba yo-NG, Zulu zu-ZA                                                                                                                                                                                                                                                                                                                                               |
 
 Every locale supports cardinals, ordinals and currency. Each language has a [docs page](https://mastermunj.github.io/to-words/locales/) with examples, and the [capability matrix](https://mastermunj.github.io/to-words/guide/locale-capabilities) shows numbering system, range, gender and fraction support per locale.
 
@@ -638,6 +638,7 @@ Every locale supports cardinals, ordinals and currency. Each language has a [doc
 | es-US  | Spanish         | USA                 | Dólar         |
 | es-VE  | Spanish         | Venezuela           | Bolívar       |
 | et-EE  | Estonian        | Estonia             | Euro          |
+| eu-ES  | Basque          | Spain               | Euro          |
 | fa-IR  | Persian         | Iran                | تومان         |
 | fi-FI  | Finnish         | Finland             | Euro          |
 | fil-PH | Filipino        | Philippines         | Piso          |
@@ -735,7 +736,7 @@ Run `npm run bench` to measure locally. Creating an instance costs far more than
 
 | Capability                 | **to-words**    | number-to-words | written-number | num-words      | n2words       |
 | -------------------------- | --------------- | --------------- | -------------- | -------------- | ------------- |
-| Locale / language coverage | **137 locales** | English-focused | Multi-language | Indian English | 70+ languages |
+| Locale / language coverage | **138 locales** | English-focused | Multi-language | Indian English | 70+ languages |
 | TypeScript declarations    | ✅              | ❌              | ❌             | ✅             | ✅            |
 | ESM-ready package          | ✅              | ❌              | ❌             | ❌             | ✅            |
 | Package `exports` map      | ✅              | ❌              | ❌             | ❌             | ✅            |
