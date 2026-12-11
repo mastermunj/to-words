@@ -365,7 +365,7 @@ const testOrdinalNumbers: [number, string][] = [
   [200, 'Al Două Sutelea'],
   [1000, 'Al O Miilea'],
   [10000, 'Al Zece Miilea'],
-  [100000, 'Al O Sută De Miilea'],
+  [100000, 'Al O Sută Miilea'],
   [1000000, 'Al Un Milionulea'],
   [10000000, 'Al Zece Milioanelea'],
 
@@ -388,6 +388,43 @@ const testOrdinalNumbers: [number, string][] = [
 describe('Test Ordinal Numbers', () => {
   test.concurrent.each(testOrdinalNumbers)('toOrdinal %d => %s', (input, expected) => {
     expect(toWords.toOrdinal(input as number)).toBe(expected);
+  });
+});
+
+describe('Romanian ordinal gender and scale connectors', () => {
+  const locale = new LocaleToWords();
+
+  test.each<[number | bigint | string, string, string]>([
+    [1, 'Primul', 'Prima'],
+    [2, 'Al Doilea', 'A Doua'],
+    [8, 'Al Optulea', 'A Opta'],
+    [12, 'Al Doisprezecelea', 'A Douăsprezecea'],
+    [20, 'Al Douăzecilea', 'A Douăzecea'],
+    [21, 'Al Douăzeci Și Unulea', 'A Douăzeci Și Una'],
+    [22, 'Al Douăzeci Și Doilea', 'A Douăzeci Și Doua'],
+    [30, 'Al Treizecilea', 'A Treizecea'],
+    [100, 'Al O Sutălea', 'A O Suta'],
+    [101, 'Al O Sută Unulea', 'A O Sută Una'],
+    [112, 'Al O Sută Doisprezecelea', 'A O Sută Douăsprezecea'],
+    [123, 'Al O Sută Douăzeci Și Treilea', 'A O Sută Douăzeci Și Treia'],
+    [200, 'Al Două Sutelea', 'A Două Suta'],
+    [1000, 'Al O Miilea', 'A O Mia'],
+    [2000, 'Al Două Miilea', 'A Două Mia'],
+    [20_000, 'Al Douăzeci Miilea', 'A Douăzeci Mia'],
+    [20_001, 'Al Douăzeci De Mii Unulea', 'A Douăzeci De Mii Una'],
+    [1_000_000, 'Al Un Milionulea', 'A O Milioana'],
+    [2_000_000, 'Al Două Milioanelea', 'A Două Milioana'],
+    [20_020_000, 'Al Douăzeci De Milioane Douăzeci Miilea', 'A Douăzeci De Milioane Douăzeci Mia'],
+    [20_020_001, 'Al Douăzeci De Milioane Douăzeci De Mii Unulea', 'A Douăzeci De Milioane Douăzeci De Mii Una'],
+    [20_001_000_000, 'Al Douăzeci De Miliarde Un Milionulea', 'A Douăzeci De Miliarde O Milioana'],
+    [1_000_000_000_000_000_000n, 'Al Un Trilionulea', 'A O Trilioana'],
+    ['1000000000000000021', 'Al Un Trilion Douăzeci Și Unulea', 'A Un Trilion Douăzeci Și Una'],
+  ])('renders %s in both genders', (input, masculine, feminine) => {
+    expect(toWords.toOrdinal(input)).toBe(masculine);
+    expect(toWords.toOrdinal(input, { gender: 'masculine' })).toBe(masculine);
+    expect(toWords.toOrdinal(input, { gender: 'feminine' })).toBe(feminine);
+    expect(locale.toOrdinal(input, { gender: 'feminine' })).toBe(feminine);
+    expect(localeToOrdinal(input, { gender: 'feminine' })).toBe(feminine);
   });
 });
 

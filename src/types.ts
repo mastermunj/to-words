@@ -409,6 +409,15 @@ export type LocaleConfig = {
    * (ro { Unu: 'Unulea', Sute: 'Sutelea' } → Al Douăzeci Și Unulea, Al Două Sutelea).
    */
   ordinalLastTokenForms?: Record<string, string>;
+  /** Feminine forms of compound ordinals built from `ordinalLastTokenForms`. */
+  ordinalFeminineLastToken?: {
+    prefix: string;
+    forms: Record<string, string>;
+    /** Form of the multiplier one before the final scale (ro Un Milion → O Milioana). */
+    scaleOne?: { cardinal: string; ordinal: string };
+  };
+  /** Omit `nounConnector` before the final scale word when it becomes ordinal. */
+  ordinalOmitFinalNounConnector?: boolean;
   /**
    * With `ordinalComposition: 'every-component'`: multipliers are ordinal too
    * (fi 200 → Kahdes Sadas, 2000 → Kahdes Tuhannes, 21 000 → Kahdeskymmenes Ensimmäinen Tuhannes).
