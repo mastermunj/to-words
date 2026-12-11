@@ -9,7 +9,7 @@ description: Generated, machine-verifiable feature support for every to-words lo
 
 This reference is generated from the locale configurations shipped by the package. It is checked in CI, so the documentation and runtime manifest cannot silently drift apart.
 
-**137 locales** · **137 ordinal** · **101 fraction style** · **41 cardinal gender** · **11 ordinal gender** · **2 formal numeral locales**
+**137 locales** · **137 ordinal** · **101 fraction style** · **41 cardinal gender** · **12 ordinal gender** · **2 formal numeral locales**
 
 ## Programmatic Usage
 
@@ -175,7 +175,7 @@ Cardinal, currency, and digit-style decimal conversion are part of every locale 
 | `pt-BR`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `pt-MZ`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `pt-PT`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `ro-RO`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `ro-RO`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ru-RU`  | Base thousand    | 10^21               | 10^24 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 2                 |
 | `si-LK`  | Locale-specific  | 10^12               | 10^15 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `sk-SK`  | Base thousand    | 10^21               | 10^24 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 2                 |

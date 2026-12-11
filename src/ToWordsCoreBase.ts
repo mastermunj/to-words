@@ -1101,10 +1101,22 @@ export class ToWordsCore {
     // Always matches: an optional head ending in a space or hyphen, then the last token.
     const [, head = '', token] = /^(.*[\s-])?([^\s-]*)$/su.exec(cardinalWords[cardinalWords.length - 1])!;
     // ordinalLastTokenForms: the ordinal form of the last word itself (ro Sute → Sutelea, Unu → Unulea).
-    const tokenForm = config.ordinalLastTokenForms?.[token];
+    const feminine = gender === 'feminine' ? config.ordinalFeminineLastToken : undefined;
+    const feminineForm = feminine?.forms[token];
+    const tokenForm = feminineForm ?? config.ordinalLastTokenForms?.[token];
     if (tokenForm !== undefined) {
-      const prefix = config.ordinalCompoundPrefix;
-      const formed = [...cardinalWords.slice(0, -1), head + tokenForm];
+      const prefix = feminineForm === undefined ? config.ordinalCompoundPrefix : feminine?.prefix;
+      const formed = cardinalWords.slice(0, -1);
+      const previousWord = formed[formed.length - 1];
+      const scaleOne = feminineForm === undefined ? undefined : feminine?.scaleOne;
+      if (!head && previousWord) {
+        if (config.ordinalOmitFinalNounConnector && previousWord === config.nounConnector) {
+          formed.pop();
+        } else if (previousWord === scaleOne?.cardinal) {
+          formed[formed.length - 1] = scaleOne.ordinal;
+        }
+      }
+      formed.push(head + tokenForm);
       return prefix ? [prefix, ...formed] : formed;
     }
     const tokenNumber = cache.cardinalWordNumbers.get(token);
