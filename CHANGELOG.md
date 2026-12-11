@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.0](https://github.com/mastermunj/to-words/compare/v7.6.0...v7.7.0) (2026-12-11)
+
+
+### Features
+
+* add Basque (eu-ES) locale ([#2571](https://github.com/mastermunj/to-words/issues/2571)) ([3cf45d8](https://github.com/mastermunj/to-words/commit/3cf45d88eb00ed0e76a406d0dec964ed29f3fa77))
+
+
+### Bug Fixes
+
+* correct scale inflection, ordinal gender, and CLI parsing ([010a653](https://github.com/mastermunj/to-words/commit/010a6530840d771f7af03bc9d0d9f77f8e2141e9))
+* correct scale inflection, ordinal gender, and CLI parsing ([c2b5b13](https://github.com/mastermunj/to-words/commit/c2b5b13c9ffeb9e623fbdf5176c7de90c76cae32))
+* **he-IL:** correct masculine and feminine ordinals from 1 to 10 ([#2579](https://github.com/mastermunj/to-words/issues/2579)) ([f42bb20](https://github.com/mastermunj/to-words/commit/f42bb20b22e59e63373a0e86e7a80466b974c3c0))
+* **ro-RO:** support feminine ordinals and correct scale connectors ([db80ff0](https://github.com/mastermunj/to-words/commit/db80ff098b1496fab6dfa8cf2db2345ca9effa7c))
+* **ro-RO:** support feminine ordinals and correct scale connectors ([9530f8d](https://github.com/mastermunj/to-words/commit/9530f8dc227b3df0a83e50ededeb3a1c00cc30ae))
+
+
+### Documentation
+
+* **eu-ES:** clarify eta in Basque number words ([#2581](https://github.com/mastermunj/to-words/issues/2581)) ([c324362](https://github.com/mastermunj/to-words/commit/c3243620c13dbf1e0787e9f2a1c9ffe3eaa61d1b))
+
 ## [7.6.0](https://github.com/mastermunj/to-words/compare/v7.5.1...v7.6.0) (2026-12-10)
 
 
