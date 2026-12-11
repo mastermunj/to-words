@@ -35,7 +35,9 @@ tw.convert(2026); // "Bi Mila Eta Hogeita Sei"
 tw.convert(1107); // "Mila Ehun Eta Zazpi"
 ```
 
-Tens are vigesimal: 20 is _hogei_, 40 _berrogei_, 60 _hirurogei_ and 80 _laurogei_, and _-ta_ joins the remainder (25 _Hogeita Bost_). _Eta_ is written once, before the last component, and is left out when that component already contains one (1100 _Mila Eta Ehun_, but 1107 _Mila Ehun Eta Zazpi_).
+Tens are vigesimal: 20 is _hogei_, 40 _berrogei_, 60 _hirurogei_ and 80 _laurogei_, and _-ta_ joins the remainder (25 _Hogeita Bost_).
+
+After _mila_, _eta_ comes before a simple remainder (1,100 _Mila Eta Ehun_) or within the remainder when it links hundreds to a smaller number (1,107 _Mila Ehun Eta Zazpi_). In larger numbers, separate groups can each contain _eta_. For example, 1,647,413 is _Milioi Bat Seiehun Eta Berrogeita Zazpi Mila Laurehun Eta Hamahiru_. [Euskaltzaindia Norm 203, §4](https://www.euskaltzaindia.eus/dok/arauak/Araua_0203.pdf#page=20)
 
 ## Currency - Euro / Zentimo
 
