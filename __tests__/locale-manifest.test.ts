@@ -56,7 +56,7 @@ describe('locale capability manifest', () => {
     expect(capabilities.filter(({ ordinal }) => ordinal)).toHaveLength(137);
     expect(capabilities.filter(({ formal }) => formal)).toHaveLength(2);
     expect(capabilities.filter(({ gender }) => gender.cardinal)).toHaveLength(41);
-    expect(capabilities.filter(({ gender }) => gender.ordinal)).toHaveLength(12);
+    expect(capabilities.filter(({ gender }) => gender.ordinal)).toHaveLength(27);
     expect(capabilities.filter(({ decimals }) => decimals.fraction)).toHaveLength(101);
     expect(capabilities.filter(({ currencyPrecision }) => currencyPrecision === 3)).toHaveLength(3);
   });

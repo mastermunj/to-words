@@ -167,6 +167,8 @@ export default class Locale implements LocaleInterface {
     currencyScaleConnector: { word: 'Di', minScale: 1000000 },
     // CLDR it: ordinals above ten add -esimo to the whole compound; only the last word changes.
     ordinalComposition: 'last-token',
+    ordinalGenderOnLastTokenOnly: true,
+    ordinalGenderSuffixMapping: { masculine: 'o', feminine: 'a' },
     ordinalWordsMapping: [
       { number: 1000000000000, value: 'Bilionesimo' },
       { number: 1000000000, value: 'Miliardesimo' },

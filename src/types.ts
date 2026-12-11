@@ -212,6 +212,11 @@ export type LocaleConfig = {
   pluralWordsOnlyWhenTrailing?: string[]; // Words that only get pluralMark when not followed by another number
   pluralForms?: PluralFormsMapping;
   /**
+   * A scale multiplier whose final word is one (101, 201, etc.) uses the scale's one-form
+   * and a singular scale noun in cardinals and amounts (de zweihunderteine Million).
+   */
+  scaleAgreementWithFinalOne?: boolean;
+  /**
    * With `pluralRule`: forms a scale word takes when it ends the number and a counted noun follows,
    * by scale and category; others fall back to `pluralForms` (ar 11 000 → أحد عشر ألفًا, but
    * أحد عشر ألف ريال).
@@ -285,6 +290,8 @@ export type LocaleConfig = {
    * whereas millón is a masculine noun: un millón, doscientos millones).
    */
   multiplierFollowsGender?: number[];
+  /** In every-component ordinals, cardinal multipliers agree with the ordinal scale (pt duas milionésima). */
+  ordinalMultiplierFollowsGender?: boolean;
   /**
    * Scale values that are nouns, before which a multiplier counts as the end of the numeral
    * (fr million, milliard: deux cents millions, quatre-vingts millions; mille is an adjective:

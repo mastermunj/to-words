@@ -175,6 +175,7 @@ export default class Locale implements LocaleInterface {
     // Duden D 65: ordinals are always one word (der zweimillionste Teil).
     wordJoining: { compoundBelow: 1000000, compoundOrdinals: true },
     pluralRule: 'one-other',
+    scaleAgreementWithFinalOne: true,
     pluralForms: {
       1000000: { other: 'Millionen' },
       1000000000: { other: 'Milliarden' },

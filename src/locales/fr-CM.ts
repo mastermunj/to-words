@@ -187,7 +187,7 @@ export default class Locale implements LocaleInterface {
       { number: 3, value: 'Troisième' },
       { number: 2, value: 'Deuxième' },
       // en.wiktionary «unième»: ordinal of un used in compounds (vingt et unième, cent unième).
-      { number: 1, value: 'Premier', compoundValue: 'Unième' },
+      { number: 1, value: 'Premier', feminineValue: 'Première', compoundValue: 'Unième' },
       { number: 0, value: 'Zéroième' },
     ],
     fractionDenominatorMapping: {

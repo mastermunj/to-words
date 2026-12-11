@@ -645,6 +645,36 @@ describe('Duden D 65 (Amtliches Regelwerk § 36 (1.6))', () => {
   });
 });
 
+describe.each([
+  ['de-AT', 'Euro'],
+  ['de-CH', 'Franken'],
+  ['de-DE', 'Euro'],
+] as const)('%s scale noun agreement', (localeCode, currency) => {
+  const toWords = new ToWords({ localeCode });
+  const natural = { casing: 'natural' } as const;
+
+  test.each([
+    [101_000_000, 'hunderteine Million'],
+    [201_000_000, 'zweihunderteine Million'],
+    [201_000_001, 'zweihunderteine Million eins'],
+    [201_000_000_000n, 'zweihunderteine Milliarde'],
+    [21_000_000, 'einundzwanzig Millionen'],
+    [11_000_000, 'elf Millionen'],
+    [201_000, 'zweihunderteintausend'],
+    [201, 'zweihunderteins'],
+  ])('converts %s to %s', (input, expected) => {
+    expect(toWords.convert(input, natural)).toBe(expected);
+  });
+
+  test('inflects scale nouns within a currency amount', () => {
+    expect(toWords.convert(201_000_000, { ...natural, currency: true })).toBe(`zweihunderteine Million ${currency}`);
+  });
+
+  test('uses the combining form for an ordinal ending in a scale', () => {
+    expect(toWords.toOrdinal(201_000_000, natural)).toBe('zweihunderteinmillionste');
+  });
+});
+
 describe('Output style options', () => {
   const styled = new ToWords({ localeCode });
   // hyphenate applies to English only, so the output is unchanged.

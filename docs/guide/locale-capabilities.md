@@ -9,7 +9,7 @@ description: Generated, machine-verifiable feature support for every to-words lo
 
 This reference is generated from the locale configurations shipped by the package. It is checked in CI, so the documentation and runtime manifest cannot silently drift apart.
 
-**137 locales** · **137 ordinal** · **101 fraction style** · **41 cardinal gender** · **12 ordinal gender** · **2 formal numeral locales**
+**137 locales** · **137 ordinal** · **101 fraction style** · **41 cardinal gender** · **27 ordinal gender** · **2 formal numeral locales**
 
 ## Programmatic Usage
 
@@ -129,16 +129,16 @@ Cardinal, currency, and digit-style decimal conversion are part of every locale 
 | `fa-IR`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `fi-FI`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `fil-PH` | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
-| `fr-BE`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-CA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-CH`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-CI`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-CM`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-DZ`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-FR`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-MA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-MG`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `fr-SA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-BE`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-CA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-CH`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-CI`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-CM`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-DZ`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-FR`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-MA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-MG`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `fr-SA`  | Base thousand    | 10^27               | 10^30 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `gu-IN`  | Indian           | 10^7                | 10^19 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ha-NG`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `hbo-IL` | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Cardinal           | No     | —                                                 | 2                 |
@@ -149,7 +149,7 @@ Cardinal, currency, and digit-style decimal conversion are part of every locale 
 | `id-ID`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ig-NG`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `is-IS`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Cardinal           | No     | —                                                 | 2                 |
-| `it-IT`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `it-IT`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Ordinal            | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ja-JP`  | East Asian       | 10^20               | 10^24 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `jv-ID`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
 | `ka-GE`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
@@ -171,10 +171,10 @@ Cardinal, currency, and digit-style decimal conversion are part of every locale 
 | `or-IN`  | Indian           | 10^7                | 10^19 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `pa-IN`  | Indian           | 10^7                | 10^19 - 1                | Yes     | —                  | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `pl-PL`  | Base thousand    | 10^21               | 10^24 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 2                 |
-| `pt-AO`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `pt-BR`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `pt-MZ`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
-| `pt-PT`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `pt-AO`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `pt-BR`  | Base thousand    | 10^15               | 10^18 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `pt-MZ`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
+| `pt-PT`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ro-RO`  | Base thousand    | 10^18               | 10^21 - 1                | Yes     | Cardinal + ordinal | No     | 1, 2, 3, 4, 5, 6                                  | 2                 |
 | `ru-RU`  | Base thousand    | 10^21               | 10^24 - 1                | Yes     | Cardinal           | No     | 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 | 2                 |
 | `si-LK`  | Locale-specific  | 10^12               | 10^15 - 1                | Yes     | —                  | No     | —                                                 | 2                 |
