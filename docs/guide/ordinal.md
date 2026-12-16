@@ -22,6 +22,8 @@ toOrdinal(1, { localeCode: 'fr-FR' }); // "Premier"
 toOrdinal(1, { localeCode: 'es-ES' }); // "Primero"
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=ordinal&value=21)
+
 ## Class API
 
 ```js

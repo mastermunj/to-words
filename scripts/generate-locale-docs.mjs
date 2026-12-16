@@ -21,64 +21,8 @@ const entries = Object.keys(LOCALES)
     };
   });
 
-function renderTable(headers, rows) {
-  const widths = headers.map((header, column) => Math.max(header.length, ...rows.map((row) => row[column].length)));
-  const renderRow = (row) => `| ${row.map((value, column) => value.padEnd(widths[column])).join(' | ')} |`;
-
-  return [renderRow(headers), renderRow(widths.map((width) => '-'.repeat(width))), ...rows.map(renderRow)];
-}
-
-function renderGender(capabilities) {
-  if (capabilities.gender.cardinal && capabilities.gender.ordinal) {
-    return 'Cardinal + ordinal';
-  }
-  if (capabilities.gender.cardinal) {
-    return 'Cardinal';
-  }
-  if (capabilities.gender.ordinal) {
-    return 'Ordinal';
-  }
-  return '—';
-}
-
-function renderFractionDigits(capabilities) {
-  return capabilities.decimals.fraction ? capabilities.decimals.fractionDigits.join(', ') : '—';
-}
-
-function renderNumberingSystem(system) {
-  return {
-    'base-thousand': 'Base thousand',
-    indian: 'Indian',
-    'east-asian': 'East Asian',
-    'locale-specific': 'Locale-specific',
-  }[system];
-}
-
-function renderLargestMagnitude(range) {
-  return range.largestNamedMagnitudeExponent === null
-    ? range.largestNamedMagnitude
-    : `10^${range.largestNamedMagnitudeExponent}`;
-}
-
-function renderMaximum(range) {
-  const maximum = range.maximumSupported.cardinal;
-  return /^9+$/.test(maximum) ? `10^${maximum.length} - 1` : maximum;
-}
-
 function renderDocument() {
   const count = (predicate) => entries.filter(predicate).length;
-  const rows = entries.map(({ localeCode, capabilities, metadata }) => [
-    `\`${localeCode}\``,
-    renderNumberingSystem(metadata.numbering.system),
-    renderLargestMagnitude(metadata.range),
-    renderMaximum(metadata.range),
-    capabilities.ordinal ? 'Yes' : 'No',
-    renderGender(capabilities),
-    capabilities.formal ? 'Yes' : 'No',
-    renderFractionDigits(capabilities),
-    String(capabilities.currencyPrecision),
-  ]);
-
   return [
     '---',
     'title: Locale Capability Manifest | to-words',
@@ -141,20 +85,7 @@ function renderDocument() {
     '',
     '## All Locales',
     '',
-    ...renderTable(
-      [
-        'Locale',
-        'Numbering system',
-        'Largest named scale',
-        'Maximum verified integer',
-        'Ordinal',
-        'Gender',
-        'Formal',
-        'Fraction digits',
-        'Currency decimals',
-      ],
-      rows,
-    ),
+    'Search the [locale directory](/locales/) and expand **Details** for supported features, precision and verified limits for each conversion mode.',
     '',
   ].join('\n');
 }

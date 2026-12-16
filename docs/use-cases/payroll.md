@@ -31,6 +31,8 @@ payoutWords('87500.00', 'en-IN');
 payoutWords('87500.00', 'ar-SA');
 ```
 
+[Try in playground →](/playground?locale=en-IN&mode=currency&value=87500.00&doNotAddOnly=true&compare=ar-SA)
+
 ## Payslip PDF Example (Node.js)
 
 ```js

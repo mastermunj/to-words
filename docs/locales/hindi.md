@@ -19,7 +19,7 @@ faq:
 
 # Hindi Number to Words in JavaScript (hi-IN)
 
-Convert numbers to **Hindi words** in JavaScript and TypeScript using `to-words` — the only npm library with native Devanagari script, Indian scale (लाख, करोड़, अरब), and currency support.
+Convert numbers to **Hindi words** in JavaScript and TypeScript using `to-words` with Devanagari script, Indian scale (लाख, करोड़, अरब), and currency support.
 
 > **Locale codes:** `hi-IN` · **Numbering system:** Indian · **Currency:** Rupee / Paise · **Script:** Devanagari
 

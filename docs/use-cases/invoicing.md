@@ -9,7 +9,7 @@ head:
 
 # Invoice Amount in Words
 
-Most invoicing regulations globally require the total to be written in words. `to-words` handles 138 locales — generate the right phrase for every customer's jurisdiction.
+Print an invoice total in words with the currency and language your customer expects.
 
 ## The Problem
 
@@ -34,23 +34,33 @@ invoiceWords(1234.56, 'ar-SA');
 // "فقط ألف ومائتان وأربعة وثلاثون ريالًا وست وخمسون هللةً لا غير"
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=currency&value=1234.56&compare=hi-IN)
+
 ## Multi-Locale Invoice Example
 
+Use the same currency for every translation of an invoice. For a USD invoice in France, supply French names for the dollar and cent. The default for `fr-FR` is the euro.
+
 ```js
-const locales = ['en-US', 'hi-IN', 'es-ES', 'ar-SA'];
+import { toCurrency } from 'to-words';
+
 const amount = '12500.75';
-
-const totals = locales.map((localeCode) => ({
-  localeCode,
-  words: toCurrency(amount, { localeCode }),
-}));
+const english = toCurrency(amount, { localeCode: 'en-US' });
+const french = toCurrency(amount, {
+  localeCode: 'fr-FR',
+  currencyOptions: {
+    name: 'Dollar américain',
+    singular: 'Dollar américain',
+    plural: 'Dollars américains',
+    symbol: 'USD',
+    fractionalUnit: { name: 'Cent', singular: 'Cent', plural: 'Cents', symbol: '¢' },
+  },
+});
 ```
-
-This pattern works well when a billing system must generate the same invoice in the seller's language, the buyer's language, and a compliance language.
 
 ## With PDFKit (Node.js)
 
 ```js
+import fs from 'node:fs';
 import PDFDocument from 'pdfkit';
 import { toCurrency } from 'to-words';
 

@@ -27,6 +27,8 @@ legalAmount('25000.75', 'en-GB');
 legalAmount('25000.75', 'en-IN');
 ```
 
+[Try in playground →](/playground?locale=en-IN&mode=currency&value=25000.75&doNotAddOnly=true&compare=en-GB)
+
 ## Clause Example
 
 ```txt

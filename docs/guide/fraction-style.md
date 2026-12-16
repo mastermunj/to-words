@@ -23,9 +23,14 @@ tw.convert(0.45, { decimalStyle: 'fraction' });
 // "Zero And Forty Five Hundredths"
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=words&value=0.45&decimalStyle=fraction)
+
 ## Currency and Cheque Flows
 
 ```js
+import { ToWords } from 'to-words/en-US';
+
+const tw = new ToWords();
 tw.convert(1234.56, { decimalStyle: 'fraction' });
 
 tw.convert(1234.56, {
@@ -61,23 +66,9 @@ The denominator is singular when the fractional value is 1 and plural otherwise,
 
 Russian, Ukrainian, Belarusian, Polish, Czech and Slovak go up to 15 decimal places. For more places than a locale has words for, the conversion falls back to the default style without an error.
 
-## Supported Locales (100)
+## Supported locales
 
-| Language group     | Locales                                                                                                                                                                                                                 |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **English**        | en-AE, en-AU, en-BD, en-CA, en-GB, en-GH, en-HK, en-IE, en-IN, en-IQ, en-JM, en-KE, en-LK, en-MA, en-MM, en-MU, en-MY, en-NG, en-NP, en-NZ, en-OM, en-PH, en-PK, en-SA, en-SG, en-TT, en-TZ, en-UG, en-US, en-ZA, en-ZW |
-| **German**         | de-AT, de-CH, de-DE                                                                                                                                                                                                     |
-| **French**         | fr-BE, fr-CA, fr-CH, fr-CI, fr-CM, fr-DZ, fr-FR, fr-MA, fr-MG, fr-SA                                                                                                                                                    |
-| **Spanish**        | es-AR, es-CL, es-CO, es-DO, es-ES, es-MX, es-PE, es-US, es-VE                                                                                                                                                           |
-| **Portuguese**     | pt-AO, pt-BR, pt-MZ, pt-PT                                                                                                                                                                                              |
-| **Italian**        | it-IT                                                                                                                                                                                                                   |
-| **Dutch**          | nl-NL, nl-SR                                                                                                                                                                                                            |
-| **Scandinavian**   | da-DK, nb-NO, sv-SE                                                                                                                                                                                                     |
-| **Other European** | be-BY, bg-BG, ca-ES, cs-CZ, el-GR, hr-HR, hu-HU, lv-LV, pl-PL, ro-RO, ru-RU, sk-SK, sl-SI, sq-AL, sr-RS, uk-UA                                                                                                          |
-| **Indic**          | as-IN, bn-BD, bn-IN, gu-IN, hi-IN, kn-IN, ml-IN, mr-IN, ne-NP, or-IN, pa-IN, ta-IN, te-IN                                                                                                                               |
-| **Others**         | af-ZA, fa-IR, he-IL, id-ID, ka-GE, ms-MY, ms-SG, ur-PK, vi-VN                                                                                                                                                           |
-
-Locales not listed (Arabic, East Asian and Turkic locales, among others) don't support fraction style yet; passing the option falls back to the default style. The [capability matrix](/guide/locale-capabilities) shows the same per locale.
+[Browse locales that support fraction style](/locales/?feature=fraction). Open **Details** to see the supported decimal places. Other locales fall back to the default style.
 
 ## When To Use It
 

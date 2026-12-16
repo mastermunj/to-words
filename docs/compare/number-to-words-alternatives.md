@@ -23,7 +23,6 @@ Choosing a number-to-words npm package? This page compares actively used options
 | Currency conversion mode       | ✅              | ❌              | ❌             | ❌             | ✅            |
 | Ordinal conversion             | ✅              | ✅              | ❌             | ❌             | ✅            |
 | Subpath locale imports         | ✅              | ❌              | ❌             | ❌             | ✅            |
-| Last publish recency           | 2026            | 2018            | 2021           | 2023           | 2026          |
 
 ## Where to-words Wins
 
@@ -51,7 +50,7 @@ import { toWords } from 'to-words';
 toWords(12345, { localeCode: 'en-US' }); // "Twelve Thousand Three Hundred Forty Five"
 ```
 
-The main difference: to-words returns title-cased output and requires a `localeCode`.
+The default output is title-cased. Use `{ casing: 'lower', hyphenate: true }` for lowercase English compounds. Omitting `localeCode` enables automatic detection. Check [ordinal and decimal differences](/guide/migration#migrating-from-number-to-words) before switching.
 
 ## Migration from written-number
 

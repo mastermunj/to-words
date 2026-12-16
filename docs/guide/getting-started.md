@@ -7,77 +7,61 @@ head:
       content: number to words npm install, number to words typescript, toWords javascript
 ---
 
-# Getting Started
+# Getting started
 
-`to-words` gives you three integration styles: a reusable class, full-bundle functional helpers, and per-locale tree-shakeable imports. Pick the smallest surface that matches your runtime and bundle-size needs.
+Install `to-words` and choose a [locale](/locales/). This example uses US English.
 
 ## Installation
 
-```bash
+::: code-group
+
+```bash [npm]
 npm install to-words
-# or
-yarn add to-words
-# or
+```
+
+```bash [pnpm]
 pnpm add to-words
 ```
 
-Node.js `>= 20` is the supported baseline. For browsers, the package ships ESM, CommonJS, and UMD builds.
+```bash [yarn]
+yarn add to-words
+```
 
-## Quick First Conversion
+:::
+
+## Quick first conversion
+
+```js
+import { toWords, toCurrency, toOrdinal } from 'to-words/en-US';
+
+toWords(42); // "Forty Two"
+toCurrency('1.25'); // "One Dollar And Twenty Five Cents Only"
+toOrdinal(3); // "Third"
+```
+
+[Try these options in the playground](/playground?mode=words&value=42&locale=en-US)
+
+## Choose an import
+
+Use a single locale for the smallest browser bundle. For a language picker, import from the package root and pass a locale with each call.
 
 ```js
 import { toWords } from 'to-words';
 
-toWords(12345, { localeCode: 'en-US' });
-// "Twelve Thousand Three Hundred Forty Five"
+toWords(42, { localeCode: 'fr-FR' }); // "Quarante-Deux"
 ```
 
-## Three ways to use it
-
-**1. Class-based** — best for high-volume workloads:
+For repeated conversions with shared settings, create a reusable instance.
 
 ```js
-import { ToWords } from 'to-words';
+import { ToWords } from 'to-words/en-US';
 
-const tw = new ToWords({ localeCode: 'en-US' });
-tw.convert(12345); // "Twelve Thousand Three Hundred Forty Five"
-tw.convert(100, { currency: true }); // "One Hundred Dollars Only"
-tw.toOrdinal(3); // "Third"
+const words = new ToWords({ converterOptions: { casing: 'lower' } });
+words.convert(42); // "forty two"
+words.toOrdinal(3, { casing: 'lower' }); // "third"
 ```
 
-Use this when you want to instantiate once and convert many values with the same locale or default options.
-
-**2. Functional (full bundle)** — one-liners with all 138 locales:
-
-```js
-import { detectLocale, resolveLocale, toWords, toOrdinal, toCurrency } from 'to-words';
-
-toWords(12345, { localeCode: 'en-US' });
-toCurrency(100, { localeCode: 'en-US' });
-toOrdinal(3, { localeCode: 'en-US' });
-
-// Or let the runtime locale decide
-const locale = detectLocale('en-US');
-toCurrency(100, { localeCode: locale });
-
-// Dynamic input is canonicalized and narrowed to LocaleCode
-const requestedLocale = resolveLocale('EN_us'); // 'en-US'
-if (requestedLocale) toWords(12345, { localeCode: requestedLocale });
-```
-
-This is the simplest API when locale changes at runtime, for example from a user profile or a language picker.
-
-**3. Per-locale import** — fully tree-shakeable and the smallest bundle option:
-
-```js
-import { toWords, toOrdinal, toCurrency } from 'to-words/en-US';
-
-toWords(12345); // locale baked in
-toCurrency(100);
-toOrdinal(3);
-```
-
-Choose this when your bundle only needs one locale or a tiny, known set of locales.
+Use Node.js 20 or newer, or a modern browser with BigInt support.
 
 ## Browser and CDN Usage
 
@@ -100,13 +84,12 @@ npx to-words --locale en-US -- -5
 npx to-words --detect-locale
 ```
 
-## Which API Should You Choose?
+## What are you building?
 
-- Use the class API when one instance will convert many numbers at the same locale
-- Use full-bundle functions when locale comes from runtime state
-- Use per-locale imports when bundle size matters most
-- Use string input for values where decimal precision must be preserved exactly, such as `'500.500'`
-- Use the default strict range for verified output; pass `rangeMode: 'compose'` only for intentional legacy scale composition
+- [Invoice or cheque amounts in words](/tools/) for dollars, rupees, paise and cents
+- [Indian numbering](/tools/lakh-crore) with lakh and crore
+- [Typed, reusable settings](/guide/typescript) for a TypeScript project
+- [A multilingual application](/guide/performance) with on-demand languages
 
 ## Next steps
 

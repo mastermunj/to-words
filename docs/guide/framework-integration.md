@@ -21,6 +21,8 @@ export function PriceInWords({ amount }: { amount: number }) {
 }
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=currency&value=42)
+
 ## Vue 3
 
 ```vue
@@ -72,28 +74,36 @@ export class ToWordsPipe implements PipeTransform {
 ## Next.js and SSR
 
 ```tsx
-import { toCurrency } from 'to-words';
+import { resolveLocale, toCurrency } from 'to-words';
 
 export default function AmountInWords({ amount, locale }: { amount: number; locale: string }) {
-  return <p>{toCurrency(amount, { localeCode: locale })}</p>;
+  const localeCode = resolveLocale(locale) ?? 'en-US';
+  return <p>{toCurrency(amount, { localeCode })}</p>;
 }
 ```
 
 Use the full bundle in SSR when locale comes from request headers, cookies, or user preferences.
 
-A client component can let the user switch locale:
+Start the client with the same locale as the server to avoid hydration mismatches. This example starts in US English and lets the user switch both language and currency. It does not convert exchange rates.
 
 ```tsx
 'use client';
 
 import { useState } from 'react';
-import { toCurrency, detectLocale } from 'to-words';
+import { toCurrency, type LocaleCode } from 'to-words';
+import { isSupportedLocale } from 'to-words/manifest';
 
 export function CurrencyDisplay({ amount }: { amount: number }) {
-  const [locale, setLocale] = useState(detectLocale('en-US'));
+  const [locale, setLocale] = useState<LocaleCode>('en-US');
   return (
     <div>
-      <select value={locale} onChange={(e) => setLocale(e.target.value)}>
+      <select
+        aria-label="Language and region"
+        value={locale}
+        onChange={(e) => {
+          if (isSupportedLocale(e.target.value)) setLocale(e.target.value);
+        }}
+      >
         <option value="en-US">English (US)</option>
         <option value="fr-FR">French</option>
         <option value="hi-IN">Hindi</option>
@@ -109,15 +119,20 @@ export function CurrencyDisplay({ amount }: { amount: number }) {
 
 ```ts
 import express from 'express';
-import { toWords } from 'to-words';
+import { resolveLocale, toWords } from 'to-words';
 
 const app = express();
 
 app.get('/convert', (req, res) => {
-  const locale = String(req.query.locale ?? req.headers['accept-language']?.split(',')[0] ?? 'en-US');
+  const preference = String(req.query.locale ?? req.acceptsLanguages()[0] ?? 'en-US');
+  const localeCode = resolveLocale(preference);
+  if (!localeCode) {
+    res.status(400).json({ error: 'Unsupported locale' });
+    return;
+  }
   const number = String(req.query.number ?? '0');
   try {
-    res.json({ result: toWords(number, { localeCode: locale }) });
+    res.json({ result: toWords(number, { localeCode }) });
   } catch (e) {
     res.status(400).json({ error: (e as Error).message });
   }

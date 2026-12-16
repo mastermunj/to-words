@@ -1,6 +1,7 @@
-import LOCALES from '../../../src/locales/index.ts';
-import { deriveLocaleCapabilities, deriveLocaleMetadata } from '../../../src/locale-contract.ts';
-import { LOCALE_LANGUAGE_IDENTITIES } from '../../../scripts/locale-language-identities.ts';
+import { ToWords, type LocaleCode } from '../../../src/ToWords.js';
+import LOCALES from '../../../src/locales/index.js';
+import { deriveLocaleCapabilities, deriveLocaleMetadata } from '../../../src/locale-contract.js';
+import { LOCALE_LANGUAGE_IDENTITIES } from '../../../scripts/locale-language-identities.js';
 
 type DirectoryRow = {
   code: string;
@@ -8,12 +9,20 @@ type DirectoryRow = {
   country: string;
   flag: string;
   currency: string;
-  numberingSystem: 'Base thousand' | 'Indian' | 'East Asian' | 'Locale-specific';
+  precision: number;
   ordinal: boolean;
+  fractionDigits: readonly number[];
+  limits: ReturnType<typeof deriveLocaleMetadata>['range']['maximumSupported'];
+  scale: string;
+  regionPath?: string;
+  numberingSystem: 'Base thousand' | 'Indian' | 'East Asian' | 'Locale-specific';
+  ordinalGender: boolean;
+  hyphenate: boolean;
+  example: string;
   gender: boolean;
   fractionStyle: boolean;
   formal: boolean;
-  page?: string;
+  page: string;
 };
 
 const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
@@ -45,20 +54,13 @@ function renderNumberingSystem(
   return labels[system];
 }
 
-function getCurrencySummary(code: string): string {
-  const LocaleClass = LOCALES[code];
-  const config = new LocaleClass().config;
-  const symbol = config.currency.symbol ? ` ${config.currency.symbol}` : '';
-
-  return `${config.currency.plural}${symbol}`;
-}
-
 const collator = new Intl.Collator('en', { sensitivity: 'base' });
 
 export const localeDirectoryRows: DirectoryRow[] = Object.keys(LOCALES)
   .map((code) => {
     const [languageCode, regionCode] = code.split('-');
-    const config = new LOCALES[code]().config;
+    const converter = new ToWords({ localeCode: code as LocaleCode });
+    const config = converter.getLocale().config;
     const capabilities = deriveLocaleCapabilities(config);
     const metadata = deriveLocaleMetadata(config);
 
@@ -67,9 +69,19 @@ export const localeDirectoryRows: DirectoryRow[] = Object.keys(LOCALES)
       language: getLanguageName(languageCode),
       country: getCountryName(regionCode),
       flag: regionToFlag(regionCode),
-      currency: getCurrencySummary(code),
-      numberingSystem: renderNumberingSystem(metadata.numbering.system),
+      precision: capabilities.currencyPrecision,
+      limits: metadata.range.maximumSupported,
+      scale: metadata.range.largestNamedMagnitude,
       ordinal: capabilities.ordinal,
+      fractionDigits: capabilities.decimals.fractionDigits,
+      regionPath: ['en-IN', 'en-GB', 'en-US', 'en-OM', 'zh-CN', 'hi-IN'].includes(code)
+        ? '/regions/' + code
+        : undefined,
+      currency: [config.currency.plural, config.currency.symbol].filter(Boolean).join(' '),
+      numberingSystem: renderNumberingSystem(metadata.numbering.system),
+      ordinalGender: capabilities.gender.ordinal,
+      hyphenate: Boolean(config.compoundHyphen),
+      example: converter.convert(42),
       gender: capabilities.gender.cardinal,
       fractionStyle: capabilities.decimals.fraction,
       formal: capabilities.formal,

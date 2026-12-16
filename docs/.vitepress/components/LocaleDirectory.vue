@@ -1,194 +1,160 @@
-<template>
-  <div class="directory-shell">
-    <div class="directory-toolbar">
-      <label class="directory-search">
-        <span>Search locales</span>
-        <input v-model="query" type="search" placeholder="Try Hindi, ar-SA, Euro, Indian, feminine…" />
-      </label>
-
-      <div class="directory-stats">
-        <span>{{ filteredRows.length }} locales</span>
-        <span>{{ documentedRows }} with dedicated landing pages</span>
-      </div>
-    </div>
-
-    <div class="directory-table-wrap">
-      <table class="directory-table">
-        <thead>
-          <tr>
-            <th>Locale</th>
-            <th>Language</th>
-            <th>Currency</th>
-            <th>Numbering</th>
-            <th>Ordinal</th>
-            <th>Gender</th>
-            <th>Fraction</th>
-            <th>Formal</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="row in filteredRows" :id="`locale-${row.code.toLowerCase()}`" :key="row.code">
-            <td>
-              <div class="locale-cell">
-                <span class="flag">{{ row.flag }}</span>
-                <code>{{ row.code }}</code>
-              </div>
-            </td>
-            <td>
-              <a v-if="row.page" :href="withBase(row.page)">{{ row.language }}</a>
-              <span v-else>{{ row.language }}</span>
-              <div class="country">{{ row.country }}</div>
-            </td>
-            <td>{{ row.currency }}</td>
-            <td>{{ row.numberingSystem }}</td>
-            <td>{{ row.ordinal ? 'Yes' : 'No' }}</td>
-            <td>{{ row.gender ? 'Yes' : 'No' }}</td>
-            <td>{{ row.fractionStyle ? 'Yes' : 'No' }}</td>
-            <td>{{ row.formal ? 'Yes' : 'No' }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, onMounted, watch } from 'vue';
 import { withBase } from 'vitepress';
-import { localeDirectoryRows } from '../data/localeDirectory';
+import { data as locales } from '../data/locales.data';
+import CopyButton from './CopyButton.vue';
 
 const query = ref('');
-
-const filteredRows = computed(() => {
-  const normalizedQuery = query.value.trim().toLowerCase();
-  if (!normalizedQuery) {
-    return localeDirectoryRows;
+const numbering = ref('');
+const feature = ref('');
+const precision = ref('');
+onMounted(() => {
+  const filter = new URLSearchParams(window.location.search).get('feature');
+  if (filter && ['ordinal', 'hyphenate', 'gender', 'fraction', 'formal'].includes(filter)) {
+    feature.value = filter;
   }
-
-  return localeDirectoryRows.filter((row) =>
-    [
-      row.code,
-      row.language,
-      row.country,
-      row.currency,
-      row.numberingSystem,
-      row.page ? 'documented' : 'undocumented',
-      row.gender ? 'feminine masculine gender' : '',
-      row.fractionStyle ? 'fraction legal decimal' : '',
-      row.formal ? 'formal financial' : '',
-    ]
-      .join(' ')
-      .toLowerCase()
-      .includes(normalizedQuery),
-  );
+  const id = window.location.hash.slice(1);
+  if (id.startsWith('locale-')) {
+    const details = document.getElementById(id)?.querySelector('details');
+    if (details) {
+      details.open = true;
+    }
+  }
 });
-
-const documentedRows = localeDirectoryRows.filter((row) => Boolean(row.page)).length;
+watch(feature, (value) => {
+  const url = new URL(window.location.href);
+  if (value) {
+    url.searchParams.set('feature', value);
+  } else {
+    url.searchParams.delete('feature');
+  }
+  if (url.href !== window.location.href) {
+    history.replaceState(history.state, '', url);
+  }
+});
+const precisions = [...new Set(locales.map((row) => row.precision))].sort();
+const limit = (n: string) => (/^9+$/.test(n) ? '10^' + n.length + ' − 1' : n);
+const scale = (n: string) => (/^10+$/.test(n) ? '10^' + (n.length - 1) : n);
+const systems = [...new Set(locales.map((item) => item.numberingSystem))].sort();
+const filtered = computed(() => {
+  const terms = query.value.toLowerCase().trim().replaceAll('_', '-').split(/\s+/);
+  return locales.filter((row) => {
+    const features = [
+      row.numberingSystem === 'Indian' ? 'lakh crore' : '',
+      row.ordinal ? 'ordinal' : '',
+      row.hyphenate ? 'hyphenate' : '',
+      row.gender || row.ordinalGender ? 'gender feminine masculine' : '',
+      row.fractionStyle ? 'fraction decimal' : '',
+      row.formal ? 'formal financial' : '',
+    ].join(' ');
+    const text = [row.language, row.country, row.code, row.currency, row.numberingSystem, features]
+      .join(' ')
+      .toLowerCase();
+    return (
+      (!numbering.value || numbering.value === row.numberingSystem) &&
+      (!precision.value || String(row.precision) === precision.value) &&
+      features.includes(feature.value) &&
+      terms.every((term) => text.includes(term))
+    );
+  });
+});
 </script>
 
-<style scoped>
-.directory-shell {
-  margin-top: 1.5rem;
-}
-
-.directory-toolbar {
-  display: flex;
-  gap: 1rem;
-  justify-content: space-between;
-  align-items: end;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
-}
-
-.directory-search {
-  display: grid;
-  gap: 0.4rem;
-  min-width: min(100%, 28rem);
-}
-
-.directory-search span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--vp-c-text-2);
-}
-
-.directory-search input {
-  width: 100%;
-  padding: 0.8rem 0.95rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-}
-
-.directory-stats {
-  display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.directory-stats span {
-  padding: 0.4rem 0.75rem;
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
-  font-size: 0.85rem;
-}
-
-.directory-table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 16px;
-  background: var(--vp-c-bg-soft);
-}
-
-.directory-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.93rem;
-}
-
-.directory-table th,
-.directory-table td {
-  padding: 0.8rem 0.9rem;
-  border-bottom: 1px solid var(--vp-c-divider);
-  text-align: left;
-  vertical-align: top;
-}
-
-.directory-table th {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--vp-c-text-2);
-}
-
-.locale-cell {
-  display: flex;
-  gap: 0.55rem;
-  align-items: center;
-}
-
-.flag {
-  font-size: 1.05rem;
-}
-
-.country {
-  margin-top: 0.2rem;
-  color: var(--vp-c-text-2);
-  font-size: 0.82rem;
-}
-
-@media (max-width: 768px) {
-  .directory-table {
-    font-size: 0.88rem;
-  }
-
-  .directory-table th,
-  .directory-table td {
-    padding: 0.7rem 0.75rem;
-  }
-}
-</style>
+<template>
+  <main class="tw-landing tw-directory">
+    <header class="tw-hero compact">
+      <h1>Locale directory</h1>
+      <p>Find a language, check its currency and try a conversion.</p>
+    </header>
+    <div class="directory-filters">
+      <input
+        class="tw-field"
+        type="search"
+        v-model="query"
+        aria-label="Search locales"
+        placeholder="Language, code or currency"
+      />
+      <select class="tw-field" aria-label="Numbering system" v-model="numbering">
+        <option value="">All systems</option>
+        <option v-for="system in systems" :key="system">{{ system }}</option>
+      </select>
+      <select class="tw-field" aria-label="Feature" v-model="feature">
+        <option value="">All features</option>
+        <option value="ordinal">Ordinals</option>
+        <option value="hyphenate">Hyphenation</option>
+        <option value="gender">Gender</option>
+        <option value="fraction">Fractions</option>
+        <option value="formal">Formal numerals</option>
+      </select>
+      <select class="tw-field" aria-label="Currency precision" v-model="precision">
+        <option value="">Any precision</option>
+        <option v-for="n in precisions" :key="n" :value="String(n)">{{ n }} decimals</option>
+      </select>
+    </div>
+    <div class="tw-tools">
+      <span role="status">{{ filtered.length }} of {{ locales.length }} locales</span
+      ><button v-if="query || numbering || feature || precision" @click="query = numbering = feature = precision = ''">
+        Clear filters</button
+      ><a :href="withBase('/guide/locale-capabilities')">Full capabilities →</a>
+    </div>
+    <ul class="directory-rows">
+      <li v-for="row in filtered" :key="row.code" :id="'locale-' + row.code.toLowerCase()">
+        <div class="region">
+          <span aria-hidden="true">{{ row.flag }}</span>
+          <div>
+            <a :href="withBase(row.regionPath ?? row.page + '?locale=' + row.code)"
+              >{{ row.language }} · {{ row.country }}</a
+            ><small>{{ row.code }}</small>
+          </div>
+        </div>
+        <div><bdi>{{ row.currency }}</bdi><small>{{ row.numberingSystem }}</small></div>
+        <div class="row-actions">
+          <CopyButton :text="`import { toWords } from 'to-words/${row.code}';`" label="Copy import" /><a
+            :href="withBase('/playground?locale=' + row.code)"
+            >Try ↗</a
+          >
+        </div>
+        <details class="tw-details">
+          <summary :aria-label="'Details for ' + row.code">Details</summary>
+          <dl>
+            <div>
+              <dt>Currency decimals</dt>
+              <dd>{{ row.precision }}</dd>
+            </div>
+            <div>
+              <dt>Fraction style · digits</dt>
+              <dd>{{ row.fractionDigits.join(', ') || 'Unavailable' }}</dd>
+            </div>
+            <div>
+              <dt>Ordinals</dt>
+              <dd>{{ row.ordinal ? 'Yes' : 'No' }}</dd>
+            </div>
+            <div>
+              <dt>Gender</dt>
+              <dd>
+                {{
+                  [row.gender && 'Cardinal', row.ordinalGender && 'Ordinal'].filter(Boolean).join(' + ') ||
+                  'Unavailable'
+                }}
+              </dd>
+            </div>
+            <div>
+              <dt>Formal numerals</dt>
+              <dd>{{ row.formal ? 'Yes' : 'No' }}</dd>
+            </div>
+            <div>
+              <dt>Largest named scale</dt>
+              <dd>{{ scale(row.scale) }}</dd>
+            </div>
+            <div v-for="(n, form) in row.limits" :key="form">
+              <dt>Maximum · {{ form }}</dt>
+              <dd :title="n">{{ limit(n) }}</dd>
+            </div>
+          </dl>
+          <a :href="withBase(row.page + '?locale=' + row.code)">{{ row.language }} guide →</a>
+        </details>
+      </li>
+    </ul>
+    <p v-if="!filtered.length">No matching locales. Try a shorter search or clear the filters.</p>
+  </main>
+</template>

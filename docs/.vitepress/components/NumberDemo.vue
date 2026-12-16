@@ -1,811 +1,596 @@
-<template>
-  <div class="demo-widget">
-    <div class="demo-card">
-      <!-- Input row -->
-      <div class="demo-input-row">
-        <div class="demo-input-group">
-          <label for="demo-number">Enter a Number</label>
-          <input
-            id="demo-number"
-            v-model="numberValue"
-            type="text"
-            class="demo-number-input"
-            placeholder="Try any number…"
-            autocomplete="off"
-            spellcheck="false"
-            @input="convert"
-          />
-        </div>
-        <button class="demo-action-btn" title="Random number" aria-label="Generate random number" @click="randomNumber">
-          🎲
-        </button>
-      </div>
-
-      <!-- Controls row -->
-      <div class="demo-controls">
-        <div class="demo-input-group demo-locale-group">
-          <label for="demo-locale-search">Language &amp; Region</label>
-          <div class="demo-locale-wrapper" ref="localeWrapper">
-            <input
-              id="demo-locale-search"
-              v-model="localeSearch"
-              type="text"
-              class="demo-locale-input"
-              placeholder="Search locale…"
-              autocomplete="off"
-              spellcheck="false"
-              @focus="onLocaleFocus"
-              @blur="onLocaleBlur"
-              @input="onLocaleInput"
-              @keydown="onLocaleKeydown"
-            />
-            <div v-if="dropdownOpen" class="demo-locale-dropdown">
-              <div
-                v-for="(loc, i) in filteredLocales"
-                :key="loc.code"
-                class="demo-locale-option"
-                :class="{ highlighted: i === highlightIndex, selected: loc.code === selectedLocale }"
-                @mousedown.prevent="selectLocale(loc)"
-              >
-                <span class="demo-flag">{{ loc.flag }}</span>
-                <div class="demo-locale-details">
-                  <div class="demo-lang-country">{{ loc.language }} — {{ loc.country }}</div>
-                  <div class="demo-locale-code">{{ loc.code }}</div>
-                </div>
-              </div>
-              <div v-if="filteredLocales.length === 0" class="demo-no-results">No locales found</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-input-group">
-          <label>Mode</label>
-          <div class="demo-mode-group">
-            <button
-              v-for="m in modes"
-              :key="m.value"
-              class="demo-mode-btn"
-              :class="{ active: mode === m.value }"
-              @click="setMode(m.value)"
-            >
-              {{ m.label }}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Result -->
-      <div class="demo-result" :class="{ error: hasError }">
-        <span class="demo-result-text">{{ resultText }}</span>
-        <button class="demo-copy-btn" title="Copy result" @click="copyResult">
-          {{ copied ? '✅ Copied' : '📋 Copy' }}
-        </button>
-      </div>
-
-      <div class="demo-result-stats">
-        <span>📝 {{ wordCount }} words</span>
-        <span>🔤 {{ charCount }} characters</span>
-        <span class="demo-locale-badge">{{ selectedLocale }}</span>
-      </div>
-
-      <!-- Quick examples -->
-      <div class="demo-examples">
-        <p class="demo-examples-label">Quick Examples</p>
-        <div class="demo-example-grid">
-          <button v-for="ex in examples" :key="ex.value" class="demo-example-btn" @click="setExample(ex)">
-            <span class="demo-example-num">{{ ex.display }}</span>
-            <span class="demo-example-desc">{{ ex.desc }}</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stats bar -->
-    <div class="demo-stats-bar">
-      <span class="demo-stat">🌍 138 Locales</span>
-      <span class="demo-stat">⚡ 4M+ ops/sec</span>
-      <span class="demo-stat">📦 ~3 KB gzip</span>
-      <span class="demo-stat">🔷 TypeScript</span>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
-import { ToWords as EnglishToWords } from '../../../src/locales/en-US.ts';
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue';
+import { withBase } from 'vitepress';
+import { ToWords as English } from '../../../src/locales/en-US.ts';
+import type { ConverterOptions, LetterCase } from '../../../src/types';
+import { data as locales } from '../data/locales.data';
+import { presets, defaultMoney, parseMoney, literal, differences } from './playground';
+import CurrencyEditor from './CurrencyEditor.vue';
+import CopyButton from './CopyButton.vue';
+import LocalePicker from './LocalePicker.vue';
 
-// ---------------------------------------------------------------------------
-// Types
-// ---------------------------------------------------------------------------
-interface Locale {
-  code: string;
-  language: string;
-  country: string;
-  flag: string;
-}
-
-type DemoConverter = Pick<InstanceType<typeof EnglishToWords>, 'convert' | 'toOrdinal'>;
-type DemoLocaleModule = { ToWords: new () => DemoConverter };
-
-const localeModules = import.meta.glob<DemoLocaleModule>('../../../src/locales/*.ts');
-const englishConverter = new EnglishToWords();
-const converterCache = new Map<string, DemoConverter>([['en-US', englishConverter]]);
-
-async function getConverter(localeCode: string): Promise<DemoConverter> {
-  const cached = converterCache.get(localeCode);
-  if (cached) {
-    return cached;
-  }
-
-  const loadLocale = localeModules[`../../../src/locales/${localeCode}.ts`];
-  if (!loadLocale) {
-    throw new Error(`Unsupported locale: ${localeCode}`);
-  }
-
-  const localeModule = await loadLocale();
-  const converter = new localeModule.ToWords();
-  converterCache.set(localeCode, converter);
-  return converter;
-}
-
-// ---------------------------------------------------------------------------
-// Locale list
-// ---------------------------------------------------------------------------
-const LOCALES: Locale[] = [
-  { code: 'af-ZA', language: 'Afrikaans', country: 'South Africa', flag: '🇿🇦' },
-  { code: 'am-ET', language: 'Amharic', country: 'Ethiopia', flag: '🇪🇹' },
-  { code: 'ar-AE', language: 'Arabic', country: 'UAE', flag: '🇦🇪' },
-  { code: 'ar-DZ', language: 'Arabic', country: 'Algeria', flag: '🇩🇿' },
-  { code: 'ar-EG', language: 'Arabic', country: 'Egypt', flag: '🇪🇬' },
-  { code: 'ar-IQ', language: 'Arabic', country: 'Iraq', flag: '🇮🇶' },
-  { code: 'ar-LB', language: 'Arabic', country: 'Lebanon', flag: '🇱🇧' },
-  { code: 'ar-MA', language: 'Arabic', country: 'Morocco', flag: '🇲🇦' },
-  { code: 'ar-SA', language: 'Arabic', country: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: 'ar-SD', language: 'Arabic', country: 'Sudan', flag: '🇸🇩' },
-  { code: 'ar-YE', language: 'Arabic', country: 'Yemen', flag: '🇾🇪' },
-  { code: 'as-IN', language: 'Assamese', country: 'India', flag: '🇮🇳' },
-  { code: 'az-AZ', language: 'Azerbaijani', country: 'Azerbaijan', flag: '🇦🇿' },
-  { code: 'be-BY', language: 'Belarusian', country: 'Belarus', flag: '🇧🇾' },
-  { code: 'bg-BG', language: 'Bulgarian', country: 'Bulgaria', flag: '🇧🇬' },
-  { code: 'bn-BD', language: 'Bengali', country: 'Bangladesh', flag: '🇧🇩' },
-  { code: 'bn-IN', language: 'Bengali', country: 'India', flag: '🇮🇳' },
-  { code: 'ca-ES', language: 'Catalan', country: 'Spain', flag: '🇪🇸' },
-  { code: 'cs-CZ', language: 'Czech', country: 'Czech Republic', flag: '🇨🇿' },
-  { code: 'da-DK', language: 'Danish', country: 'Denmark', flag: '🇩🇰' },
-  { code: 'de-AT', language: 'German', country: 'Austria', flag: '🇦🇹' },
-  { code: 'de-CH', language: 'German', country: 'Switzerland', flag: '🇨🇭' },
-  { code: 'de-DE', language: 'German', country: 'Germany', flag: '🇩🇪' },
-  { code: 'el-GR', language: 'Greek', country: 'Greece', flag: '🇬🇷' },
-  { code: 'en-AE', language: 'English', country: 'UAE', flag: '🇦🇪' },
-  { code: 'en-AU', language: 'English', country: 'Australia', flag: '🇦🇺' },
-  { code: 'en-BD', language: 'English', country: 'Bangladesh', flag: '🇧🇩' },
-  { code: 'en-CA', language: 'English', country: 'Canada', flag: '🇨🇦' },
-  { code: 'en-GB', language: 'English', country: 'United Kingdom', flag: '🇬🇧' },
-  { code: 'en-GH', language: 'English', country: 'Ghana', flag: '🇬🇭' },
-  { code: 'en-HK', language: 'English', country: 'Hong Kong', flag: '🇭🇰' },
-  { code: 'en-IE', language: 'English', country: 'Ireland', flag: '🇮🇪' },
-  { code: 'en-IN', language: 'English', country: 'India', flag: '🇮🇳' },
-  { code: 'en-IQ', language: 'English', country: 'Iraq', flag: '🇮🇶' },
-  { code: 'en-JM', language: 'English', country: 'Jamaica', flag: '🇯🇲' },
-  { code: 'en-KE', language: 'English', country: 'Kenya', flag: '🇰🇪' },
-  { code: 'en-LK', language: 'English', country: 'Sri Lanka', flag: '🇱🇰' },
-  { code: 'en-MA', language: 'English', country: 'Morocco', flag: '🇲🇦' },
-  { code: 'en-MM', language: 'English', country: 'Myanmar', flag: '🇲🇲' },
-  { code: 'en-MU', language: 'English', country: 'Mauritius', flag: '🇲🇺' },
-  { code: 'en-MY', language: 'English', country: 'Malaysia', flag: '🇲🇾' },
-  { code: 'en-NG', language: 'English', country: 'Nigeria', flag: '🇳🇬' },
-  { code: 'en-NP', language: 'English', country: 'Nepal', flag: '🇳🇵' },
-  { code: 'en-NZ', language: 'English', country: 'New Zealand', flag: '🇳🇿' },
-  { code: 'en-OM', language: 'English', country: 'Oman', flag: '🇴🇲' },
-  { code: 'en-PH', language: 'English', country: 'Philippines', flag: '🇵🇭' },
-  { code: 'en-PK', language: 'English', country: 'Pakistan', flag: '🇵🇰' },
-  { code: 'en-SA', language: 'English', country: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: 'en-SG', language: 'English', country: 'Singapore', flag: '🇸🇬' },
-  { code: 'en-TT', language: 'English', country: 'Trinidad and Tobago', flag: '🇹🇹' },
-  { code: 'en-TZ', language: 'English', country: 'Tanzania', flag: '🇹🇿' },
-  { code: 'en-UG', language: 'English', country: 'Uganda', flag: '🇺🇬' },
-  { code: 'en-US', language: 'English', country: 'USA', flag: '🇺🇸' },
-  { code: 'en-ZA', language: 'English', country: 'South Africa', flag: '🇿🇦' },
-  { code: 'en-ZW', language: 'English', country: 'Zimbabwe', flag: '🇿🇼' },
-  { code: 'es-AR', language: 'Spanish', country: 'Argentina', flag: '🇦🇷' },
-  { code: 'es-CL', language: 'Spanish', country: 'Chile', flag: '🇨🇱' },
-  { code: 'es-CO', language: 'Spanish', country: 'Colombia', flag: '🇨🇴' },
-  { code: 'es-DO', language: 'Spanish', country: 'Dominican Republic', flag: '🇩🇴' },
-  { code: 'es-ES', language: 'Spanish', country: 'Spain', flag: '🇪🇸' },
-  { code: 'es-MX', language: 'Spanish', country: 'Mexico', flag: '🇲🇽' },
-  { code: 'es-PE', language: 'Spanish', country: 'Peru', flag: '🇵🇪' },
-  { code: 'es-US', language: 'Spanish', country: 'USA', flag: '🇺🇸' },
-  { code: 'es-VE', language: 'Spanish', country: 'Venezuela', flag: '🇻🇪' },
-  { code: 'et-EE', language: 'Estonian', country: 'Estonia', flag: '🇪🇪' },
-  { code: 'eu-ES', language: 'Basque', country: 'Spain', flag: '🇪🇸' },
-  { code: 'fa-IR', language: 'Persian', country: 'Iran', flag: '🇮🇷' },
-  { code: 'fi-FI', language: 'Finnish', country: 'Finland', flag: '🇫🇮' },
-  { code: 'fil-PH', language: 'Filipino', country: 'Philippines', flag: '🇵🇭' },
-  { code: 'fr-BE', language: 'French', country: 'Belgium', flag: '🇧🇪' },
-  { code: 'fr-CA', language: 'French', country: 'Canada', flag: '🇨🇦' },
-  { code: 'fr-CH', language: 'French', country: 'Switzerland', flag: '🇨🇭' },
-  { code: 'fr-CI', language: 'French', country: 'Côte d’Ivoire', flag: '🇨🇮' },
-  { code: 'fr-CM', language: 'French', country: 'Cameroon', flag: '🇨🇲' },
-  { code: 'fr-DZ', language: 'French', country: 'Algeria', flag: '🇩🇿' },
-  { code: 'fr-FR', language: 'French', country: 'France', flag: '🇫🇷' },
-  { code: 'fr-MA', language: 'French', country: 'Morocco', flag: '🇲🇦' },
-  { code: 'fr-MG', language: 'French', country: 'Madagascar', flag: '🇲🇬' },
-  { code: 'fr-SA', language: 'French', country: 'Saudi Arabia', flag: '🇸🇦' },
-  { code: 'gu-IN', language: 'Gujarati', country: 'India', flag: '🇮🇳' },
-  { code: 'ha-NG', language: 'Hausa', country: 'Nigeria', flag: '🇳🇬' },
-  { code: 'hbo-IL', language: 'Biblical Hebrew', country: 'Israel', flag: '🇮🇱' },
-  { code: 'he-IL', language: 'Hebrew', country: 'Israel', flag: '🇮🇱' },
-  { code: 'hi-IN', language: 'Hindi', country: 'India', flag: '🇮🇳' },
-  { code: 'hr-HR', language: 'Croatian', country: 'Croatia', flag: '🇭🇷' },
-  { code: 'hu-HU', language: 'Hungarian', country: 'Hungary', flag: '🇭🇺' },
-  { code: 'id-ID', language: 'Indonesian', country: 'Indonesia', flag: '🇮🇩' },
-  { code: 'ig-NG', language: 'Igbo', country: 'Nigeria', flag: '🇳🇬' },
-  { code: 'is-IS', language: 'Icelandic', country: 'Iceland', flag: '🇮🇸' },
-  { code: 'it-IT', language: 'Italian', country: 'Italy', flag: '🇮🇹' },
-  { code: 'ja-JP', language: 'Japanese', country: 'Japan', flag: '🇯🇵' },
-  { code: 'jv-ID', language: 'Javanese', country: 'Indonesia', flag: '🇮🇩' },
-  { code: 'ka-GE', language: 'Georgian', country: 'Georgia', flag: '🇬🇪' },
-  { code: 'km-KH', language: 'Khmer', country: 'Cambodia', flag: '🇰🇭' },
-  { code: 'kn-IN', language: 'Kannada', country: 'India', flag: '🇮🇳' },
-  { code: 'ko-KR', language: 'Korean', country: 'South Korea', flag: '🇰🇷' },
-  { code: 'lo-LA', language: 'Lao', country: 'Laos', flag: '🇱🇦' },
-  { code: 'lt-LT', language: 'Lithuanian', country: 'Lithuania', flag: '🇱🇹' },
-  { code: 'lv-LV', language: 'Latvian', country: 'Latvia', flag: '🇱🇻' },
-  { code: 'ml-IN', language: 'Malayalam', country: 'India', flag: '🇮🇳' },
-  { code: 'mr-IN', language: 'Marathi', country: 'India', flag: '🇮🇳' },
-  { code: 'ms-MY', language: 'Malay', country: 'Malaysia', flag: '🇲🇾' },
-  { code: 'ms-SG', language: 'Malay', country: 'Singapore', flag: '🇸🇬' },
-  { code: 'my-MM', language: 'Burmese', country: 'Myanmar', flag: '🇲🇲' },
-  { code: 'nb-NO', language: 'Norwegian', country: 'Norway', flag: '🇳🇴' },
-  { code: 'nl-NL', language: 'Dutch', country: 'Netherlands', flag: '🇳🇱' },
-  { code: 'nl-SR', language: 'Dutch', country: 'Suriname', flag: '🇸🇷' },
-  { code: 'ne-NP', language: 'Nepali', country: 'Nepal', flag: '🇳🇵' },
-  { code: 'or-IN', language: 'Odia', country: 'India', flag: '🇮🇳' },
-  { code: 'pa-IN', language: 'Punjabi', country: 'India', flag: '🇮🇳' },
-  { code: 'pl-PL', language: 'Polish', country: 'Poland', flag: '🇵🇱' },
-  { code: 'pt-AO', language: 'Portuguese', country: 'Angola', flag: '🇦🇴' },
-  { code: 'pt-BR', language: 'Portuguese', country: 'Brazil', flag: '🇧🇷' },
-  { code: 'pt-MZ', language: 'Portuguese', country: 'Mozambique', flag: '🇲🇿' },
-  { code: 'pt-PT', language: 'Portuguese', country: 'Portugal', flag: '🇵🇹' },
-  { code: 'ro-RO', language: 'Romanian', country: 'Romania', flag: '🇷🇴' },
-  { code: 'ru-RU', language: 'Russian', country: 'Russia', flag: '🇷🇺' },
-  { code: 'si-LK', language: 'Sinhala', country: 'Sri Lanka', flag: '🇱🇰' },
-  { code: 'sk-SK', language: 'Slovak', country: 'Slovakia', flag: '🇸🇰' },
-  { code: 'sl-SI', language: 'Slovenian', country: 'Slovenia', flag: '🇸🇮' },
-  { code: 'sq-AL', language: 'Albanian', country: 'Albania', flag: '🇦🇱' },
-  { code: 'sr-RS', language: 'Serbian', country: 'Serbia', flag: '🇷🇸' },
-  { code: 'sv-SE', language: 'Swedish', country: 'Sweden', flag: '🇸🇪' },
-  { code: 'sw-KE', language: 'Swahili', country: 'Kenya', flag: '🇰🇪' },
-  { code: 'sw-TZ', language: 'Swahili', country: 'Tanzania', flag: '🇹🇿' },
-  { code: 'ta-IN', language: 'Tamil', country: 'India', flag: '🇮🇳' },
-  { code: 'te-IN', language: 'Telugu', country: 'India', flag: '🇮🇳' },
-  { code: 'th-TH', language: 'Thai', country: 'Thailand', flag: '🇹🇭' },
-  { code: 'tr-TR', language: 'Turkish', country: 'Turkey', flag: '🇹🇷' },
-  { code: 'uk-UA', language: 'Ukrainian', country: 'Ukraine', flag: '🇺🇦' },
-  { code: 'ur-PK', language: 'Urdu', country: 'Pakistan', flag: '🇵🇰' },
-  { code: 'uz-UZ', language: 'Uzbek', country: 'Uzbekistan', flag: '🇺🇿' },
-  { code: 'vi-VN', language: 'Vietnamese', country: 'Vietnam', flag: '🇻🇳' },
-  { code: 'yo-NG', language: 'Yoruba', country: 'Nigeria', flag: '🇳🇬' },
-  { code: 'yue-HK', language: 'Cantonese', country: 'Hong Kong', flag: '🇭🇰' },
-  { code: 'zh-CN', language: 'Chinese', country: 'China', flag: '🇨🇳' },
-  { code: 'zh-TW', language: 'Chinese', country: 'Taiwan', flag: '🇹🇼' },
-  { code: 'zu-ZA', language: 'Zulu', country: 'South Africa', flag: '🇿🇦' },
-];
-
-// ---------------------------------------------------------------------------
-// State
-// ---------------------------------------------------------------------------
-const numberValue = ref('12345.67');
-const selectedLocale = ref('en-US');
-const mode = ref<'currency' | 'words' | 'ordinal'>('currency');
-const resultText = ref(englishConverter.convert(12345.67, { currency: true }));
-const hasError = ref(false);
-const copied = ref(false);
-let latestConversion = 0;
-
-const localeSearch = ref('');
-const dropdownOpen = ref(false);
-const highlightIndex = ref(-1);
-const localeWrapper = ref<HTMLElement | null>(null);
-
-const modes = [
-  { value: 'currency', label: '💰 Currency' },
-  { value: 'words', label: '🔤 Words' },
-  { value: 'ordinal', label: '🏅 Ordinal' },
-];
-
-const examples = [
-  { value: '42', display: '42', desc: 'The Answer', mode: 'words' },
-  { value: '1234.56', display: '1,234.56', desc: 'Currency', mode: 'currency' },
-  { value: '1000000', display: '1,000,000', desc: 'One Million', mode: 'words' },
-  { value: '1', display: '1st', desc: 'Ordinal', mode: 'ordinal' },
-  { value: '9007199254740993', display: '9×10¹⁵', desc: 'Beyond MAX_SAFE', mode: 'words' },
-  { value: '100000000000000000', display: '10¹⁷', desc: 'Quintillion', mode: 'words' },
-  { value: '-273.15', display: '-273.15', desc: 'Negative', mode: 'words' },
-  { value: '3.14159', display: 'π', desc: 'Pi', mode: 'words' },
-];
-
-// ---------------------------------------------------------------------------
-// Computed
-// ---------------------------------------------------------------------------
-const filteredLocales = computed(() => {
-  const q = localeSearch.value.toLowerCase();
-  // If value matches the display format of the currently selected locale, show all
-  const sel = LOCALES.find((l) => l.code === selectedLocale.value);
-  if (sel && localeSearch.value === `${sel.flag} ${sel.language} — ${sel.country} (${sel.code})`) {
-    return LOCALES;
-  }
-  return LOCALES.filter(
-    (l) =>
-      l.language.toLowerCase().includes(q) || l.country.toLowerCase().includes(q) || l.code.toLowerCase().includes(q),
-  );
-});
-
-const wordCount = computed(() => {
-  if (hasError.value) {
-    return 0;
-  }
-  return resultText.value.split(/\s+/).filter(Boolean).length;
-});
-
-const charCount = computed(() => {
-  if (hasError.value) {
-    return 0;
-  }
-  return resultText.value.length;
-});
-
-// ---------------------------------------------------------------------------
-// Methods
-// ---------------------------------------------------------------------------
-function localeDisplayText(loc: Locale) {
-  return `${loc.flag} ${loc.language} — ${loc.country} (${loc.code})`;
-}
-
-async function convert() {
-  const conversion = ++latestConversion;
-  const raw = numberValue.value.trim();
-  try {
-    const tw = await getConverter(selectedLocale.value);
-    let result: string;
-    if (mode.value === 'ordinal') {
-      const n = Number.parseInt(raw, 10);
-      if (Number.isNaN(n) || n < 0) {
-        throw new Error('Ordinal requires a non-negative integer');
-      }
-      result = tw.toOrdinal(n);
-    } else {
-      const n = raw.includes('.') || raw.length < 16 ? Number.parseFloat(raw) : raw;
-      if (typeof n === 'number' && Number.isNaN(n)) {
-        throw new Error('Please enter a valid number');
-      }
-      result = tw.convert(n, { currency: mode.value === 'currency' });
-    }
-    if (conversion === latestConversion) {
-      resultText.value = result;
-      hasError.value = false;
-    }
-  } catch (e: any) {
-    if (conversion === latestConversion) {
-      resultText.value = e.message ?? 'Error';
-      hasError.value = true;
-    }
-  }
-}
-
-function setMode(m: string) {
-  mode.value = m as any;
-  convert();
-}
-
-function setExample(ex: { value: string; mode: string }) {
-  numberValue.value = ex.value;
-  mode.value = ex.mode as any;
-  convert();
-}
-
-function randomNumber() {
-  const ranges = [
-    () => Math.floor(Math.random() * 1000),
-    () => (Math.random() * 10000).toFixed(2),
-    () => Math.floor(Math.random() * 1000000),
-  ];
-  numberValue.value = String(ranges[Math.floor(Math.random() * ranges.length)]());
-  convert();
-}
-
-async function copyResult() {
-  if (!resultText.value || hasError.value) {
+const props = defineProps<{ expanded?: boolean }>();
+const modes = { words: 'Words', currency: 'Currency', ordinal: 'Ordinal' };
+type Mode = keyof typeof modes;
+const useAnd = ref('');
+const ignoreDecimal = ref(false);
+const ignoreZero = ref(false);
+const compose = ref(false);
+const overrideMoney = ref(false);
+const money = ref(defaultMoney());
+const remember = ref(false);
+const activePreset = ref('');
+function applyPreset() {
+  if (!activePreset.value) {
     return;
   }
+  const choice = activePreset.value;
+  const lang = language.value;
+  reset();
+  language.value = lang;
+  load(new URLSearchParams(choice));
+  activePreset.value = '';
+}
+const mode = ref<Mode>('currency');
+const amount = ref('12345.67');
+const locale = ref('en-US');
+const compare = ref('');
+const languages = ['TypeScript', 'JavaScript', 'CommonJS', 'CDN', 'CLI'];
+const defaultLanguage = props.expanded ? 'TypeScript' : 'JavaScript';
+const language = ref<string>(defaultLanguage);
+const cases: LetterCase[] = ['title', 'sentence', 'natural', 'lower', 'upper'];
+const casing = ref<LetterCase>('title');
+const hyphenate = ref(false);
+const omitOnly = ref(false);
+const zeroFraction = ref('');
+const gender = ref<'masculine' | 'feminine' | ''>('');
+const formal = ref(false);
+const decimal = ref<ConverterOptions['decimalStyle']>('digit');
+
+const row = computed(() => locales.find((item) => item.code === locale.value)!);
+const hasGender = computed(() => (mode.value === 'ordinal' ? row.value.ordinalGender : row.value.gender));
+watch(row, () => {
+  if (!row.value.fractionStyle && decimal.value === 'fraction') {
+    decimal.value = 'digit';
+  }
+});
+const options = computed<ConverterOptions>(() => ({
+  ...(casing.value !== 'title' && { casing: casing.value }),
+  ...(row.value.hyphenate && hyphenate.value && { hyphenate: true }),
+  ...(mode.value === 'currency' && omitOnly.value && { doNotAddOnly: true }),
+  ...(compose.value && { rangeMode: 'compose' }),
+  ...(mode.value !== 'ordinal' && useAnd.value && { useAnd: useAnd.value === 'true' }),
+  ...(mode.value !== 'ordinal' && ignoreDecimal.value && { ignoreDecimal: true }),
+  ...(mode.value === 'currency' && ignoreZero.value && { ignoreZeroCurrency: true }),
+  ...(mode.value === 'currency' &&
+    overrideMoney.value && {
+      currencyOptions: {
+        ...money.value,
+        singular: money.value.name,
+        fractionalUnit: { ...money.value.fractionalUnit, singular: money.value.fractionalUnit.name },
+      },
+    }),
+  ...(mode.value === 'currency' &&
+    zeroFraction.value && { includeZeroFractional: zeroFraction.value === 'always' ? 'always' : true }),
+  ...(row.value.formal && formal.value && { formal: true }),
+  ...(hasGender.value && gender.value && { gender: gender.value }),
+  ...(mode.value === 'words' &&
+    decimal.value !== 'digit' &&
+    (decimal.value !== 'fraction' || row.value.fractionStyle) && { decimalStyle: decimal.value }),
+}));
+const english = new English();
+type Converter = Pick<English, 'convert' | 'toOrdinal'>;
+const modules = import.meta.glob<{ ToWords: new () => Converter }>([
+  '../../../src/locales/*-*.ts',
+  '!../../../src/locales/en-US.ts',
+]);
+const cache = new Map<string, Converter>([['en-US', english]]);
+async function converter(code: string) {
+  let instance = cache.get(code);
+  if (!instance) {
+    const module = await modules['../../../src/locales/' + code + '.ts']();
+    instance = new module.ToWords();
+    cache.set(code, instance);
+  }
+  return instance;
+}
+function convert(instance: Converter) {
+  const raw = amount.value.trim();
+  if (!raw) {
+    throw new Error('Enter a number to convert.');
+  }
+  if (mode.value === 'ordinal') {
+    return instance.toOrdinal(raw, options.value);
+  }
+  return instance.convert(raw, { ...options.value, currency: mode.value === 'currency' });
+}
+const result = ref(convert(english));
+const second = ref('');
+const error = ref('');
+const busy = ref(false);
+watch([amount, locale, mode, options, compare], async (_, __, onCleanup) => {
+  let cancelled = false;
+  onCleanup(() => {
+    cancelled = true;
+  });
+  busy.value = true;
+  error.value = '';
+  second.value = '';
   try {
-    await navigator.clipboard.writeText(resultText.value);
-    copied.value = true;
-    setTimeout(() => (copied.value = false), 2000);
-  } catch {
-    // ignore
+    const instance = await converter(locale.value);
+    if (cancelled) {
+      return;
+    }
+    result.value = convert(instance);
+    if (compare.value) {
+      try {
+        const other = await converter(compare.value);
+        if (!cancelled) {
+          second.value = convert(other);
+        }
+      } catch (e) {
+        if (!cancelled) {
+          second.value = String(e);
+        }
+      }
+    }
+  } catch (e) {
+    if (!cancelled) {
+      error.value = e instanceof Error ? e.message : String(e);
+    }
+  } finally {
+    if (!cancelled) {
+      busy.value = false;
+    }
+  }
+});
+let generated = amount.value;
+function shuffle() {
+  const whole = 1 + Math.floor(Math.random() * (Math.random() < 0.2 ? 1000000000 : 99999));
+  const digits =
+    mode.value === 'currency'
+      ? (options.value.currencyOptions?.precision ?? row.value.precision)
+      : 1 + Math.floor(Math.random() * 3);
+  generated = String(mode.value === 'words' && Math.random() < 0.25 ? -whole : whole);
+  if (mode.value !== 'ordinal' && digits > 0) {
+    const fraction = 1 + Math.floor(Math.random() * (10 ** digits - 1));
+    generated += '.' + String(fraction).padStart(digits, '0');
+  }
+  amount.value = generated;
+}
+function setMode(next: Mode) {
+  if (next === 'ordinal' && amount.value === generated) {
+    amount.value = amount.value.split('.')[0].replace(/^-/, '');
+  }
+  mode.value = next;
+}
+function reset() {
+  mode.value = 'currency';
+  amount.value = generated = '12345.67';
+  locale.value = 'en-US';
+  compare.value = '';
+  language.value = defaultLanguage;
+  casing.value = 'title';
+  hyphenate.value = omitOnly.value = formal.value = false;
+  compose.value = overrideMoney.value = ignoreDecimal.value = ignoreZero.value = false;
+  money.value = defaultMoney();
+  useAnd.value = zeroFraction.value = '';
+  gender.value = '';
+  decimal.value = 'digit';
+}
+const fn = computed(() => ({ words: 'toWords', currency: 'toCurrency', ordinal: 'toOrdinal' })[mode.value]);
+const custom = computed(() =>
+  Object.entries(options.value)
+    .map(([key, val]) => key + ': ' + literal(val))
+    .join(', '),
+);
+const cliUnavailable = computed(() => Object.keys(options.value).some((key) => key !== 'rangeMode'));
+const snippet = computed(() => {
+  const raw = amount.value.trim();
+  const name = fn.value;
+  const path = `to-words/${locale.value}`;
+  const args = literal(raw) + (custom.value ? `, { ${custom.value} }` : '');
+  const call = `${name}(${args});`;
+  switch (language.value) {
+    case 'CLI': {
+      const flag = mode.value === 'words' ? '' : ` --${mode.value}`;
+      const range = compose.value ? ' --range-mode compose' : '';
+      return `npx to-words --locale ${locale.value}${flag}${range} -- ${raw}`;
+    }
+    case 'CDN': {
+      const method = mode.value === 'ordinal' ? 'toOrdinal' : 'convert';
+      const opts = [mode.value === 'currency' ? 'currency: true' : '', custom.value].filter(Boolean).join(', ');
+      const optionsArg = opts ? `, { ${opts} }` : '';
+      // Keep the closing tag out of the Vue component's script block.
+      const endTag = '</' + 'script>';
+      return `<script src="https://cdn.jsdelivr.net/npm/to-words/dist/umd/${locale.value}.min.js">${endTag}
+<script>
+  const tw = new ToWords();
+  console.log(tw.${method}(${literal(raw)}${optionsArg}));
+${endTag}`;
+    }
+    case 'CommonJS':
+      return `const { ${name} } = require('${path}');\n\n${call}`;
+    default: {
+      const declaration = language.value === 'TypeScript' ? 'const result: string = ' : '';
+      return `import { ${name} } from '${path}';\n\n${declaration}${call}`;
+    }
+  }
+});
+function tokenClass(token: string, index: number) {
+  if (index % 2 === 0) {
+    return '';
+  }
+  if (/^['"]/.test(token)) {
+    return 'literal';
+  }
+  return token.startsWith('to') ? 'method' : 'keyword';
+}
+const tokens = computed(() =>
+  snippet.value.split(
+    /('[^']*'|"[^"]*"|\b(?:import|from|const|new|require|true|string)\b|\bto(?:Currency|Ordinal|Words)\b)/g,
+  ),
+);
+watch([cliUnavailable, language], () => {
+  if (cliUnavailable.value && language.value === 'CLI') {
+    language.value = defaultLanguage;
+  }
+});
+const link = computed(() => {
+  const params = new URLSearchParams({ locale: locale.value, mode: mode.value, value: amount.value });
+  if (props.expanded || language.value !== defaultLanguage) {
+    params.set('language', language.value);
+  }
+  if (compare.value) {
+    params.set('compare', compare.value);
+  }
+  for (const [key, val] of Object.entries(options.value)) {
+    params.set(key, typeof val === 'object' ? JSON.stringify(val) : String(val));
+  }
+  return withBase('/playground') + '?' + params;
+});
+const origin = ref('');
+function load(params: URLSearchParams) {
+  ignoreZero.value = params.get('ignoreZeroCurrency') === 'true';
+  ignoreDecimal.value = params.get('ignoreDecimal') === 'true';
+  compose.value = params.get('rangeMode') === 'compose';
+  const and = params.get('useAnd');
+  useAnd.value = and === 'true' || and === 'false' ? and : '';
+  const currency = parseMoney(params.get('currencyOptions'));
+  overrideMoney.value = !!currency;
+  money.value = currency ?? defaultMoney();
+  const requested = params.get('mode');
+  if (requested === 'words' || requested === 'currency' || requested === 'ordinal') {
+    mode.value = requested;
+  }
+  if (params.has('value')) {
+    amount.value = params.get('value')!;
+  }
+  for (const key of ['locale', 'compare']) {
+    const code = params.get(key);
+    if (code && locales.some((item) => item.code === code)) {
+      if (key === 'locale') {
+        locale.value = code;
+      } else {
+        compare.value = code;
+      }
+    }
+  }
+  casing.value = cases.find((item) => item === params.get('casing')) ?? 'title';
+  hyphenate.value = params.get('hyphenate') === 'true';
+  formal.value = params.get('formal') === 'true';
+  omitOnly.value = params.get('doNotAddOnly') === 'true';
+  const zero = params.get('includeZeroFractional');
+  zeroFraction.value = zero === 'always' || zero === 'true' ? zero : '';
+  const style = params.get('decimalStyle');
+  if (style === 'fraction' || style === 'digit-by-digit') {
+    decimal.value = style;
+  }
+  const selectedGender = params.get('gender');
+  if (selectedGender === 'masculine' || selectedGender === 'feminine') {
+    gender.value = selectedGender;
+  }
+  const requestedLanguage = params.get('language');
+  if (requestedLanguage && languages.includes(requestedLanguage)) {
+    language.value = requestedLanguage;
   }
 }
-
-// Locale dropdown
-function onLocaleFocus() {
-  localeSearch.value = '';
-  dropdownOpen.value = true;
-  highlightIndex.value = -1;
+const output = ref<HTMLElement>();
+const preview = ref(false);
+let observer: IntersectionObserver | undefined;
+onUnmounted(() => observer?.disconnect());
+function showResult() {
+  output.value?.focus({ preventScroll: true });
+  output.value?.scrollIntoView({ block: 'start' });
 }
-
-function onLocaleBlur() {
-  setTimeout(() => {
-    dropdownOpen.value = false;
-    // Restore display text of currently selected locale
-    const sel = LOCALES.find((l) => l.code === selectedLocale.value);
-    if (sel) {
-      localeSearch.value = localeDisplayText(sel);
-    }
-  }, 150);
+function clearOption(key: string) {
+  const params = new URL(link.value, origin.value).searchParams;
+  params.delete(key);
+  reset();
+  load(params);
 }
-
-function onLocaleInput() {
-  dropdownOpen.value = true;
-  highlightIndex.value = -1;
-}
-
-function onLocaleKeydown(e: KeyboardEvent) {
-  if (!dropdownOpen.value) {
-    if (e.key === 'ArrowDown') {
-      dropdownOpen.value = true;
-      e.preventDefault();
-    }
-    return;
-  }
-  const list = filteredLocales.value;
-  if (e.key === 'ArrowDown') {
-    highlightIndex.value = Math.min(highlightIndex.value + 1, list.length - 1);
-    e.preventDefault();
-  } else if (e.key === 'ArrowUp') {
-    highlightIndex.value = Math.max(highlightIndex.value - 1, 0);
-    e.preventDefault();
-  } else if (e.key === 'Enter') {
-    e.preventDefault();
-    const target = highlightIndex.value >= 0 ? list[highlightIndex.value] : list[0];
-    if (target) {
-      selectLocale(target);
-    }
-  } else if (e.key === 'Escape') {
-    dropdownOpen.value = false;
-  }
-}
-
-function selectLocale(loc: Locale) {
-  selectedLocale.value = loc.code;
-  localeSearch.value = localeDisplayText(loc);
-  dropdownOpen.value = false;
-  convert();
-}
-
-// ---------------------------------------------------------------------------
-// Lifecycle
-// ---------------------------------------------------------------------------
+const ready = ref(false);
+const storageKey = 'to-words:preferences';
 onMounted(() => {
-  const sel = LOCALES.find((l) => l.code === 'en-US')!;
-  localeSearch.value = localeDisplayText(sel);
+  origin.value = window.location.origin;
+  if (!props.expanded) {
+    return;
+  }
+  if (output.value && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        preview.value = !entry.isIntersecting && entry.boundingClientRect.top > 0;
+      },
+      { rootMargin: '0px 0px -70px' },
+    );
+    observer.observe(output.value);
+  }
+  const params = new URLSearchParams(window.location.search);
+  try {
+    const saved = localStorage.getItem(storageKey);
+    remember.value = !!saved;
+    if (saved) {
+      const preferences = new URLSearchParams(saved);
+      for (const key of ['language', 'locale']) {
+        if (!params.has(key) && preferences.has(key)) {
+          params.set(key, preferences.get(key)!);
+        }
+      }
+    }
+  } catch {
+    /* Storage may be disabled. */
+  }
+  load(params);
+  ready.value = true;
+});
+watch([link, ready, remember], () => {
+  if (!ready.value || window.location.pathname !== withBase('/playground')) {
+    return;
+  }
+  const url = new URL(window.location.href);
+  const query = new URL(link.value, origin.value).searchParams;
+  query.forEach((value, key) => url.searchParams.set(key, value));
+  for (const key of [
+    'compare',
+    'casing',
+    'hyphenate',
+    'formal',
+    'gender',
+    'rangeMode',
+    'decimalStyle',
+    'useAnd',
+    'ignoreDecimal',
+    'ignoreZeroCurrency',
+    'includeZeroFractional',
+    'doNotAddOnly',
+    'currencyOptions',
+  ]) {
+    if (!query.has(key)) {
+      url.searchParams.delete(key);
+    }
+  }
+  if (url.href !== window.location.href) {
+    history.replaceState(history.state, '', url);
+  }
+  try {
+    if (remember.value) {
+      localStorage.setItem(
+        storageKey,
+        new URLSearchParams({ language: language.value, locale: locale.value }).toString(),
+      );
+    } else {
+      localStorage.removeItem(storageKey);
+    }
+  } catch {
+    remember.value = false;
+  }
 });
 </script>
 
-<style scoped>
-.demo-widget {
-  margin: 2rem 0;
-}
-
-.demo-card {
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
-  border-radius: 16px;
-  padding: 1.5rem;
-}
-
-.demo-input-row {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-end;
-  margin-bottom: 1rem;
-}
-
-.demo-input-group {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.demo-input-group label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--vp-c-text-2);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.demo-number-input,
-.demo-locale-input {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  border: 2px solid var(--vp-c-border);
-  border-radius: 10px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font-family: var(--vp-font-family-mono);
-  transition: border-color 0.2s;
-  box-sizing: border-box;
-}
-
-.demo-number-input:focus,
-.demo-locale-input:focus {
-  outline: none;
-  border-color: var(--vp-c-brand-1);
-}
-
-.demo-action-btn {
-  padding: 0.75rem 1rem;
-  font-size: 1.2rem;
-  background: var(--vp-c-brand-1);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: opacity 0.2s;
-  white-space: nowrap;
-}
-
-.demo-action-btn:hover {
-  opacity: 0.85;
-}
-
-.demo-controls {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 1rem;
-  margin-bottom: 1rem;
-  align-items: start;
-}
-
-.demo-locale-group {
-  min-width: 0;
-}
-
-.demo-locale-wrapper {
-  position: relative;
-}
-
-.demo-locale-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  max-height: 260px;
-  overflow-y: auto;
-  background: var(--vp-c-bg);
-  border: 2px solid var(--vp-c-brand-1);
-  border-top: none;
-  border-radius: 0 0 10px 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  z-index: 100;
-}
-
-.demo-locale-option {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 1rem;
-  cursor: pointer;
-  border-bottom: 1px solid var(--vp-c-divider);
-  transition: background 0.1s;
-}
-
-.demo-locale-option:last-child {
-  border-bottom: none;
-}
-.demo-locale-option:hover,
-.demo-locale-option.highlighted {
-  background: var(--vp-c-brand-soft);
-}
-.demo-locale-option.selected {
-  background: var(--vp-c-brand-1);
-  color: white;
-}
-.demo-locale-option.selected .demo-locale-code {
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.demo-flag {
-  font-size: 1.2rem;
-}
-.demo-locale-details {
-  display: flex;
-  flex-direction: column;
-}
-.demo-lang-country {
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-.demo-locale-code {
-  font-size: 0.75rem;
-  color: var(--vp-c-text-2);
-  font-family: var(--vp-font-family-mono);
-}
-
-.demo-no-results {
-  padding: 1rem;
-  text-align: center;
-  color: var(--vp-c-text-2);
-}
-
-.demo-mode-group {
-  display: flex;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.demo-mode-btn {
-  padding: 0.5rem 0.9rem;
-  font-size: 0.85rem;
-  border: 2px solid var(--vp-c-border);
-  border-radius: 8px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-  transition: all 0.2s;
-  white-space: nowrap;
-}
-
-.demo-mode-btn:hover {
-  border-color: var(--vp-c-brand-1);
-}
-.demo-mode-btn.active {
-  background: var(--vp-c-brand-1);
-  border-color: var(--vp-c-brand-1);
-  color: white;
-}
-
-.demo-result {
-  position: relative;
-  background: linear-gradient(135deg, var(--vp-c-brand-1) 0%, var(--vp-c-brand-3) 100%);
-  border-radius: 12px;
-  padding: 1.25rem 4rem 1.25rem 1.25rem;
-  min-height: 3.5rem;
-  display: flex;
-  align-items: center;
-}
-
-.demo-result.error {
-  background: var(--vp-c-danger-soft);
-}
-.demo-result.error .demo-result-text {
-  color: var(--vp-c-danger-1);
-}
-
-.demo-result-text {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: white;
-  line-height: 1.5;
-}
-
-.demo-copy-btn {
-  position: absolute;
-  right: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  padding: 0.4rem 0.75rem;
-  font-size: 0.8rem;
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s;
-  white-space: nowrap;
-}
-
-.demo-copy-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-}
-
-.demo-result-stats {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  color: var(--vp-c-text-2);
-  flex-wrap: wrap;
-}
-
-.demo-locale-badge {
-  margin-left: auto;
-  font-family: var(--vp-font-family-mono);
-  background: var(--vp-c-brand-soft);
-  color: var(--vp-c-brand-1);
-  padding: 0.1rem 0.5rem;
-  border-radius: 4px;
-}
-
-.demo-examples {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--vp-c-divider);
-}
-.demo-examples-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--vp-c-text-2);
-  margin-bottom: 0.75rem;
-}
-
-.demo-example-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-  gap: 0.6rem;
-}
-
-.demo-example-btn {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 0.6rem 0.75rem;
-  background: var(--vp-c-bg);
-  border: 2px solid var(--vp-c-border);
-  border-radius: 8px;
-  cursor: pointer;
-  text-align: left;
-  transition: all 0.15s;
-}
-
-.demo-example-btn:hover {
-  border-color: var(--vp-c-brand-1);
-  background: var(--vp-c-brand-soft);
-}
-
-.demo-example-num {
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--vp-c-brand-1);
-  font-family: var(--vp-font-family-mono);
-}
-.demo-example-desc {
-  font-size: 0.72rem;
-  color: var(--vp-c-text-2);
-}
-
-.demo-stats-bar {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-top: 1rem;
-  flex-wrap: wrap;
-}
-
-.demo-stat {
-  font-size: 0.8rem;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-border);
-  padding: 0.35rem 0.9rem;
-  border-radius: 20px;
-}
-
-@media (max-width: 600px) {
-  .demo-controls {
-    grid-template-columns: 1fr;
-  }
-  .demo-input-row {
-    flex-direction: column;
-  }
-  .demo-action-btn {
-    align-self: flex-start;
-  }
-}
-</style>
+<template>
+  <div v-if="!expanded" class="tw-actions">
+    <a class="tw-primary" :href="withBase('/guide/getting-started')">Get started <span aria-hidden="true">→</span></a>
+    <div class="tw-install">
+      <code><span>$</span> npm install to-words</code
+      ><CopyButton text="npm install to-words" label="Copy install command" />
+    </div>
+  </div>
+  <div v-if="expanded" class="tw-presets">
+    <select class="tw-field" aria-label="Try a preset" v-model="activePreset" @change="applyPreset">
+      <option disabled value="">Try a preset…</option>
+      <option v-for="[name, query] in presets" :key="name" :value="query">{{ name }}</option>
+    </select>
+    <button @click="reset">Reset</button>
+    <CopyButton label="Copy link" :text="origin + link" />
+  </div>
+  <section class="tw-demo" aria-label="Number converter">
+    <div class="tw-controls">
+      <div class="tw-segments" role="group" aria-label="Conversion mode">
+        <button v-for="(label, key) in modes" :key="key" :aria-pressed="mode === key" @click="setMode(key)">
+          {{ label }}
+        </button>
+      </div>
+      <div>
+        <label for="demo-number">Number</label>
+        <div class="number-wrap">
+          <input
+            class="tw-field"
+            id="demo-number"
+            v-model="amount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            :aria-invalid="!!error"
+          />
+          <button title="Random number" aria-label="Random number" @click="shuffle">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 6h2c5 0 7 12 12 12h4m-3-3 3 3-3 3M3 18h2c2 0 3-2 4-3.5M14 9c1-2 2-3 4-3h3m-3-3 3 3-3 3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div><label for="locale-trigger">Language and region</label><LocalePicker v-model="locale" /></div>
+      <a v-if="!expanded" class="tw-more" :href="link">More options in playground <span aria-hidden="true">↗</span></a>
+      <div v-else class="tw-options">
+        <label
+          >Compare with<select v-model="compare" class="tw-field">
+            <option value="">No comparison</option>
+            <option v-for="item in locales" :key="item.code" :value="item.code">
+              {{ item.language }} · {{ item.code }}
+            </option>
+          </select></label
+        >
+        <label
+          >Letter case<select v-model="casing" class="tw-field">
+            <option v-for="item in cases" :key="item" :value="item">{{ item }}</option>
+          </select></label
+        >
+        <label v-if="mode === 'words'"
+          >Decimal style<select v-model="decimal" class="tw-field">
+            <option value="digit">Locale default</option>
+            <option value="digit-by-digit">Digit by digit</option>
+            <option v-if="row.fractionStyle" value="fraction">Fraction</option>
+          </select></label
+        >
+        <label v-if="hasGender"
+          >Gender<select v-model="gender" class="tw-field">
+            <option value="">Default</option>
+            <option>masculine</option>
+            <option>feminine</option>
+          </select></label
+        >
+        <label v-if="row.hyphenate"><input type="checkbox" v-model="hyphenate" /> Hyphenate compounds</label>
+        <label v-if="row.formal"><input type="checkbox" v-model="formal" /> Formal numerals</label>
+        <template v-if="mode === 'currency'">
+          <label><input type="checkbox" v-model="omitOnly" /> Omit “only”</label>
+          <label><input type="checkbox" v-model="ignoreZero" /> Skip zero main units</label>
+        </template>
+        <details class="tw-advanced" :open="!!(useAnd || compose || overrideMoney || zeroFraction || ignoreDecimal)">
+          <summary>More options</summary>
+          <template v-if="mode !== 'ordinal'">
+            <label
+              >Connector<select class="tw-field" v-model="useAnd">
+                <option value="">Locale default</option>
+                <option value="true">Use “and” when supported</option>
+                <option value="false">Omit optional “and”</option>
+              </select></label
+            >
+            <label><input type="checkbox" v-model="ignoreDecimal" />Ignore decimals</label>
+          </template>
+          <label><input type="checkbox" v-model="compose" />Compose beyond verified range</label>
+          <template v-if="mode === 'currency'">
+            <label
+              >Zero fractional units<select class="tw-field" v-model="zeroFraction">
+                <option value="">Omit</option>
+                <option value="true">When typed explicitly</option>
+                <option value="always">Always</option>
+              </select></label
+            >
+            <label><input type="checkbox" v-model="overrideMoney" />Customize currency</label>
+            <CurrencyEditor v-if="overrideMoney" v-model="money" />
+          </template>
+        </details>
+        <div v-if="custom" class="tw-clear">
+          <button v-for="key in Object.keys(options)" :key="key" :aria-label="'Reset ' + key" @click="clearOption(key)">
+            {{ key }} ×
+          </button>
+          <small v-if="cliUnavailable">The CLI supports range mode, but not these formatting options.</small>
+        </div>
+        <small v-if="compare && mode === 'currency' && !overrideMoney">Each locale uses its own currency.</small>
+      </div>
+    </div>
+    <div class="tw-output" ref="output" tabindex="-1">
+      <div class="tw-result">
+        <div class="tw-bar">
+          <span>{{ second ? 'Compare results' : 'Result · ' + locale }}</span
+          ><CopyButton v-if="!error && !busy" label="Copy result" :text="result" />
+        </div>
+        <div aria-live="polite" :aria-busy="busy">
+          <p v-if="error" class="tw-error">{{ error }}</p>
+          <div v-else-if="second" class="tw-comparison">
+            <div v-for="(entry, i) in [result, second]" :key="i">
+              <small>{{ i ? compare : locale }}</small>
+              <p dir="auto" :lang="i ? compare : locale">
+                <span
+                  v-for="(part, index) in differences(entry, i ? result : second)"
+                  :class="{ 'tw-changed': part.changed }"
+                  :key="index"
+                  >{{ part.text }}</span
+                >
+              </p>
+            </div>
+          </div>
+          <p v-else :lang="locale" dir="auto">{{ busy ? 'Converting…' : result || 'Empty result' }}</p>
+        </div>
+      </div>
+      <div class="tw-code">
+        <div class="tw-bar">
+          <select v-model="language" aria-label="Code language">
+            <option v-for="item in languages" :key="item" :disabled="item === 'CLI' && cliUnavailable">
+              {{ item }}
+            </option>
+          </select>
+          <CopyButton v-if="!error && !busy" label="Copy code" :text="snippet" />
+        </div>
+        <pre
+          v-if="!error && !busy"
+        ><code><span v-for="(token,index) in tokens" :key="index" :class="tokenClass(token, index)">{{ token }}</span></code></pre>
+        <p v-else>{{ error ? 'Enter a valid value to generate code.' : 'Preparing code…' }}</p>
+      </div>
+      <div v-if="expanded" class="tw-context">
+        <strong>{{ row.flag }} {{ row.language }} · {{ row.country }}</strong>
+        <span v-if="mode === 'currency'"
+          >{{ options.currencyOptions?.plural ?? row.currency }} ·
+          {{ options.currencyOptions?.precision ?? row.precision }} decimal places</span
+        >
+        <span v-else>{{ row.numberingSystem }} grouping</span>
+        <a :href="withBase(row.regionPath ?? row.page + '?locale=' + locale)">Locale guide →</a>
+        <a
+          :href="
+            withBase('/guide/' + (mode === 'currency' ? 'currency' : mode === 'ordinal' ? 'ordinal' : 'formatting'))
+          "
+          >Formatting guide →</a
+        >
+      </div>
+    </div>
+  </section>
+  <div v-if="expanded" class="tw-tools">
+    <button v-if="preview" class="tw-jump" @click="showResult">
+      <span :lang="locale" dir="auto">{{ error || (busy ? 'Converting…' : result) }}</span><strong>Result ↓</strong>
+    </button>
+    <label><input type="checkbox" v-model="remember" /> Remember language and locale</label>
+    <a :href="withBase('/guide/api-reference#converter-options')">Option reference</a>
+    <a
+      :href="
+        'https://github.com/mastermunj/to-words/issues/new?body=' +
+        encodeURIComponent('Example: ' + origin + link + '\nExpected output: ')
+      "
+      target="_blank"
+      rel="noreferrer"
+      >Report an issue ↗</a
+    >
+  </div>
+  <nav v-else class="tw-links" aria-label="Explore documentation">
+    <a :href="withBase('/locales/')"
+      ><span class="tw-symbol">文</span><strong>Browse locales ↗</strong
+      ><small>Find your language and currency</small></a
+    >
+    <a :href="withBase('/guide/currency')"
+      ><span class="tw-symbol">$</span><strong>Currency guide ↗</strong><small>Format invoices and cheques</small></a
+    >
+    <a :href="withBase('/guide/api-reference')"
+      ><span class="tw-symbol">{ }</span><strong>API reference ↗</strong><small>Explore methods and options</small></a
+    >
+  </nav>
+</template>

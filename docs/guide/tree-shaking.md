@@ -11,6 +11,32 @@ head:
 
 If your app only needs one or a small set of locales, import from `to-words/<locale>` instead of the full package entry point. This removes the rest of the locale registry from your client bundle.
 
+## Build an import
+
+<script setup>
+import ImportBuilder from '../.vitepress/components/ImportBuilder.vue'
+</script>
+
+<ImportBuilder />
+
+These measurements use the full exports of each minified ES module, bundled separately by Rolldown and compressed with Node’s default gzip and Brotli settings. Run `npm run docs:build` to reproduce them. Your final application can remove unused exports and share code across imports.
+
+## Load a few locales on demand
+
+Use a fixed map of import paths so a bundler can split the languages into separate chunks. Only the chosen module is requested on first use.
+
+```ts
+const loaders = {
+  'en-IN': () => import('to-words/en-IN'),
+  'hi-IN': () => import('to-words/hi-IN'),
+};
+
+async function spell(value: string, locale: keyof typeof loaders) {
+  const { toWords } = await loaders[locale]();
+  return toWords(value);
+}
+```
+
 ## Full Bundle
 
 ```js
