@@ -81,7 +81,8 @@ toOrdinal(21);
 
 Main differences:
 
-- `to-words` returns full ordinal words, not numeric suffixes
+- Map `toWordsOrdinal(21)` to `toOrdinal(21)` for “Twenty First”. The numeric form “21st” needs separate formatting.
+- Use `ignoreDecimal: true` to discard fractional digits, as `number-to-words` does.
 - Output is title-cased instead of lower-case with hyphens
 - Currency mode is built in
 

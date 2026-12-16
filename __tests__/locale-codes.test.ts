@@ -1,3 +1,4 @@
+import { localeDirectoryRows } from '../docs/.vitepress/data/localeDirectory';
 import * as fs from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { LOCALE_LANGUAGE_IDENTITIES, type LocaleLanguageIdentity } from '../scripts/locale-language-identities.js';
@@ -107,12 +108,7 @@ describe('locale identifier registry', () => {
   });
 
   test('keeps the interactive docs demo locale list synchronized', () => {
-    const demoSource = fs.readFileSync(
-      new URL('../docs/.vitepress/components/NumberDemo.vue', import.meta.url),
-      'utf8',
-    );
-    const demoLocaleCodes = [...demoSource.matchAll(/\{ code: '([^']+)'/g)].map((match) => match[1]).sort();
-
+    const demoLocaleCodes = localeDirectoryRows.map((row) => row.code).sort();
     expect(demoLocaleCodes).toEqual(localeCodes);
   });
 

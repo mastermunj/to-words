@@ -36,6 +36,8 @@ checkoutSummary('1299.99', 'en-US');
 checkoutSummary('1299.99', 'es-MX');
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=currency&value=1299.99&doNotAddOnly=true&compare=es-MX)
+
 ## Order Confirmation Email Snippet
 
 ```js

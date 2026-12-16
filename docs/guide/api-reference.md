@@ -9,7 +9,7 @@ head:
 
 # API Reference
 
-This page covers the class API, full-bundle helpers, per-locale helpers, and the option surface that controls currency, gender, formal numerals, and decimal wording.
+Use [toWords](#towords-number-options), [toCurrency](#tocurrency-number-options) or [toOrdinal](#toordinal-number-options) for a single conversion. Create a `ToWords` instance to reuse a locale and formatting options.
 
 ## `new ToWords(options?)`
 
@@ -25,12 +25,10 @@ const tw = new ToWords({
 });
 ```
 
-Constructor options:
+The constructor accepts two optional settings.
 
-| Option             | Type               | Description                                                                      |
-| ------------------ | ------------------ | -------------------------------------------------------------------------------- |
-| `localeCode`       | `LocaleCode`       | Supported locale such as `en-US`, `hi-IN`, or `ar-AE`; omitted means auto-detect |
-| `converterOptions` | `ConverterOptions` | Default per-instance options reused across `convert()` calls                     |
+- **`localeCode`** (`LocaleCode`) selects a locale such as `en-US`, `hi-IN` or `ar-AE`. Omit it to detect the runtime locale.
+- **`converterOptions`** (`ConverterOptions`) sets defaults for calls to `convert()`.
 
 ## `toWords(number, options?)`
 
@@ -72,7 +70,7 @@ Ordinal input must represent a non-negative integer value.
 
 ## `toCurrency(number, options?)`
 
-Shorthand for `toWords(number, { currency: true, ...options })`.
+Equivalent to `toWords(number, { ...options, currency: true })`.
 
 ```ts
 import { toCurrency } from 'to-words';
@@ -121,31 +119,131 @@ setLocaleDetector(null); // restore built-in detection
 This override is process-global. Use it for tests or application-wide configuration, then restore it with `null`. Do not change it per SSR or middleware request; pass the request locale explicitly instead:
 
 ```ts
-toWords(1000, { localeCode: requestLocale });
+import { toWords, type LocaleCode } from 'to-words';
+
+function spellForRequest(requestLocale: LocaleCode) {
+  return toWords(1000, { localeCode: requestLocale });
+}
 ```
 
 ## Converter Options
 
-| Option                  | Type                                                               | Default        | Description                                                                                                                 |
-| ----------------------- | ------------------------------------------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `currency`              | boolean                                                            | false          | Currency mode                                                                                                               |
-| `ignoreDecimal`         | boolean                                                            | false          | Ignore fractional part                                                                                                      |
-| `ignoreZeroCurrency`    | boolean                                                            | false          | Skip zero main currency                                                                                                     |
-| `doNotAddOnly`          | boolean                                                            | false          | Omit "Only" suffix                                                                                                          |
-| `includeZeroFractional` | boolean \| `'always'`                                              | false          | `true`: include zero fractional from string input like `"123.00"`; `'always'`: any whole amount (incl. zero) after rounding |
-| `currencyOptions`       | `CurrencyOptions`                                                  | locale default | Override currency name, fractional unit, or precision                                                                       |
-| `gender`                | `'masculine'` \| `'feminine'`                                      | undefined      | Grammatical gender                                                                                                          |
-| `useAnd`                | boolean                                                            | undefined      | Insert connector before last two digits                                                                                     |
-| `formal`                | boolean                                                            | undefined      | Formal Chinese characters (大写)                                                                                            |
-| `decimalStyle`          | `'digit'` \| `'digit-by-digit'` \| `'fraction'`                    | `'digit'`      | Decimal reading: as a number, each digit, or legal/positional                                                               |
-| `casing`                | `'title'` \| `'lower'` \| `'upper'` \| `'natural'` \| `'sentence'` | `'title'`      | Letter case of the output (also accepted by `toOrdinal`)                                                                    |
-| `hyphenate`             | boolean                                                            | false          | Hyphenate English compounds: Twenty-One (also `toOrdinal`)                                                                  |
-| `rangeMode`             | `'strict'` \| `'compose'`                                          | `'strict'`     | Enforce the supported range or opt into recursive composition                                                               |
+<script setup>
+import OptionExample from '../.vitepress/components/OptionExample.vue'
+</script>
+
+<OptionExample />
+
+### `currency`
+
+Currency mode.
+
+**Type** boolean · **Default** false
+
+<OptionExample name="currency" />
+
+### `ignoreDecimal`
+
+Ignore fractional part.
+
+**Type** boolean · **Default** false
+
+<OptionExample name="ignoreDecimal" />
+
+### `ignoreZeroCurrency`
+
+Skip zero main currency.
+
+**Type** boolean · **Default** false
+
+<OptionExample name="ignoreZeroCurrency" />
+
+### `doNotAddOnly`
+
+Omit "Only" suffix.
+
+**Type** boolean · **Default** false
+
+<OptionExample name="doNotAddOnly" />
+
+### `includeZeroFractional`
+
+`true`: include zero fractional from string input like `"123.00"`; `'always'`: any whole amount (incl. zero) after rounding.
+
+**Type** boolean | `'always'` · **Default** false
+
+<OptionExample name="includeZeroFractional" />
+
+### `currencyOptions`
+
+Override currency name, fractional unit, or precision.
+
+**Type** `CurrencyOptions` · **Default** locale default
+
+<OptionExample name="currencyOptions" />
+
+### `gender`
+
+Grammatical gender.
+
+**Type** `'masculine'` | `'feminine'` · **Default** undefined
+
+<OptionExample name="gender" />
+
+### `useAnd`
+
+Insert connector before last two digits.
+
+**Type** boolean · **Default** undefined
+
+<OptionExample name="useAnd" />
+
+### `formal`
+
+Formal Chinese characters (大写).
+
+**Type** boolean · **Default** undefined
+
+<OptionExample name="formal" />
+
+### `decimalStyle`
+
+Decimal reading: as a number, each digit, or legal/positional.
+
+**Type** `'digit'` | `'digit-by-digit'` | `'fraction'` · **Default** `'digit'`
+
+<OptionExample name="decimalStyle" />
+
+### `casing`
+
+Letter case of the output (also accepted by `toOrdinal`).
+
+**Type** `'title'` | `'lower'` | `'upper'` | `'natural'` | `'sentence'` · **Default** `'title'`
+
+<OptionExample name="casing" />
+
+### `hyphenate`
+
+Hyphenate English compounds: Twenty-One (also `toOrdinal`).
+
+**Type** boolean · **Default** false
+
+<OptionExample name="hyphenate" />
+
+### `rangeMode`
+
+Enforce the supported range or opt into recursive composition.
+
+**Type** `'strict'` | `'compose'` · **Default** `'strict'`
+
+<OptionExample name="rangeMode" />
 
 ## Currency Options
 
 ```ts
-currencyOptions: {
+import { toCurrency } from 'to-words/en-US';
+
+const currencyOptions = {
   name: 'Kuwaiti Dinar',
   plural: 'Kuwaiti Dinars',
   singular: 'Kuwaiti Dinar',
@@ -156,7 +254,9 @@ currencyOptions: {
     plural: 'Fils',
     symbol: '',
   },
-}
+};
+
+toCurrency('1.005', { currencyOptions }); // "One Kuwaiti Dinar And Five Fils Only"
 ```
 
 Use `precision: 3` for currencies such as OMR, IQD, KWD, and BHD. `singular` is the form used for an amount of exactly one; without it, `plural` is used for every amount.

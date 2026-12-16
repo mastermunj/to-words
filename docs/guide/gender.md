@@ -24,9 +24,13 @@ es.convert(21, { gender: 'feminine' }); // "Veintiuna"
 es.convert(200, { gender: 'feminine' }); // "Doscientas"
 ```
 
+[Try in playground →](/playground?locale=es-ES&mode=words&value=21&gender=feminine)
+
 ## Other Locales
 
 ```js
+import { ToWords } from 'to-words';
+
 const pt = new ToWords({ localeCode: 'pt-BR' });
 pt.convert(2, { gender: 'feminine' }); // "Duas"
 
@@ -37,13 +41,9 @@ const pl = new ToWords({ localeCode: 'pl-PL' });
 pl.convert(1, { gender: 'feminine' });
 ```
 
-## Supported Locale Families
+## Supported locales
 
-- Spanish locales
-- Portuguese locales
-- Arabic locales
-- Hebrew locales
-- Russian, Ukrainian, Polish, Czech, Croatian, Slovak, Serbian, Belarusian, Bulgarian, Latvian, Lithuanian, Slovenian, Romanian, and Catalan
+[Browse locales with gender support](/locales/?feature=gender). Open **Details** to check cardinal and ordinal support separately. For example, French supports ordinal gender, while Spanish supports both.
 
 ## Notes
 

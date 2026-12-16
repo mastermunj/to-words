@@ -22,7 +22,7 @@ tw.convert(1000000000000000000n);
 // "One Quintillion"
 
 tw.convert('9007199254740993');
-// "Nine Quadrillion Seven Trillion One Hundred Ninety Nine Billion..."
+// "Nine Quadrillion Seven Trillion One Hundred Ninety Nine Billion Two Hundred Fifty Four Million Seven Hundred Forty Thousand Nine Hundred Ninety Three"
 
 // Indian system
 const hi = new ToWords({ localeCode: 'hi-IN' });
@@ -30,9 +30,13 @@ hi.convert(1000000000000n);
 // "एक लाख करोड़"
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=words&value=9007199254740993)
+
 ## String Input For Precision
 
 ```js
+import { ToWords } from 'to-words';
+
 const tw = new ToWords({ localeCode: 'en-US' });
 
 tw.convert('9007199254740993');
@@ -46,7 +50,7 @@ Use string input when the value came from a database, finance system, or API and
 ```js
 import { getLocaleMetadata } from 'to-words/manifest';
 
-getLocaleMetadata('en-US').range.maximumSupported.cardinal;
+getLocaleMetadata('en-US')?.range.maximumSupported.cardinal;
 // exact decimal string; safe to parse as BigInt
 ```
 
@@ -55,6 +59,9 @@ The default `rangeMode: 'strict'` raises `NumberOutOfRangeError` above the appli
 Use compose mode only when that recursive behavior is explicitly acceptable:
 
 ```js
+import { ToWords } from 'to-words/en-US';
+
+const tw = new ToWords();
 tw.convert('1e100', { rangeMode: 'compose' });
 tw.toOrdinal('1e100', { rangeMode: 'compose' });
 ```

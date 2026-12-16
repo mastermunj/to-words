@@ -23,6 +23,8 @@ toCurrency(1234.56, { localeCode: 'en-US' });
 // "One Thousand Two Hundred Thirty Four Dollars And Fifty Six Cents Only"
 ```
 
+[Try in playground →](/playground?locale=en-IN&mode=currency&value=452.36)
+
 ## Useful Currency Options
 
 ```js
@@ -44,16 +46,20 @@ tw.convert('452.00', { currency: true, includeZeroFractional: true });
 ## Custom Currency
 
 ```js
+import { ToWords } from 'to-words';
+
 const tw = new ToWords({
   localeCode: 'en-US',
   converterOptions: {
     currency: true,
     currencyOptions: {
       name: 'Euro',
+      singular: 'Euro',
       plural: 'Euros',
       symbol: '€',
       fractionalUnit: {
         name: 'Cent',
+        singular: 'Cent',
         plural: 'Cents',
         symbol: '',
       },
@@ -61,7 +67,7 @@ const tw = new ToWords({
   },
 });
 
-tw.convert(100.5);
+tw.convert('1.01'); // "One Euro And One Cent Only"
 ```
 
 This is the right path when the locale language should stay the same but the currency changes, such as multilingual marketplaces or cross-border invoicing.
@@ -76,7 +82,7 @@ tw.convert('500.500', { currency: true });
 // "Five Hundred Omani Rials And Five Hundred Baisa Only"
 ```
 
-Always pass 3-decimal amounts as strings. `500.500` becomes `500.5` as a JavaScript number, which loses the precision you need for legally correct wording.
+Pass decimal strings to preserve explicit trailing zeros. JavaScript represents `500.500` and `500.5` as the same number.
 
 ## Where This Matters
 

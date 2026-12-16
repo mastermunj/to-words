@@ -22,6 +22,8 @@ Raw digits:  12345
 Spoken text: Twelve Thousand Three Hundred Forty Five
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=words&value=12345)
+
 ## Browser: Web Speech API
 
 ```js

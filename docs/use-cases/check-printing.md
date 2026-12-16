@@ -27,6 +27,8 @@ tw.convert(1234.56, {
 });
 ```
 
+[Try in playground →](/playground?locale=en-US&mode=currency&value=1234.56)
+
 ## Multi-Currency Example
 
 ```js
