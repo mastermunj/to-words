@@ -36,9 +36,9 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
    git clone https://github.com/<your-username>/to-words.git
    cd to-words
    ```
-3. **Install dependencies** (requires Node ≥ 20):
+3. **Install dependencies** using the latest Node.js 24.x. The published package supports Node.js 20+, while development tools require newer versions.
    ```sh
-   npm install
+   npm ci
    ```
 4. **Create a branch** for your change:
    ```sh
@@ -64,7 +64,7 @@ This project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.
 | `npm run docs:build`             | Build and verify the deployable documentation site         |
 | `npm run commit`                 | Interactive commit with Commitizen                         |
 
-> **Tip:** Run `npm run lint:fix` before committing — the pre-commit hook will block if there are lint errors.
+> The pre-commit hook auto-fixes staged TypeScript files, then type-checks the project. Use `npm run lint:fix` to apply fixes across the repository.
 
 ---
 
@@ -332,9 +332,14 @@ npm run docs:dev
 # Production build plus generated-data, base-path, link, asset, and demo checks
 npm run docs:build
 
+# Check external README links and badges on demand
+npm run docs:links
+
 # Preview the already-built site
 npm run docs:preview
 ```
+
+If the playground layout changes, refresh `docs/public/playground.png` manually using the comparison linked in the README.
 
 The interactive demo imports the same per-locale source entry points that are published to npm. Its locale list is checked against the runtime registry, and locale implementations are loaded on demand so documentation pages do not download the complete locale bundle.
 
@@ -359,6 +364,5 @@ Before a release, verify that the `RELEASE_PLEASE_TOKEN` repository secret is ac
 ## Questions?
 
 - **Bug or feature?** [Open an issue](https://github.com/mastermunj/to-words/issues)
-- **General question?** [Start a discussion](https://github.com/mastermunj/to-words/discussions)
 - **Full API docs:** [README.md](README.md) and the [API reference](https://mastermunj.github.io/to-words/guide/api-reference)
 - **Migration from another package:** [MIGRATION.md](MIGRATION.md)

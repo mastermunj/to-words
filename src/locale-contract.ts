@@ -330,10 +330,8 @@ function validateAccuracyOptions(config: LocaleConfig, name: string, issues: str
     issues.push(`${name}.pluralRule must be one of ${PLURAL_RULE_NAMES.join(', ')}`);
   }
   for (const [scale, forms] of Object.entries(config.pluralForms ?? {})) {
-    const { dual, paucal, plural, ...categories } = forms;
-    void dual;
-    void paucal;
-    void plural;
+    // Scale-specific forms are separate from CLDR categories.
+    const { dual: _dual, paucal: _paucal, plural: _plural, ...categories } = forms;
     validateUnitForms(categories, `${name}.pluralForms[${scale}]`, issues);
   }
   const currency = config.currency;

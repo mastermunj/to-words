@@ -355,11 +355,10 @@ export class ToWordsCore {
 
   /** Hook used by the public core to validate untrusted custom locale classes. */
   protected validateLocaleClass(
-    LocaleClass: ConstructorOf<LocaleInterface>,
-    locale: InstanceType<ConstructorOf<LocaleInterface>>,
+    _LocaleClass: ConstructorOf<LocaleInterface>,
+    _locale: InstanceType<ConstructorOf<LocaleInterface>>,
   ): void {
-    void LocaleClass;
-    void locale;
+    // Built-in locales are trusted. The public core overrides this hook.
   }
 
   private initLocaleCache(locale: InstanceType<ConstructorOf<LocaleInterface>>): void {

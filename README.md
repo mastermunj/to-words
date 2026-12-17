@@ -264,7 +264,7 @@ For currency labels, use `currencyOptions`. For other wording changes, [extend a
 
 ## Contributing and support
 
-[Contribute a locale](https://github.com/mastermunj/to-words/blob/main/CONTRIBUTING.md) · [Report an issue](https://github.com/mastermunj/to-words/issues) · [Start a discussion](https://github.com/mastermunj/to-words/discussions) · [Sponsor development](https://github.com/sponsors/mastermunj)
+[Contribute a locale](https://github.com/mastermunj/to-words/blob/main/CONTRIBUTING.md) · [Report an issue](https://github.com/mastermunj/to-words/issues) · [Sponsor development](https://github.com/sponsors/mastermunj)
 
 For wording issues, share a [playground link](https://mastermunj.github.io/to-words/playground) with a sample value, the expected output, and a reference for the language.
 

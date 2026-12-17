@@ -175,23 +175,9 @@ function getCachedInstance(localeCode?: LocaleCode): ToWords {
 }
 
 /**
- * Detect the current locale from the environment and match it against the supported
- * locale list. This is the single entry point for all auto-detection.
- *
- * Detection order:
- *  1. Custom detector (if registered via `setLocaleDetector()`).
- *  2. `navigator.language` — browser / React Native.
- *  3. `Intl.DateTimeFormat().resolvedOptions().locale` — Node.js, Deno, Bun, CF Workers.
- *
- * Once a raw locale string is obtained it is normalised and matched:
- *  1. Exact match (e.g. `fr-FR`).
- *  2. Canonicalise case and aliases with `Intl.Locale`.
- *  3. Match language and region while ignoring script tags (e.g. `zh-Hant-TW` → `zh-TW`).
- *  4. Use an explicit language default (e.g. `en` → `en-US`, `sw-ZZ` → `sw-KE`).
- *
- * Returns `fallback` (default `'en-IN'`) when nothing matches.
- *
- * @param fallback  Locale code to return when detection yields no match.
+ * Match one language tag to a supported locale, or return `undefined`.
+ * Canonicalizes aliases and casing, then tries the region and language defaults.
+ * For HTTP requests, negotiate `Accept-Language` before passing a single tag.
  */
 export function resolveLocale(input: string): LocaleCode | undefined {
   const candidate = input.trim().replaceAll('_', '-');
@@ -253,6 +239,11 @@ export function resolveLocale(input: string): LocaleCode | undefined {
   return undefined;
 }
 
+/**
+ * Resolve the custom detector's result or the runtime locale with `resolveLocale`.
+ * Without a custom detector, try `navigator.language` and then `Intl.DateTimeFormat`.
+ * Return the resolved fallback (default `en-IN`) when detection yields no match.
+ */
 export function detectLocale(fallback: LocaleCode = DefaultToWordsOptions.localeCode as LocaleCode): LocaleCode {
   const fallbackLocale = resolveLocale(fallback) ?? (DefaultToWordsOptions.localeCode as LocaleCode);
   const rawCandidate = _localeDetector ? _localeDetector() : readRawLocale();
