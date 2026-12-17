@@ -70,7 +70,7 @@ Ordinal input must represent a non-negative integer value.
 
 ## `toCurrency(number, options?)`
 
-Equivalent to `toWords(number, { ...options, currency: true })`.
+Equivalent to `toWords(number, { ...options, currency: true })`. Passing `currency: false` has no effect. Use `toWords(number)` for plain numbers.
 
 ```ts
 import { toCurrency } from 'to-words';

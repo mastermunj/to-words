@@ -293,7 +293,7 @@ export function toOrdinal(number: NumberInput, options?: OrdinalOptions & { loca
 /**
  * Convert a number to currency words.
  * Uses the full bundle (all locales). For tree-shaken single-locale usage import from `to-words/<locale>`.
- * Shorthand for `toWords(number, { currency: true, ...options })`.
+ * Equivalent to `toWords(number, { ...options, currency: true })`, even when `options.currency` is `false`.
  * When `localeCode` is omitted, the runtime locale is auto-detected via `detectLocale()`.
  *
  * @example

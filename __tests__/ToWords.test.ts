@@ -1106,6 +1106,13 @@ describe('toCurrency() functional helper', () => {
     setLocaleDetectorFn(null);
   });
 
+  test('keeps currency mode enabled when shared options set currency to false', async () => {
+    const { toCurrency: enUsToCurrency } = await import('../src/locales/en-US');
+    const options = { currency: false, doNotAddOnly: true };
+    expect(toCurrencyFn(100, { ...options, localeCode: 'en-US' })).toBe('One Hundred Dollars');
+    expect(enUsToCurrency(100, options)).toBe('One Hundred Dollars');
+  });
+
   test('converts currency with explicit localeCode', () => {
     expect(toCurrencyFn(100, { localeCode: 'en-US' })).toBe('One Hundred Dollars Only');
   });

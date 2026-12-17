@@ -26,19 +26,20 @@ const files = [];
 let assertions = 0;
 try {
   const pages = [
+    'README.md',
     ...guides.map((guide) => 'guide/' + guide + '.md'),
     ...readdirSync('docs/locales')
       .filter((name) => name.endsWith('.md'))
       .map((name) => 'locales/' + name),
   ];
   for (const page of pages) {
-    const md = readFileSync('docs/' + page, 'utf8');
+    const md = readFileSync(page === 'README.md' ? page : 'docs/' + page, 'utf8');
     for (const [, source] of md.matchAll(/^```(?:ts|js)\n([\s\S]*?)^```/gm)) {
       if (page.startsWith('locales/') && !source.startsWith('import ')) {
         continue;
       }
       const name = page.replace('/', '-').replace('.md', '') + '-' + files.length;
-      const code = source.replace(/^([\w.]+\([^;]*?\));\s*\/\/ ("[^"\n]*")\s*$/gm, (_, call, expected) => {
+      const code = source.replace(/^([\w.]+\([^;]*?\));\s*\/\/ ("[^"\n]*"|true|false)\s*$/gm, (_, call, expected) => {
         assertions++;
         return 'assert.equal(' + call + ', ' + expected + ');';
       });
@@ -47,7 +48,7 @@ try {
     }
   }
   if (assertions < 10) {
-    throw new Error('Expected quoted conversion outputs in the examples');
+    throw new Error('Expected conversion outputs in the examples');
   }
   const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
   const paths = {};
@@ -83,7 +84,7 @@ try {
   if (failures.length) {
     throw new Error(failures.join('\n'));
   }
-  console.log(`Executed ${files.length} guide examples and checked ${assertions} expected outputs.`);
+  console.log(`Executed ${files.length} README and guide examples and checked ${assertions} expected outputs.`);
 } finally {
   rmSync(directory, { recursive: true, force: true });
 }

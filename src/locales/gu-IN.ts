@@ -297,7 +297,7 @@ export function toOrdinal(number: NumberInput, options?: OrdinalOptions): string
 
 /**
  * Convert a number to currency words for this locale (functional style).
- * Shorthand for toWords(number, { currency: true, ...options }).
+ * Equivalent to `toWords(number, { ...options, currency: true })`, even when `options.currency` is `false`.
  */
 export function toCurrency(number: NumberInput, options?: ConverterOptions): string {
   return (instance ??= new ToWords()).convert(number, { ...options, currency: true });
