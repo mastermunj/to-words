@@ -156,7 +156,6 @@
     "docs:check": "npm run build:esm && node scripts/generate-locale-docs.mjs --check",
     "docs:dev": "vitepress dev docs",
     "docs:generate": "npm run build:esm && node scripts/generate-locale-docs.mjs && npm run build:esm",
-    "docs:links": "node scripts/check-readme-links.mjs",
     "docs:preview": "vitepress preview docs",
     "docs:verify": "node scripts/check-docs-build.mjs && node scripts/docs-examples.mjs",
     "format": "oxfmt --check .",

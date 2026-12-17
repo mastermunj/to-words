@@ -332,9 +332,6 @@ npm run docs:dev
 # Production build plus generated-data, base-path, link, asset, and demo checks
 npm run docs:build
 
-# Check external README links and badges on demand
-npm run docs:links
-
 # Preview the already-built site
 npm run docs:preview
 ```
