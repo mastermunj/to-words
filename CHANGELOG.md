@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.1](https://github.com/mastermunj/to-words/compare/v7.7.0...v7.7.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **docs:** clarify toCurrency behavior and refresh the README ([#2591](https://github.com/mastermunj/to-words/issues/2591)) ([33b9155](https://github.com/mastermunj/to-words/commit/33b9155b48e286944c5f84b7515a5523003c5aed))
+
+
+### Documentation
+
+* redesign the site and add interactive conversion tools ([#2589](https://github.com/mastermunj/to-words/issues/2589)) ([3e73992](https://github.com/mastermunj/to-words/commit/3e7399267d6dc069021894882c47a9d08b7a2d71))
+
 ## [7.7.0](https://github.com/mastermunj/to-words/compare/v7.6.0...v7.7.0) (2026-12-11)
 
 
