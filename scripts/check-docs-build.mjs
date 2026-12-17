@@ -108,31 +108,56 @@ function checkConversion(params) {
 if (!indexHtml.includes(SUPPORTED_LOCALES.length + ' locales')) {
   fail('Homepage locale count is stale');
 }
-for (const htmlPath of htmlFiles) {
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
-    const targetPath = resolveOutputReference(match[1], htmlPath);
-    const target = match[1].startsWith('#') ? htmlPath : targetPath;
-    const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://docs.invalid/');
-    if (target && fs.existsSync(target) && url.hash && target.endsWith('.html') && !checkFragment(target, url.hash)) {
-      fail(path.relative(outputDirectory, htmlPath) + ' has a missing anchor ' + match[1]);
+function checkReference(reference, htmlPath, source) {
+  const targetPath = resolveOutputReference(reference, htmlPath);
+  const target = reference.startsWith('#') ? htmlPath : targetPath;
+  const url = new URL(reference.replaceAll('&amp;', '&'), 'https://docs.invalid/');
+  if (target && fs.existsSync(target) && url.hash && target.endsWith('.html') && !checkFragment(target, url.hash)) {
+    fail(source + ' has a missing anchor ' + reference);
+  }
+  if (targetPath === path.join(outputDirectory, 'playground.html') && url.search && !conversions.has(url.search)) {
+    conversions.add(url.search);
+    try {
+      checkConversion(url.searchParams);
+    } catch (error) {
+      fail('Invalid playground URL ' + url.search + ' ' + error.message);
     }
-    if (targetPath === path.join(outputDirectory, 'playground.html') && url.search && !conversions.has(url.search)) {
-      conversions.add(url.search);
-      try {
-        checkConversion(url.searchParams);
-      } catch (error) {
-        fail('Invalid playground URL ' + url.search + ' ' + error.message);
-      }
-    }
-    if (targetPath && !fs.existsSync(targetPath)) {
-      fail(
-        `${path.relative(outputDirectory, htmlPath)} references missing output ${path.relative(outputDirectory, targetPath)}`,
-      );
-    }
+  }
+  if (targetPath && !fs.existsSync(targetPath)) {
+    fail(`${source} references missing output ${path.relative(outputDirectory, targetPath)}`);
   }
 }
 
+for (const htmlPath of htmlFiles) {
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    checkReference(match[1], htmlPath, path.relative(outputDirectory, htmlPath));
+  }
+}
+
+// Validate README links against the freshly built site, including unreleased assets.
+const readme = fs.readFileSync(path.join(repositoryRoot, 'README.md'), 'utf8');
+const { homepage } = JSON.parse(fs.readFileSync(path.join(repositoryRoot, 'package.json'), 'utf8'));
+for (const [, href] of readme.matchAll(/\]\(([^)]+)\)/g)) {
+  if (href.startsWith('#')) {
+    const headings = [...readme.matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) =>
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, '')
+        .replaceAll(' ', '-'),
+    );
+    if (!headings.includes(href.slice(1))) {
+      fail('README.md has a missing anchor ' + href);
+    }
+  } else if (href.startsWith('docs/public/')) {
+    if (!fs.existsSync(path.join(repositoryRoot, href))) {
+      fail('README.md references missing file ' + href);
+    }
+    checkReference(basePath + href.slice('docs/public/'.length), indexPath, 'README.md');
+  } else if (href.startsWith(homepage)) {
+    checkReference(basePath + href.slice(homepage.length), indexPath, 'README.md');
+  }
+}
 if (failures.length > 0) {
   console.error(`Docs build verification failed with ${failures.length} issue(s):`);
   for (const failure of failures) {

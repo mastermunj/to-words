@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import { format } from 'oxfmt';
+import { toWords } from '../dist/esm/ToWords.js';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,21 +157,49 @@ function renderManifestData() {
   return lines.join('\n');
 }
 
+// Keep the README useful on npm as well as GitHub without duplicating the locale registry.
+async function renderReadme(source) {
+  const languages = new Set(entries.map(({ localeCode }) => localeCode.split('-')[0]));
+  const sampleLocales = ['en-US', 'hi-IN', 'fr-FR', 'es-ES', 'de-DE', 'ar-SA', 'ja-JP', 'zh-CN'];
+  const names = new Intl.DisplayNames(['en'], { type: 'language' });
+  const rows = sampleLocales.map((localeCode) => {
+    const language = names.of(localeCode.split('-')[0]);
+    return `| ${language} | \`${localeCode}\` | ${toWords(42, { localeCode })} |`;
+  });
+  const table = await format(
+    'README.md',
+    ['| Language | Locale | 42 in words |', '| --- | --- | --- |', ...rows].join('\n'),
+  );
+  const section = /<!-- locale-examples:start -->[\s\S]*?<!-- locale-examples:end -->/;
+  if (!section.test(source) || table.errors.length) {
+    throw new Error('Cannot generate the README locale examples.');
+  }
+  return source
+    .replace(section, `<!-- locale-examples:start -->\n\n${table.code.trim()}\n\n<!-- locale-examples:end -->`)
+    .replace(/\d+ locales across \d+ languages/, `${entries.length} locales across ${languages.size} languages`);
+}
+
+const readmePath = path.join(repositoryRoot, 'README.md');
+const readme = fs.readFileSync(readmePath, 'utf8');
+const expectedReadme = await renderReadme(readme);
 const expected = renderDocument();
 const expectedData = renderManifestData();
 if (process.argv.includes('--check')) {
   const current = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : '';
   const currentData = fs.existsSync(dataOutputPath) ? fs.readFileSync(dataOutputPath, 'utf8') : '';
-  if (current !== expected || currentData !== expectedData) {
+  if (current !== expected || currentData !== expectedData || readme !== expectedReadme) {
     console.error('Generated locale artifacts are stale. Run `npm run docs:generate`.');
     process.exitCode = 1;
   } else {
     console.log('Generated locale artifacts are up to date.');
   }
 } else {
+  if (readme !== expectedReadme) {
+    fs.writeFileSync(readmePath, expectedReadme);
+  }
   fs.writeFileSync(outputPath, expected);
   fs.writeFileSync(dataOutputPath, expectedData);
   console.log(
-    `Generated ${path.relative(repositoryRoot, outputPath)} and ${path.relative(repositoryRoot, dataOutputPath)}.`,
+    `Generated README examples, ${path.relative(repositoryRoot, outputPath)} and ${path.relative(repositoryRoot, dataOutputPath)}.`,
   );
 }
