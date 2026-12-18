@@ -117,15 +117,18 @@ export function CurrencyDisplay({ amount }: { amount: number }) {
 
 ## Express or Node.js APIs
 
+Let Express negotiate the `Accept-Language` header against the supported locales. This respects preference weights and lets a lower-ranked supported language win when the first choice is unavailable. Pass a single tag to `resolveLocale()` for an explicit query override.
+
 ```ts
 import express from 'express';
+import { SUPPORTED_LOCALES } from 'to-words/manifest';
 import { resolveLocale, toWords } from 'to-words';
 
 const app = express();
 
 app.get('/convert', (req, res) => {
-  const preference = String(req.query.locale ?? req.acceptsLanguages()[0] ?? 'en-US');
-  const localeCode = resolveLocale(preference);
+  const preference = req.query.locale ?? (req.acceptsLanguages('en-US', ...SUPPORTED_LOCALES) || 'en-US');
+  const localeCode = typeof preference === 'string' ? resolveLocale(preference) : undefined;
   if (!localeCode) {
     res.status(400).json({ error: 'Unsupported locale' });
     return;
