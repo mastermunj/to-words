@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.2](https://github.com/mastermunj/to-words/compare/v7.7.1...v7.7.2) (2026-12-18)
+
+
+### Bug Fixes
+
+* patch Vite for VitePress and simplify CI and pre-commit checks ([#2592](https://github.com/mastermunj/to-words/issues/2592)) ([703993d](https://github.com/mastermunj/to-words/commit/703993d727b9ff14a30a7710d788e6363cf6f804))
+
 ## [7.7.1](https://github.com/mastermunj/to-words/compare/v7.7.0...v7.7.1) (2026-12-17)
 
 
