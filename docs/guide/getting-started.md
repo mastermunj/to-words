@@ -86,7 +86,8 @@ npx to-words --detect-locale
 
 ## What are you building?
 
-- [Invoice or cheque amounts in words](/tools/) for dollars, rupees, paise and cents
+- [A bilingual invoice](/use-cases/invoicing) with an English and Hindi total
+- [Cheque amounts in words](/tools/cheque) for a printed payment
 - [Indian numbering](/tools/lakh-crore) with lakh and crore
 - [Typed, reusable settings](/guide/typescript) for a TypeScript project
 - [A multilingual application](/guide/performance) with on-demand languages

@@ -7,6 +7,16 @@ description: Side-by-side migration guide from number-to-words, written-number, 
 
 `to-words` is designed to be low-friction if you are coming from another number-to-words package. The core conversion methods remain consistent across releases, and the functional helpers give you a modern migration path when you want less boilerplate.
 
+[Switching from number-to-text or number-to-words?](/guide/number-to-text) Compare four inputs before replacing the old converter.
+
+## Coming from v3, v4 or v5?
+
+Start with your existing invoice or speech fixtures. These three checks catch differences across major versions.
+
+- **Runtime.** Check that your Node.js deployment runs Node 20 or later before upgrading to v7.
+- **Region.** On a US English runtime, `new ToWords().convert(100000)` gave “One Lakh” in v4.10.0 and “One Hundred Thousand” in v7.7.2. Pass `{ localeCode: 'en-IN' }` to the constructor to keep Indian grouping.
+- **Decimals.** With `en-US`, the string `'2.50'` gave “Two Point Five” in v5.7.0 and “Two Point Fifty” in v7.7.2. Test trailing zeros separately from [currency rounding](/guide/invoice-rounding).
+
 ## Upgrading from `to-words` v6
 
 v7 corrects the Estonian and Nepali locale identifiers. Update both dynamic locale values and per-locale imports:
@@ -64,6 +74,10 @@ New in v5:
 - Application-wide/test locale override hook: `setLocaleDetector()` (pass `localeCode` explicitly per server request)
 - Per-locale functional exports for better tree-shaking
 - BigInt and string-safe large-number handling
+
+## Migrating from `number-to-text`
+
+Replace converter registration with a [locale import](/guide/number-to-text#replace-converter-registration-with-a-locale-import). Check separators, “And” and decimal strings against existing output.
 
 ## Migrating from `number-to-words`
 

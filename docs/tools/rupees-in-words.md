@@ -17,6 +17,6 @@ Write Indian rupees and paise in English with lakh and crore grouping.
 
 ## Can I use Hindi?
 
-Yes. The [Hindi converter](/regions/hi-IN) spells out the same amount in Devanagari. Use [currency options](/guide/currency) to customize the units.
+Yes. [Preview an invoice in English and Hindi](/use-cases/invoicing) and copy both lines. The [Hindi converter](/regions/hi-IN) spells out the same amount in Devanagari. Use [currency options](/guide/currency) to customize the units.
 
 [More conversion tools](/tools/) · [Currency and rounding](/guide/precision)

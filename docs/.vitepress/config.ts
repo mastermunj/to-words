@@ -161,6 +161,13 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Articles',
+        items: [
+          { text: 'Why 1.005 becomes 1.00', link: '/guide/invoice-rounding' },
+          { text: 'Switching number-to-text libraries', link: '/guide/number-to-text' },
+        ],
+      },
+      {
         text: 'Reference',
         collapsed: false,
         items: [

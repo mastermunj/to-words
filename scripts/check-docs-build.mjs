@@ -70,6 +70,15 @@ if (indexHtml.includes('Loading…') || indexHtml.includes('<NumberDemo')) {
   fail('the home page still contains an unrendered number demo');
 }
 
+const invoiceHtml = fs.readFileSync(path.join(outputDirectory, 'use-cases/invoicing.html'), 'utf8');
+if (
+  !invoiceHtml.includes('₹1,25,000.50') ||
+  !/lang="en-IN"[^>]*>One Lakh Twenty Five Thousand Rupees And Fifty Paise Only</.test(invoiceHtml) ||
+  !/lang="hi-IN"[^>]*>एक लाख पच्चीस हज़ार रुपये और पचास पैसे</.test(invoiceHtml)
+) {
+  fail('the server-rendered invoice must show the initial INR total in English and Hindi');
+}
+
 const ids = new Map();
 const conversions = new Set();
 function checkFragment(file, hash) {

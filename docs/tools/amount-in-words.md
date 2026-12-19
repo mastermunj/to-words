@@ -19,4 +19,6 @@ Convert a dollar amount to dollars and cents for an invoice or receipt.
 
 US dollars use two places here. Try 1.005 and compare it with 1.004. For a three-place currency, see the [Omani rial example](/regions/en-OM).
 
+[Add this amount to a PDF invoice](/use-cases/invoicing#add-the-line-to-a-pdf) or [keep USD when translating it](/use-cases/invoicing#multi-locale-invoice-example).
+
 [More conversion tools](/tools/) · [Currency and rounding](/guide/precision)

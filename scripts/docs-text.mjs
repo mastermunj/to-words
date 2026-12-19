@@ -42,7 +42,7 @@ for (const file of files) {
       const options = { localeCode, ...JSON.parse(settings) };
       return `\n\n\x60\x60\x60js\nimport { ${fn.name} } from 'to-words';\n${fn.name}('${input}', ${JSON.stringify(options)}); // ${JSON.stringify(fn(input, options))}\n\x60\x60\x60`;
     })
-    .replace(/^<(?:ImportBuilder|OptionExample)\b.*\/>$/gm, '')
+    .replace(/^<(?:ImportBuilder|OptionExample|InvoiceExample)\b.*\/>$/gm, '')
     .replace(/^:::.*$/gm, '')
     .replace(/\]\(\/(?!\/)/g, '](' + base)
     .replace(/\n{3,}/g, '\n\n')

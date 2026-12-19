@@ -19,4 +19,6 @@ Spell out integers and decimals in US English. Paste a long number without group
 
 JavaScript numbers can lose integer precision above 9,007,199,254,740,991. The converter keeps your input as a string. [Read about large values](/guide/bigint).
 
+[Switching number-to-text libraries in JavaScript?](/guide/number-to-text) Compare how decimals, commas and ordinals change.
+
 [More conversion tools](/tools/) · [Currency and rounding](/guide/precision)
