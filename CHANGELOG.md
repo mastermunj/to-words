@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.3](https://github.com/mastermunj/to-words/compare/v7.7.2...v7.7.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* expand npm search keywords and improve invoice and migration guides ([#2594](https://github.com/mastermunj/to-words/issues/2594)) ([81dfa93](https://github.com/mastermunj/to-words/commit/81dfa93d76a4982f90fcd44da095d82ce2e6d448))
+
 ## [7.7.2](https://github.com/mastermunj/to-words/compare/v7.7.1...v7.7.2) (2026-12-18)
 
 
