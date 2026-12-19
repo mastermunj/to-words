@@ -2,6 +2,8 @@
 
 Keep an amount in its original decimal string until conversion. Currency mode rounds to the precision of the **selected currency**. Plain words and ordinal conversion follow different rules.
 
+[Why 1.005 becomes 1.00 in JavaScript](/guide/invoice-rounding) walks through an invoice mismatch and an exact conversion from integer cents.
+
 ## Watch the rounding boundary
 
 ```ts

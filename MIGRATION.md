@@ -202,15 +202,7 @@ toCurrency(99.5); // 'Ninety Nine Dollars And Fifty Cents Only'
 
 ## Quick Comparison: `to-words` vs alternatives
 
-Snapshot verified on 2026-05-30 from published package metadata, package exports, and npm download API.
-
-| Package           | Maintenance | Locales  | TS types | Currency | Ordinal | BigInt |
-| ----------------- | ----------- | -------- | -------- | -------- | ------- | ------ |
-| **`to-words`**    | Active      | 135      | Yes      | Yes      | Yes     | Yes    |
-| `number-to-words` | Inactive    | 1        | No       | No       | Yes     | No     |
-| `written-number`  | Inactive    | Multiple | No       | No       | No      | No     |
-| `num-words`       | Inactive    | 1        | Yes      | No       | No      | No     |
-| `n2words`         | Active      | 70       | Yes      | Yes      | Yes     | Yes    |
+See the [package comparison](https://mastermunj.github.io/to-words/compare/number-to-words-alternatives) for language counts, regional variants, currency and ordinal support. For `number-to-text` and `number-to-words`, [compare actual outputs](https://mastermunj.github.io/to-words/guide/number-to-text) for commas, decimals and ordinals.
 
 ---
 
@@ -218,9 +210,9 @@ Snapshot verified on 2026-05-30 from published package metadata, package exports
 
 ### Why migrate
 
-`number-to-words` is English-only and no longer maintained. `to-words` provides the same API surface with identical method names, plus multi-locale support, currency, ordinals, and BigInt.
+Use `to-words` for regional wording, currency and BigInt. Review ordinal method names and output punctuation before switching.
 
-### Drop-in functional replacement
+### Functional replacement
 
 ```js
 // Before
@@ -339,7 +331,8 @@ function convertInvoiceNumber(value) {
 ### Typical old usage
 
 ```js
-import { en, es } from 'n2words';
+import { toCardinal as en } from 'n2words/en';
+import { toCardinal as es } from 'n2words/es';
 
 en(42); // 'forty-two'
 es(42);
@@ -381,8 +374,8 @@ es.convert(42);
 ### Key differences
 
 - `n2words` exposes language-specific grammatical options at the call site. `to-words` supports shared `gender` and `formal` options where a locale defines them, while regional grammar and currency remain in each locale file — see [`src/locales/`](src/locales/).
-- `to-words` adds built-in currency and ordinal support, which can replace custom post-processing.
-- Output is title-cased.
+- Both libraries support currency and ordinals. Choose a region when the currency matters.
+- English output in `to-words` defaults to title case.
 
 ---
 

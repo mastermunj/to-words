@@ -124,6 +124,8 @@ invoice.convert('21.50', { doNotAddOnly: true }); // "Twenty-one dollars and fif
 
 ### Currency amounts
 
+[Try a bilingual invoice](https://mastermunj.github.io/to-words/use-cases/invoicing) with English and Hindi totals, or [see why 1.005 can print as 1.00](https://mastermunj.github.io/to-words/guide/invoice-rounding).
+
 ```ts
 import { toCurrency } from 'to-words/en-IN';
 
@@ -228,6 +230,8 @@ To measure throughput on your own machine, run `npm run bench` in a checkout of 
 | Control wording                      | [Letter case and hyphens](https://mastermunj.github.io/to-words/guide/formatting) · [Ordinals](https://mastermunj.github.io/to-words/guide/ordinal) · [Gender](https://mastermunj.github.io/to-words/guide/gender)           |
 | Support multiple languages           | [Locale detection and customization](https://mastermunj.github.io/to-words/guide/locale-setup) · [Performance and i18n](https://mastermunj.github.io/to-words/guide/performance)                                             |
 | Switch packages or upgrade           | [Migration guide](https://mastermunj.github.io/to-words/guide/migration) · [Package comparison](https://mastermunj.github.io/to-words/compare/number-to-words-alternatives)                                                  |
+
+Converting a number to text in an existing app? [Compare number-to-text and number-to-words outputs](https://mastermunj.github.io/to-words/guide/number-to-text) or [check the migration steps for written-number, num-words and n2words](https://mastermunj.github.io/to-words/guide/migration).
 
 ## FAQ
 

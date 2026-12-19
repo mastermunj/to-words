@@ -13,6 +13,8 @@ const guides = [
   'gender',
   'ordinal',
   'precision',
+  'invoice-rounding',
+  'number-to-text',
   'typescript',
   'performance',
   'locale-setup',
@@ -27,6 +29,7 @@ let assertions = 0;
 try {
   const pages = [
     'README.md',
+    'use-cases/invoicing.md',
     ...guides.map((guide) => 'guide/' + guide + '.md'),
     ...readdirSync('docs/locales')
       .filter((name) => name.endsWith('.md'))
@@ -35,6 +38,10 @@ try {
   for (const page of pages) {
     const md = readFileSync(page === 'README.md' ? page : 'docs/' + page, 'utf8');
     for (const [, source] of md.matchAll(/^```(?:ts|js)\n([\s\S]*?)^```/gm)) {
+      // The PDF examples rely on optional third-party renderers.
+      if (/from '(?:pdfkit|jspdf)'/.test(source)) {
+        continue;
+      }
       if (page.startsWith('locales/') && !source.startsWith('import ')) {
         continue;
       }
