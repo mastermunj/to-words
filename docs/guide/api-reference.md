@@ -152,7 +152,7 @@ Ignore fractional part.
 
 ### `ignoreZeroCurrency`
 
-Skip zero main currency.
+Omit the main currency unit when its value is zero. If rounding or `ignoreDecimal` also leaves no fractional amount, the result is an empty string (`""`). This includes exact zero, even with `includeZeroFractional: 'always'`. [See zero and subunit examples](/guide/currency#zero-and-subunit-amounts).
 
 **Type** boolean · **Default** false
 
@@ -168,7 +168,7 @@ Omit "Only" suffix.
 
 ### `includeZeroFractional`
 
-`true`: include zero fractional from string input like `"123.00"`; `'always'`: any whole amount (incl. zero) after rounding.
+Use `true` for an explicit zero fraction in a string like `"123.00"`. Use `'always'` for whole amounts after rounding, including zero unless [`ignoreZeroCurrency`](#ignorezerocurrency) hides it.
 
 **Type** boolean | `'always'` · **Default** false
 

@@ -609,7 +609,7 @@ describe('Currency Options Combinations', () => {
       expect(toWords.convert(100, { currency: true, ignoreZeroCurrency: true })).toBe('One Hundred Rupees Only');
     });
 
-    test('returns empty string for value less than 1 with ignoreZeroCurrency', () => {
+    test('keeps nonzero subunits with ignoreZeroCurrency', () => {
       expect(toWords.convert(0.5, { currency: true, ignoreZeroCurrency: true })).toBe('Fifty Paise Only');
     });
   });

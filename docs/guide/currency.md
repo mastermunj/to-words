@@ -34,14 +34,27 @@ const tw = new ToWords({ localeCode: 'en-IN' });
 
 tw.convert(452, { currency: true, doNotAddOnly: true });
 tw.convert(452.36, { currency: true, ignoreDecimal: true });
-tw.convert(0.36, { currency: true, ignoreZeroCurrency: true });
 tw.convert('452.00', { currency: true, includeZeroFractional: true });
 ```
 
 - `doNotAddOnly` removes the trailing `Only`
 - `ignoreDecimal` drops the fractional unit entirely
-- `ignoreZeroCurrency` is useful for values like `0.36`
-- `includeZeroFractional: true` only works reliably with string input because `123.00` loses precision as a JavaScript `number`; `includeZeroFractional: 'always'` instead spells out the zero fractional unit for any amount that is whole after rounding (including zero), whatever the input type
+- `includeZeroFractional: true` preserves an explicit zero fraction in a string such as `'452.00'`. Use `'always'` to include zero subunits for whole amounts after rounding.
+
+## Zero and subunit amounts
+
+Use `ignoreZeroCurrency` to say “Thirty Six Paise Only” without “Zero Rupees”. If the entire amount is zero after rounding or dropping decimals, the result is an empty string, even with `includeZeroFractional: 'always'`.
+
+```ts
+import { toCurrency } from 'to-words/en-IN';
+
+toCurrency('0.36', { ignoreZeroCurrency: true }); // "Thirty Six Paise Only"
+toCurrency('0.004', { ignoreZeroCurrency: true }); // ""
+toCurrency(0, { ignoreZeroCurrency: true, includeZeroFractional: 'always' }); // ""
+toCurrency(0); // "Zero Rupees Only"
+```
+
+If an invoice must always show a written total, leave `ignoreZeroCurrency` off or use `toCurrency(amount, { ignoreZeroCurrency: true }) || toCurrency(0)` with the same locale.
 
 ## Custom Currency
 
