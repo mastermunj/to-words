@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.4](https://github.com/mastermunj/to-words/compare/v7.7.3...v7.7.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* refine npm keywords and document zero currency behavior ([#2601](https://github.com/mastermunj/to-words/issues/2601)) ([0bc0992](https://github.com/mastermunj/to-words/commit/0bc0992aa4e55cd458a9c1d8b06a025cf4cdbacd))
+
 ## [7.7.3](https://github.com/mastermunj/to-words/compare/v7.7.2...v7.7.3) (2026-12-19)
 
 
