@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.5](https://github.com/mastermunj/to-words/compare/v7.7.4...v7.7.5) (2026-12-22)
+
+
+### Bug Fixes
+
+* **ml-IN:** keep the multiplier in ordinals of round thousands ([#2603](https://github.com/mastermunj/to-words/issues/2603)) ([e926d8c](https://github.com/mastermunj/to-words/commit/e926d8c3cc6359630c7eaa1c3c5365489d8ed9ad))
+
 ## [7.7.4](https://github.com/mastermunj/to-words/compare/v7.7.3...v7.7.4) (2026-12-21)
 
 
