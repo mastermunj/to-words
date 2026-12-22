@@ -1,6 +1,6 @@
 {
   "name": "to-words",
-  "version": "7.7.4",
+  "version": "7.7.5",
   "description": "Number to words converter for JavaScript and TypeScript. Convert numbers to text, spell out currency amounts, decimals, ordinals and BigInt in 138 locales. Zero dependencies.",
   "keywords": [
     "amount in words",
