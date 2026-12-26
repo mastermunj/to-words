@@ -706,9 +706,9 @@ describe('pt-BR: splitWordBeforeSimpleGroup', () => {
 describe('fi-FI: ordinalMultipliers', () => {
   const fi = variant(FiFi, () => ({}));
   test.each([
-    [2000, 'Kahdes Tuhannes'],
-    [21000, 'Kahdeskymmenes Ensimmäinen Tuhannes'],
-    [701, 'Seitsemässadas Ensimmäinen'],
+    [2000, 'Kahdestuhannes'],
+    [21000, 'Kahdeskymmenesensimmäinentuhannes'],
+    [701, 'Seitsemässadasensimmäinen'],
   ])('ordinal %d → %s', (input, expected) => {
     expect(fi.toOrdinal(input)).toBe(expected);
   });
@@ -716,7 +716,7 @@ describe('fi-FI: ordinalMultipliers', () => {
     const sparse = variant(FiFi, (config) => ({
       ordinalWordsMapping: config.ordinalWordsMapping!.filter(({ number }) => Number(number) >= 1000),
     }));
-    expect(sparse.toOrdinal(2000)).toBe('Kaksi Tuhannes');
+    expect(sparse.toOrdinal(2000)).toBe('Kaksituhannes');
   });
 });
 
