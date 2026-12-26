@@ -55,19 +55,19 @@ const testIntegers: [number, string][] = [
   [18, 'Kahdeksantoista'],
   [19, 'Yhdeksäntoista'],
   [20, 'Kaksikymmentä'],
-  [21, 'Kaksikymmentä Yksi'],
-  [22, 'Kaksikymmentä Kaksi'],
+  [21, 'Kaksikymmentäyksi'],
+  [22, 'Kaksikymmentäkaksi'],
   [30, 'Kolmekymmentä'],
-  [35, 'Kolmekymmentä Viisi'],
+  [35, 'Kolmekymmentäviisi'],
   [40, 'Neljäkymmentä'],
   [50, 'Viisikymmentä'],
   [60, 'Kuusikymmentä'],
   [70, 'Seitsemänkymmentä'],
   [80, 'Kahdeksankymmentä'],
   [90, 'Yhdeksänkymmentä'],
-  [99, 'Yhdeksänkymmentä Yhdeksän'],
+  [99, 'Yhdeksänkymmentäyhdeksän'],
   [100, 'Sata'],
-  [137, 'Sata Kolmekymmentä Seitsemän'],
+  [137, 'Satakolmekymmentäseitsemän'],
   [200, 'Kaksisataa'],
   [300, 'Kolmesataa'],
   [400, 'Neljäsataa'],
@@ -78,15 +78,15 @@ const testIntegers: [number, string][] = [
   [900, 'Yhdeksänsataa'],
   [1000, 'Tuhat'],
   [1100, 'Tuhat Sata'],
-  [2000, 'Kaksi Tuhatta'],
-  [3000, 'Kolme Tuhatta'],
-  [4680, 'Neljä Tuhatta Kuusisataa Kahdeksankymmentä'],
-  [10000, 'Kymmenen Tuhatta'],
-  [63892, 'Kuusikymmentä Kolme Tuhatta Kahdeksansataa Yhdeksänkymmentä Kaksi'],
-  [100000, 'Sata Tuhatta'],
+  [2000, 'Kaksituhatta'],
+  [3000, 'Kolmetuhatta'],
+  [4680, 'Neljätuhatta Kuusisataakahdeksankymmentä'],
+  [10000, 'Kymmenentuhatta'],
+  [63892, 'Kuusikymmentäkolmetuhatta Kahdeksansataayhdeksänkymmentäkaksi'],
+  [100000, 'Satatuhatta'],
   [1000000, 'Yksi Miljoona'],
   [2000000, 'Kaksi Miljoonaa'],
-  [2741034, 'Kaksi Miljoonaa Seitsemänsataa Neljäkymmentä Yksi Tuhatta Kolmekymmentä Neljä'],
+  [2741034, 'Kaksi Miljoonaa Seitsemänsataaneljäkymmentäyksituhatta Kolmekymmentäneljä'],
   [1000000000, 'Yksi Miljardi'],
   [2000000000, 'Kaksi Miljardia'],
 ];
@@ -174,20 +174,20 @@ const testFloats: [number, string][] = [
   [0.0, 'Nolla'],
   [0.04, 'Nolla Pilkku Nolla Neljä'],
   [0.4, 'Nolla Pilkku Neljä'],
-  [0.63, 'Nolla Pilkku Kuusikymmentä Kolme'],
-  [37.06, 'Kolmekymmentä Seitsemän Pilkku Nolla Kuusi'],
-  [37.68, 'Kolmekymmentä Seitsemän Pilkku Kuusikymmentä Kahdeksan'],
+  [0.63, 'Nolla Pilkku Kuusikymmentäkolme'],
+  [37.06, 'Kolmekymmentäseitsemän Pilkku Nolla Kuusi'],
+  [37.68, 'Kolmekymmentäseitsemän Pilkku Kuusikymmentäkahdeksan'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
   const testIncludeZeroFractional: [number | string, string][] = [
-    [123, `Sata Kaksikymmentä Kolme Euroa`],
-    ['123', `Sata Kaksikymmentä Kolme Euroa`],
-    ['123.0', `Sata Kaksikymmentä Kolme Euroa Ja Nolla Senttiä`],
-    ['123.00', `Sata Kaksikymmentä Kolme Euroa Ja Nolla Senttiä`],
+    [123, `Satakaksikymmentäkolme Euroa`],
+    ['123', `Satakaksikymmentäkolme Euroa`],
+    ['123.0', `Satakaksikymmentäkolme Euroa Ja Nolla Senttiä`],
+    ['123.00', `Satakaksikymmentäkolme Euroa Ja Nolla Senttiä`],
     ['0.00', `Nolla Euroa Ja Nolla Senttiä`],
-    ['-123.00', `Miinus Sata Kaksikymmentä Kolme Euroa Ja Nolla Senttiä`],
-    ['37.68', `Kolmekymmentä Seitsemän Euroa Ja Kuusikymmentä Kahdeksan Senttiä`],
+    ['-123.00', `Miinus Satakaksikymmentäkolme Euroa Ja Nolla Senttiä`],
+    ['37.68', `Kolmekymmentäseitsemän Euroa Ja Kuusikymmentäkahdeksan Senttiä`],
   ];
 
   test.concurrent.each(testIncludeZeroFractional)('convert %s => %s', (input, expected) => {
@@ -210,10 +210,10 @@ const testFloatsWithCurrency: [number, string][] = [
   [0.0, 'Nolla Euroa'],
   [0.04, 'Nolla Euroa Ja Neljä Senttiä'],
   [0.4, 'Nolla Euroa Ja Neljäkymmentä Senttiä'],
-  [0.63, 'Nolla Euroa Ja Kuusikymmentä Kolme Senttiä'],
+  [0.63, 'Nolla Euroa Ja Kuusikymmentäkolme Senttiä'],
   [0.999, 'Yksi Euro'],
-  [37.06, 'Kolmekymmentä Seitsemän Euroa Ja Kuusi Senttiä'],
-  [37.68, 'Kolmekymmentä Seitsemän Euroa Ja Kuusikymmentä Kahdeksan Senttiä'],
+  [37.06, 'Kolmekymmentäseitsemän Euroa Ja Kuusi Senttiä'],
+  [37.68, 'Kolmekymmentäseitsemän Euroa Ja Kuusikymmentäkahdeksan Senttiä'],
 ];
 
 describe('Test Floats with options = { currency: true }', () => {
@@ -288,8 +288,8 @@ const testOrdinalNumbers: [number, string][] = [
   [18, 'Kahdeksastoista'],
   [19, 'Yhdeksästoista'],
   [20, 'Kahdeskymmenes'],
-  [21, 'Kahdeskymmenes Ensimmäinen'],
-  [22, 'Kahdeskymmenes Toinen'],
+  [21, 'Kahdeskymmenesensimmäinen'],
+  [22, 'Kahdeskymmenestoinen'],
   [30, 'Kolmaskymmenes'],
   [40, 'Neljäskymmenes'],
   [50, 'Viideskymmenes'],
@@ -298,7 +298,7 @@ const testOrdinalNumbers: [number, string][] = [
   [80, 'Kahdeksaskymmenes'],
   [90, 'Yhdeksäskymmenes'],
   [100, 'Sadas'],
-  [101, 'Sadas Ensimmäinen'],
+  [101, 'Sadasensimmäinen'],
   [200, 'Kahdessadas'],
   [1000, 'Tuhannes'],
   [1001, 'Tuhannes Ensimmäinen'],
@@ -308,6 +308,36 @@ const testOrdinalNumbers: [number, string][] = [
 describe('Test Ordinal Numbers', () => {
   test.concurrent.each(testOrdinalNumbers)('toOrdinal %d => %s', (input, expected) => {
     expect(toWords.toOrdinal(input as number)).toBe(expected);
+  });
+});
+
+// Kielitoimiston ohjepankki, «Luvut ja numerot: numeroiden ryhmittely»: a number in words is split
+// where its digits are, so each group of three is one word (3 085 = kolmetuhatta kahdeksankymmentäviisi).
+describe('Compound words', () => {
+  test.concurrent.each([
+    [1001, 'Tuhat Yksi'],
+    [1500, 'Tuhat Viisisataa'],
+    [3085, 'Kolmetuhatta Kahdeksankymmentäviisi'],
+    [14600, 'Neljätoistatuhatta Kuusisataa'],
+    [999999, 'Yhdeksänsataayhdeksänkymmentäyhdeksäntuhatta Yhdeksänsataayhdeksänkymmentäyhdeksän'],
+    [3000000, 'Kolme Miljoonaa'],
+    [2500000, 'Kaksi Miljoonaa Viisisataatuhatta'],
+  ])('convert %d => %s', (input, expected) => {
+    expect(toWords.convert(input)).toBe(expected);
+  });
+
+  test.concurrent.each([
+    [133, 'Sadaskolmaskymmeneskolmas'],
+    [2000, 'Kahdestuhannes'],
+    [3760, 'Kolmastuhannes Seitsemässadaskuudeskymmenes'],
+    [21000, 'Kahdeskymmenesensimmäinentuhannes'],
+    [2000046, 'Kahdes Miljoonas Neljäskymmeneskuudes'],
+  ])('toOrdinal %d => %s', (input, expected) => {
+    expect(toWords.toOrdinal(input)).toBe(expected);
+  });
+
+  test('useAnd splits the compound', () => {
+    expect(toWords.convert(121, { useAnd: true })).toBe('Sata Ja Kaksikymmentäyksi');
   });
 });
 
@@ -368,8 +398,8 @@ describe('Powers of Ten', () => {
     [10, 'Kymmenen'],
     [100, 'Sata'],
     [1000, 'Tuhat'],
-    [10000, 'Kymmenen Tuhatta'],
-    [100000, 'Sata Tuhatta'],
+    [10000, 'Kymmenentuhatta'],
+    [100000, 'Satatuhatta'],
     [1000000, 'Yksi Miljoona'],
   ];
 
@@ -479,40 +509,40 @@ describe('Output style options', () => {
   const styled = new ToWords({ localeCode });
   // hyphenate applies to English only, so the output is unchanged.
   const cases: [string, () => string, string][] = [
-    ['default', () => styled.convert(21), 'Kaksikymmentä Yksi'],
-    ['hyphenate', () => styled.convert(21, { hyphenate: true }), 'Kaksikymmentä Yksi'],
+    ['default', () => styled.convert(21), 'Kaksikymmentäyksi'],
+    ['hyphenate', () => styled.convert(21, { hyphenate: true }), 'Kaksikymmentäyksi'],
     [
       "casing 'title'",
       () => styled.convert(21.5, { currency: true, casing: 'title' }),
-      'Kaksikymmentä Yksi Euroa Ja Viisikymmentä Senttiä',
+      'Kaksikymmentäyksi Euroa Ja Viisikymmentä Senttiä',
     ],
     [
       "casing 'lower'",
       () => styled.convert(21.5, { currency: true, casing: 'lower' }),
-      'kaksikymmentä yksi euroa ja viisikymmentä senttiä',
+      'kaksikymmentäyksi euroa ja viisikymmentä senttiä',
     ],
     [
       "casing 'upper'",
       () => styled.convert(21.5, { currency: true, casing: 'upper' }),
-      'KAKSIKYMMENTÄ YKSI EUROA JA VIISIKYMMENTÄ SENTTIÄ',
+      'KAKSIKYMMENTÄYKSI EUROA JA VIISIKYMMENTÄ SENTTIÄ',
     ],
     [
       "casing 'natural'",
       () => styled.convert(21.5, { currency: true, casing: 'natural' }),
-      'kaksikymmentä yksi euroa ja viisikymmentä senttiä',
+      'kaksikymmentäyksi euroa ja viisikymmentä senttiä',
     ],
     [
       "casing 'sentence' with hyphenate",
       () => styled.convert(21.5, { currency: true, casing: 'sentence', hyphenate: true }),
-      'Kaksikymmentä yksi euroa ja viisikymmentä senttiä',
+      'Kaksikymmentäyksi euroa ja viisikymmentä senttiä',
     ],
-    ['ordinal', () => styled.toOrdinal(21), 'Kahdeskymmenes Ensimmäinen'],
+    ['ordinal', () => styled.toOrdinal(21), 'Kahdeskymmenesensimmäinen'],
     [
       "ordinal with casing 'lower' and hyphenate",
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),
-      'kahdeskymmenes ensimmäinen',
+      'kahdeskymmenesensimmäinen',
     ],
-    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), 'Yksi Pilkku Kaksikymmentä Viisi'],
+    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), 'Yksi Pilkku Kaksikymmentäviisi'],
     [
       "decimalStyle 'digit-by-digit'",
       () => styled.convert(1.25, { decimalStyle: 'digit-by-digit' }),

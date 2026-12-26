@@ -1,0 +1,135 @@
+{
+  "locale": "fi-FI",
+  "sources": {
+    "kotus-ryhmittely": {
+      "title": "Kielitoimiston ohjepankki — Luvut ja numerot: numeroiden ryhmittely (tuhat viisisataa, neljätoistatuhatta kuusisataa, kolme miljoonaa)",
+      "url": "https://kielitoimistonohjepankki.fi/ohje/luvut-ja-numerot-numeroiden-ryhmittely/",
+      "accessed": "2026-12-26"
+    },
+    "kielikello-ryhmittely": {
+      "title": "Kielikello — Numeroilmausten ryhmittely (3 085 m = kolmetuhatta kahdeksankymmentäviisi metriä)",
+      "url": "https://kielikello.fi/numeroilmausten-ryhmittely/",
+      "accessed": "2026-12-26"
+    },
+    "kotus-jarjestysluvut": {
+      "title": "Kielitoimiston ohjepankki — Luvut ja numerot: järjestysluvut (46. neljäskymmeneskuudes, 133. sadaskolmaskymmeneskolmas)",
+      "url": "https://kielitoimistonohjepankki.fi/ohje/luvut-ja-numerot-jarjestysluvut/",
+      "accessed": "2026-12-26"
+    },
+    "kotus-pitkat-luvut": {
+      "title": "Kielitoimiston ohjepankki — Luvut ja numerot: pitkät luvut ääneen luettaessa (3 760. kolmastuhannes seitsemässadaskuudeskymmenes)",
+      "url": "https://kielitoimistonohjepankki.fi/ohje/luvut-ja-numerot-pitkat-luvut-aaneen-luettaessa/",
+      "accessed": "2026-12-26"
+    }
+  },
+  "cases": [
+    {
+      "id": "card-1500",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "1500",
+      "expected": "Tuhat Viisisataa",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-ryhmittely"
+      ]
+    },
+    {
+      "id": "card-3085",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "3085",
+      "expected": "Kolmetuhatta Kahdeksankymmentäviisi",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kielikello-ryhmittely"
+      ]
+    },
+    {
+      "id": "card-14600",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "14600",
+      "expected": "Neljätoistatuhatta Kuusisataa",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-ryhmittely"
+      ]
+    },
+    {
+      "id": "card-23100",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "23100",
+      "expected": "Kaksikymmentäkolmetuhatta Sata",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kielikello-ryhmittely"
+      ]
+    },
+    {
+      "id": "scale-3000000",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "3000000",
+      "expected": "Kolme Miljoonaa",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-ryhmittely"
+      ]
+    },
+    {
+      "id": "ord-46",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "46",
+      "expected": "Neljäskymmeneskuudes",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-jarjestysluvut"
+      ]
+    },
+    {
+      "id": "ord-133",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "133",
+      "expected": "Sadaskolmaskymmeneskolmas",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-jarjestysluvut"
+      ]
+    },
+    {
+      "id": "ord-548",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "548",
+      "expected": "Viidessadasneljäskymmeneskahdeksas",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-pitkat-luvut"
+      ]
+    },
+    {
+      "id": "ord-3760",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "3760",
+      "expected": "Kolmastuhannes Seitsemässadaskuudeskymmenes",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "kotus-pitkat-luvut"
+      ]
+    }
+  ]
+}

@@ -1040,6 +1040,8 @@ export class ToWordsCore {
    * `ordinalComposition: 'every-component'`: every additive component takes its ordinal word
    * (es 121 → Centésimo Vigésimo Primero). Below 1000 each component must have its own ordinal
    * word; a multiplier above one in front of a larger scale stays cardinal (es 2000 → Dos Milésimo).
+   * With `wordJoining.compoundBelow` the components below it form one word, except after a
+   * `separateAfter` scale (fi 3760. → Kolmastuhannes Seitsemässadaskuudeskymmenes).
    * Returns undefined when the table cannot express the number, so the caller falls back.
    */
   private composeEveryComponentOrdinal(
@@ -1051,7 +1053,12 @@ export class ToWordsCore {
     const cache = this.getLocaleCache(localeInstance);
     const words: string[] = [];
     let rest = number;
+    // compoundBelow: whether the last component written joins the next one into one word.
+    let joinsNext = false;
     while (rest > BIGINT_0) {
+      if (joinsNext) {
+        words.push(GLUE);
+      }
       const direct = cache.ordinalExactWordsMap.get(rest) ?? cache.ordinalWordsMap.get(rest);
       if (direct) {
         words.push(this.resolveOrdinalValue(direct, gender, localeConfig));
@@ -1061,6 +1068,8 @@ export class ToWordsCore {
       if (unit === undefined) {
         return undefined;
       }
+      const inCompound = cache.compoundBelow !== undefined && unit < cache.compoundBelow;
+      joinsNext = inCompound && !cache.separateAfterSet.has(unit);
       const quotient = rest / unit;
       const ordinalMultiplier = localeConfig.ordinalMultipliers === true;
       if (unit < BIGINT_1000 && quotient !== BIGINT_1 && !ordinalMultiplier) {
@@ -1092,6 +1101,9 @@ export class ToWordsCore {
               ? gender
               : undefined;
           words.push(...this.convertInternal(quotient, false, undefined, localeInstance, multiplierGender));
+        }
+        if (quotient > BIGINT_1 && inCompound) {
+          words.push(GLUE);
         }
         words.push(unitWord);
       }
