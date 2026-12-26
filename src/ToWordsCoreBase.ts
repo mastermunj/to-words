@@ -40,6 +40,8 @@ import { pickPluralForm, selectPluralCategory, type PluralCategory } from './plu
  * Only emitted when a locale sets `wordJoining.compoundBelow`; removed by joinWords().
  */
 const GLUE = '\uE000';
+/** Like GLUE, but joins its neighbours with a hyphen (`wordJoining.hyphenateGroupsAbove`). */
+const GLUE_HYPHEN = '\uE001';
 
 // No "y": French writes «de yens», «de yaourts» (y-initial words take no elision).
 const VOWEL_INITIAL = /^[aeiouàâäéèêëîïôöùûüœæ]/iu;
@@ -129,6 +131,8 @@ interface LocaleCache {
   cardinalWordNumbers: Map<string, bigint>;
   compoundBelow: bigint | undefined;
   separateAfterSet: Set<bigint>;
+  /** `wordJoining.hyphenateGroupsAbove` as a BigInt. */
+  hyphenateGroupsAbove: bigint | undefined;
 }
 
 interface ParsedNumberParts {
@@ -441,6 +445,7 @@ export class ToWordsCore {
       }
     }
     const compoundBelow = config.wordJoining?.compoundBelow;
+    const hyphenateGroupsAbove = config.wordJoining?.hyphenateGroupsAbove;
 
     localeCache.set(locale, {
       numberWordsMappingBigInt,
@@ -465,6 +470,7 @@ export class ToWordsCore {
       cardinalWordNumbers,
       compoundBelow: compoundBelow === undefined ? undefined : BigInt(compoundBelow),
       separateAfterSet: new Set((config.wordJoining?.separateAfter ?? []).map((value) => BigInt(value))),
+      hyphenateGroupsAbove: hyphenateGroupsAbove === undefined ? undefined : BigInt(hyphenateGroupsAbove),
     });
   }
 
@@ -703,11 +709,13 @@ export class ToWordsCore {
     let output = '';
     let started = false;
     let glued = false;
+    let hyphenated = false;
     let previousPart = '';
     for (let index = 0; index < words.length; index++) {
       let word = words[index];
-      if (word === GLUE) {
+      if (word === GLUE || word === GLUE_HYPHEN) {
         glued = true;
+        hyphenated = word === GLUE_HYPHEN;
         continue;
       }
       if (finalAccent) {
@@ -729,6 +737,8 @@ export class ToWordsCore {
       if (!started) {
         output = word;
         started = true;
+      } else if (hyphenated) {
+        output += `-${word}`;
       } else if (glued) {
         let part = lowercaseParts ? lowerFirst(word) : word;
         // reduceTripleConsonants: three equal consonants at a compound seam become two (sv ett + tusen → ettusen).
@@ -745,6 +755,7 @@ export class ToWordsCore {
         output += separator + word;
       }
       glued = false;
+      hyphenated = false;
     }
     return output;
   }
@@ -1984,10 +1995,16 @@ export class ToWordsCore {
       // wordJoining.separateAnd: the useAnd word splits the compound (sk Tisíc A Jeden,
       // as in «Tisíc a jedna noc») instead of being glued into it (de Hundertundeins).
       const andSplits = andAdded && localeConfig.wordJoining?.separateAnd === true;
+      // wordJoining.hyphenateGroupsAbove: a hyphen after each scale word (hu Kétezer-Egy, but
+      // Ezeregy). A group inside a larger number is always past the limit (Egymillió-Ezer-Egy).
+      const hyphenateGroup =
+        cache.hyphenateGroupsAbove !== undefined &&
+        matchNumber >= BIGINT_1000 &&
+        (!leading || number > cache.hyphenateGroupsAbove);
       const tail = [...connectors, ...remainderWords];
       for (let index = 0; index < tail.length; index++) {
         if (glueRemainder && index <= connectors.length && !(andSplits && index <= 1)) {
-          words.push(GLUE);
+          words.push(hyphenateGroup && index === 0 ? GLUE_HYPHEN : GLUE);
         }
         words.push(tail[index]);
       }
