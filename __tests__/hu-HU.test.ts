@@ -65,16 +65,16 @@ const testIntegers: [number, string][] = [
   [28, 'Huszonnyolc'],
   [29, 'Huszonkilenc'],
   [30, 'Harminc'],
-  [35, 'Harminc Öt'],
+  [35, 'Harmincöt'],
   [40, 'Negyven'],
   [50, 'Ötven'],
   [60, 'Hatvan'],
   [70, 'Hetven'],
   [80, 'Nyolcvan'],
   [90, 'Kilencven'],
-  [99, 'Kilencven Kilenc'],
+  [99, 'Kilencvenkilenc'],
   [100, 'Száz'],
-  [137, 'Száz Harminc Hét'],
+  [137, 'Százharminchét'],
   [200, 'Kétszáz'],
   [300, 'Háromszáz'],
   [400, 'Négyszáz'],
@@ -84,18 +84,18 @@ const testIntegers: [number, string][] = [
   [800, 'Nyolcszáz'],
   [900, 'Kilencszáz'],
   [1000, 'Ezer'],
-  [1100, 'Ezer Száz'],
-  [2000, 'Két Ezer'],
-  [3000, 'Három Ezer'],
-  [4680, 'Négy Ezer Hatszáz Nyolcvan'],
-  [10000, 'Tíz Ezer'],
-  [63892, 'Hatvan Három Ezer Nyolcszáz Kilencven Kettő'],
-  [100000, 'Száz Ezer'],
-  [1000000, 'Egy Millió'],
-  [2000000, 'Két Millió'],
-  [2741034, 'Két Millió Hétszáz Negyven Egy Ezer Harminc Négy'],
-  [1000000000, 'Egy Milliárd'],
-  [2000000000, 'Két Milliárd'],
+  [1100, 'Ezerszáz'],
+  [2000, 'Kétezer'],
+  [3000, 'Háromezer'],
+  [4680, 'Négyezer-Hatszáznyolcvan'],
+  [10000, 'Tízezer'],
+  [63892, 'Hatvanháromezer-Nyolcszázkilencvenkettő'],
+  [100000, 'Százezer'],
+  [1000000, 'Egymillió'],
+  [2000000, 'Kétmillió'],
+  [2741034, 'Kétmillió-Hétszáznegyvenegyezer-Harmincnégy'],
+  [1000000000, 'Egymilliárd'],
+  [2000000000, 'Kétmilliárd'],
 ];
 
 describe('Test Integers with options = {}', () => {
@@ -181,20 +181,20 @@ const testFloats: [number, string][] = [
   [0.0, 'Nulla'],
   [0.04, 'Nulla Egész Nulla Négy'],
   [0.4, 'Nulla Egész Négy'],
-  [0.63, 'Nulla Egész Hatvan Három'],
-  [37.06, 'Harminc Hét Egész Nulla Hat'],
-  [37.68, 'Harminc Hét Egész Hatvan Nyolc'],
+  [0.63, 'Nulla Egész Hatvanhárom'],
+  [37.06, 'Harminchét Egész Nulla Hat'],
+  [37.68, 'Harminchét Egész Hatvannyolc'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
   const testIncludeZeroFractional: [number | string, string][] = [
-    [123, `Száz Huszonhárom Forint`],
-    ['123', `Száz Huszonhárom Forint`],
-    ['123.0', `Száz Huszonhárom Forint És Nulla Fillér`],
-    ['123.00', `Száz Huszonhárom Forint És Nulla Fillér`],
+    [123, `Százhuszonhárom Forint`],
+    ['123', `Százhuszonhárom Forint`],
+    ['123.0', `Százhuszonhárom Forint És Nulla Fillér`],
+    ['123.00', `Százhuszonhárom Forint És Nulla Fillér`],
     ['0.00', `Nulla Forint És Nulla Fillér`],
-    ['-123.00', `Mínusz Száz Huszonhárom Forint És Nulla Fillér`],
-    ['37.68', `Harminc Hét Forint És Hatvan Nyolc Fillér`],
+    ['-123.00', `Mínusz Százhuszonhárom Forint És Nulla Fillér`],
+    ['37.68', `Harminchét Forint És Hatvannyolc Fillér`],
   ];
 
   test.concurrent.each(testIncludeZeroFractional)('convert %s => %s', (input, expected) => {
@@ -217,8 +217,8 @@ const testFloatsWithCurrency: [number, string][] = [
   [0.0, 'Nulla Forint'],
   [0.5, 'Nulla Forint És Ötven Fillér'],
   [0.999, 'Egy Forint'],
-  [37.06, 'Harminc Hét Forint És Hat Fillér'],
-  [37.68, 'Harminc Hét Forint És Hatvan Nyolc Fillér'],
+  [37.06, 'Harminchét Forint És Hat Fillér'],
+  [37.68, 'Harminchét Forint És Hatvannyolc Fillér'],
 ];
 
 describe('Test Floats with options = { currency: true }', () => {
@@ -232,8 +232,8 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
     [0.0, ''],
     [0.5, 'Ötven Fillér'],
     [0.999, 'Egy Forint'],
-    [37.06, 'Harminc Hét Forint És Hat Fillér'],
-    [37.68, 'Harminc Hét Forint És Hatvan Nyolc Fillér'],
+    [37.06, 'Harminchét Forint És Hat Fillér'],
+    [37.68, 'Harminchét Forint És Hatvannyolc Fillér'],
   ];
 
   test.concurrent.each(testFloatsWithCurrencyAndIgnoreZeroCurrency)('convert %d => %s', (input, expected) => {
@@ -251,8 +251,8 @@ describe('Test Floats with options = { currency: true, ignoreDecimal: true }', (
     [0.0, 'Nulla Forint'],
     [0.5, 'Nulla Forint'],
     [0.999, 'Nulla Forint'],
-    [37.06, 'Harminc Hét Forint'],
-    [37.68, 'Harminc Hét Forint'],
+    [37.06, 'Harminchét Forint'],
+    [37.68, 'Harminchét Forint'],
   ];
 
   test.concurrent.each(testFloatsWithCurrencyAndIgnoreDecimal)('convert %d => %s', (input, expected) => {
@@ -298,16 +298,54 @@ const testOrdinalNumbers: [number, string][] = [
   [80, 'Nyolcvanadik'],
   [90, 'Kilencvenedik'],
   [100, 'Századik'],
-  [101, 'Száz Egyedik'],
+  [101, 'Százegyedik'],
   [200, 'Kétszázadik'],
   [1000, 'Ezredik'],
-  [1001, 'Ezer Egyedik'],
-  [1000000, 'Egy Milliomodik'],
+  [1001, 'Ezeregyedik'],
+  [1000000, 'Egymilliomodik'],
 ];
 
 describe('Test Ordinal Numbers', () => {
   test.concurrent.each(testOrdinalNumbers)('toOrdinal %d => %s', (input, expected) => {
     expect(toWords.toOrdinal(input as number)).toBe(expected);
+  });
+});
+
+// A magyar helyesírás szabályai (12th ed.) 291. a): one word up to 2000 and for round thousands and
+// millions; above 2000 a hyphen between the groups of three digits. The examples are the rule's own.
+describe('Compound words', () => {
+  test.concurrent.each([
+    [896, 'Nyolcszázkilencvenhat'],
+    [1772, 'Ezerhétszázhetvenkettő'],
+    [2000, 'Kétezer'],
+    [2001, 'Kétezer-Egy'],
+    [3016, 'Háromezer-Tizenhat'],
+    [47563, 'Negyvenhétezer-Ötszázhatvanhárom'],
+    [53000, 'Ötvenháromezer'],
+    [7490530, 'Hétmillió-Négyszázkilencvenezer-Ötszázharminc'],
+    [62000000, 'Hatvankétmillió'],
+    // 1500 alone is one word, but not as part of a larger number.
+    [1500, 'Ezerötszáz'],
+    [1001500, 'Egymillió-Ezer-Ötszáz'],
+  ])('convert %d => %s', (input, expected) => {
+    expect(toWords.convert(input)).toBe(expected);
+  });
+
+  test.concurrent.each([
+    [896, 'Nyolcszázkilencvenhatodik'],
+    [4605, 'Négyezer-Hatszázötödik'],
+    [6000000, 'Hatmilliomodik'],
+  ])('toOrdinal %d => %s', (input, expected) => {
+    expect(toWords.toOrdinal(input)).toBe(expected);
+  });
+
+  test('useAnd splits the compound', () => {
+    expect(toWords.convert(101, { useAnd: true })).toBe('Száz És Egy');
+  });
+
+  test('the hyphen stays in other letter cases', () => {
+    expect(toWords.convert(2001, { casing: 'natural' })).toBe('kétezer-egy');
+    expect(toWords.convert(2001, { casing: 'sentence' })).toBe('Kétezer-egy');
   });
 });
 
@@ -356,8 +394,8 @@ describe('Test Hungarian-specific numbers', () => {
   });
 
   test('Large numbers', () => {
-    expect(toWords.convert(1000000)).toBe('Egy Millió');
-    expect(toWords.convert(1000000000)).toBe('Egy Milliárd');
+    expect(toWords.convert(1000000)).toBe('Egymillió');
+    expect(toWords.convert(1000000000)).toBe('Egymilliárd');
   });
 });
 
@@ -366,9 +404,9 @@ const testPowersOfTen: [number, string][] = [
   [10, 'Tíz'],
   [100, 'Száz'],
   [1000, 'Ezer'],
-  [10000, 'Tíz Ezer'],
-  [100000, 'Száz Ezer'],
-  [1000000, 'Egy Millió'],
+  [10000, 'Tízezer'],
+  [100000, 'Százezer'],
+  [1000000, 'Egymillió'],
 ];
 
 describe('Test Powers of Ten', () => {
@@ -491,7 +529,7 @@ const testFractionStyleHuHU: [number, string][] = [
   [1.1, 'Egy És Egy Tized'],
   [2.5, 'Kettő És Öt Tized'],
   [1.01, 'Egy És Egy Század'],
-  [1.45, 'Egy És Negyven Öt Század'],
+  [1.45, 'Egy És Negyvenöt Század'],
   [0.05, 'Nulla És Öt Század'],
   [1.001, 'Egy És Egy Ezred'],
   [1.005, 'Egy És Öt Ezred'],
@@ -501,7 +539,7 @@ const testFractionStyleHuHU: [number, string][] = [
   [1.00005, 'Egy És Öt Százezred'],
   [1.000001, 'Egy És Egy Milliomod'],
   [1.000005, 'Egy És Öt Milliomod'],
-  [123.45, 'Száz Huszonhárom És Negyven Öt Század'],
+  [123.45, 'Százhuszonhárom És Negyvenöt Század'],
 ];
 
 describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
@@ -511,9 +549,9 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
 
   test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
-      'Egy Egész Egy Millió Kétszáz Harminc Négy Ezer Ötszáz Hatvan Hét',
+      'Egy Egész Egymillió-Kétszázharmincnégyezer-Ötszázhatvanhét',
     );
-    expect(toWords.convert(1.1234567)).toBe('Egy Egész Egy Millió Kétszáz Harminc Négy Ezer Ötszáz Hatvan Hét');
+    expect(toWords.convert(1.1234567)).toBe('Egy Egész Egymillió-Kétszázharmincnégyezer-Ötszázhatvanhét');
   });
 
   test('digit-by-digit style works without decimalStyle option', () => {
