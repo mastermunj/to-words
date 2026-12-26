@@ -92,6 +92,10 @@ export default class Locale implements LocaleInterface {
       1000000000000: { other: 'Biljoonaa' },
       1000000000000000: { other: 'Biljardia' },
     },
+    // Kielitoimiston ohjepankki «Numeroiden ryhmittely»: the part below a thousand is one word and so
+    // are the thousands, with a space between them (neljätoistatuhatta kuusisataa); miljoona and
+    // larger stay separate (kolme miljoonaa).
+    wordJoining: { compoundBelow: 1000000, separateAfter: [1000], separateAnd: true },
     // CLDR fi: every part of an ordinal is ordinal, multipliers included (kahdes tuhannes).
     ordinalComposition: 'every-component',
     ordinalMultipliers: true,
