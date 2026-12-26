@@ -1500,9 +1500,10 @@ export class ToWordsCore {
     const rounded = options.ignoreDecimal
       ? { ...parsed, fractionalPart: '' }
       : this.roundNumberParts(parsed, precision);
-    const isNegativeNumber = rounded.isNegative;
     const mainAmount = rounded.integerPart;
     const fractionalPart = rounded.fractionalPart;
+    // A negative amount that rounds (or is truncated) to zero is plain zero, not "Minus Zero".
+    const isNegativeNumber = rounded.isNegative && (mainAmount !== BIGINT_0 || fractionalPart.length > 0);
     const isFloat = fractionalPart.length > 0;
     let words: string[] = [];
 
