@@ -248,6 +248,7 @@ describe('locale contract', () => {
         ...createConfig().currency,
         precision: 1.5,
       },
+      wordJoining: { compoundBelow: 0, separateAfter: [1.5], hyphenateGroupsAbove: -1 },
       formalConfig: {
         numberWordsMapping: [],
       },
@@ -266,6 +267,9 @@ describe('locale contract', () => {
         'test-locale.ordinalGenderSuffixMapping values must be non-empty',
         'test-locale.fractionDenominatorMapping key 0 must be a positive integer',
         'test-locale.fractionDenominatorMapping[0] values must be non-empty',
+        'test-locale.wordJoining.compoundBelow must be a positive integer',
+        'test-locale.wordJoining.separateAfter must contain positive integers',
+        'test-locale.wordJoining.hyphenateGroupsAbove must be a positive integer',
         'test-locale.formalConfig.numberWordsMapping must contain at least one entry',
       ]),
     );

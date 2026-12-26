@@ -97,6 +97,9 @@ export default class Locale implements LocaleInterface {
       'Kilencszáz',
       'Ezer',
     ],
+    // A magyar helyesírás szabályai (12th ed.) 291. a): a number up to 2000 is one word, and so are round
+    // thousands and millions; above 2000 a hyphen stands between the groups of three digits (kétezer-egy).
+    wordJoining: { compoundBelow: 1000000000000000, hyphenateGroupsAbove: 2000, separateAnd: true },
     ordinalComposition: 'last-token',
     ordinalWordsMapping: [
       { number: 1000000000000000, value: 'Billiárdodik' },

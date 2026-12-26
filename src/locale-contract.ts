@@ -361,6 +361,9 @@ function validateAccuracyOptions(config: LocaleConfig, name: string, issues: str
     if (joining.separateAfter?.some((value) => !isPositiveInteger(value))) {
       issues.push(`${name}.wordJoining.separateAfter must contain positive integers`);
     }
+    if (joining.hyphenateGroupsAbove !== undefined && !isPositiveInteger(joining.hyphenateGroupsAbove)) {
+      issues.push(`${name}.wordJoining.hyphenateGroupsAbove must be a positive integer`);
+    }
   }
   if (
     config.ordinalComposition !== undefined &&
