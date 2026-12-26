@@ -5,6 +5,11 @@
       "title": "Wikipedia — Fillér (1/100 forint, still used in calculations)",
       "url": "https://en.wikipedia.org/wiki/Fill%C3%A9r",
       "accessed": "2026-11-06"
+    },
+    "akh12-291": {
+      "title": "A magyar helyesírás szabályai, 12th edition (Hungarian Academy of Sciences) — rule 291. a)",
+      "url": "https://helyesiras.mta.hu/helyesiras/default/akh12#291a",
+      "accessed": "2026-12-26"
     }
   },
   "cases": [
@@ -21,6 +26,150 @@
       "attested": false,
       "sources": [
         "wp-filler"
+      ]
+    },
+    {
+      "id": "card-14",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "14",
+      "expected": "Tizennégy",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "card-896",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "896",
+      "expected": "Nyolcszázkilencvenhat",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "card-1772",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "1772",
+      "expected": "Ezerhétszázhetvenkettő",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "card-2001",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "2001",
+      "expected": "Kétezer-Egy",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "card-3016",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "3016",
+      "expected": "Háromezer-Tizenhat",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "card-47563",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "47563",
+      "expected": "Negyvenhétezer-Ötszázhatvanhárom",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "scale-53000",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "53000",
+      "expected": "Ötvenháromezer",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "scale-7490530",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "7490530",
+      "expected": "Hétmillió-Négyszázkilencvenezer-Ötszázharminc",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "scale-62000000",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "62000000",
+      "expected": "Hatvankétmillió",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "ord-896",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "896",
+      "expected": "Nyolcszázkilencvenhatodik",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "ord-4605",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "4605",
+      "expected": "Négyezer-Hatszázötödik",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
+      ]
+    },
+    {
+      "id": "ord-6000000",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "6000000",
+      "expected": "Hatmilliomodik",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "akh12-291"
       ]
     }
   ]

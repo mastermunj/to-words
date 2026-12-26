@@ -455,6 +455,11 @@ export type WordJoiningConfig = {
   compoundBelow?: number;
   /** Scale words followed by the separator even inside a compound (nl Tweeduizend Driehonderd: [1000]). */
   separateAfter?: number[];
+  /**
+   * Above this value a hyphen joins each scale word from 1000 up to the group after it, instead of
+   * nothing (hu 2000: Ezerkilencszáz, but Kétezer-Egy and Hétmillió-Négyszázkilencvenezer-Ötszázharminc).
+   */
+  hyphenateGroupsAbove?: number;
   /** Lower-case the first letter of every compound part after the first. Default true. */
   lowercaseCompoundParts?: boolean;
   /**
