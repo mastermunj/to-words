@@ -574,7 +574,10 @@ export class ToWordsCore {
       const ones = new Set(
         localeConfig.numberWordsMapping.map((entry) => entry.multiplierForms?.[1]).filter((form) => form !== undefined),
       );
-      const parts = words.filter((word, index) => word !== GLUE && !(ones.has(word) && index < words.length - 1));
+      // A "one" glued to the word before it is part of a bigger multiplier (nl 101 000. → Honderdeenduizendste).
+      const parts = words.filter(
+        (word, index) => word !== GLUE && !(ones.has(word) && index < words.length - 1 && words[index - 1] !== GLUE),
+      );
       return this.finishOutput(
         parts.flatMap((word, index) => (index === 0 ? [word] : [GLUE, word])),
         options,
