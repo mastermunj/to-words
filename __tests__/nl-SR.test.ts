@@ -321,7 +321,13 @@ const testOrdinals: [number, string][] = [
   [1500, 'Duizendvijfhonderdste'],
   [10000, 'Tienduizendste'],
   [100000, 'Honderdduizendste'],
+  [101000, 'Honderdeenduizendste'],
+  [101001, 'Honderdeenduizendeerste'],
+  [201000, 'Tweehonderdeenduizendste'],
   [1000001, 'Miljoeneerste'],
+  [1001000, 'Miljoenduizendste'],
+  [1101000, 'Miljoenhonderdeenduizendste'],
+  [101000000, 'Honderdeenmiljoenste'],
 ];
 
 describe('Test Ordinals with toOrdinal()', () => {
