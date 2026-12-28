@@ -188,6 +188,12 @@ export default class Locale implements LocaleInterface {
       { number: 1, value: 'Premier', feminineValue: 'Première', compoundValue: 'Unième' },
       { number: 0, value: 'Zéroième' },
     ],
+    // TLFi «millionième»: «qui occupe le rang marqué par le nombre d'un million», so no Un before it.
+    ordinalExactWordsMapping: [
+      { number: 1000000000000, value: 'Billionième' },
+      { number: 1000000000, value: 'Milliardième' },
+      { number: 1000000, value: 'Millionième' },
+    ],
     fractionDenominatorMapping: {
       1: { singular: 'Dixième', plural: 'Dixièmes' },
       2: { singular: 'Centième', plural: 'Centièmes' },
