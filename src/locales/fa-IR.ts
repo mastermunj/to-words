@@ -73,7 +73,11 @@ export default class Locale implements LocaleInterface {
       { number: 1, value: 'یک' },
       { number: 0, value: 'صفر' },
     ],
+    // Only the last word turns ordinal (بیست و یکم).
+    ordinalComposition: 'last-token',
     ordinalWordsMapping: [
+      { number: 1000000000000000, value: 'کوادریلیونم' },
+      { number: 1000000000000, value: 'تریلیونم' },
       { number: 1000000000, value: 'میلیاردم' },
       { number: 1000000, value: 'میلیونم' },
       { number: 1000, value: 'هزارم' },
@@ -112,7 +116,8 @@ export default class Locale implements LocaleInterface {
       { number: 4, value: 'چهارم' },
       { number: 3, value: 'سوم' },
       { number: 2, value: 'دوم' },
-      { number: 1, value: 'اول' },
+      // 1st alone is اول, in compounds the regular یکم (21st بیست و یکم).
+      { number: 1, value: 'اول', compoundValue: 'یکم' },
       { number: 0, value: 'صفرم' },
     ],
     namedLessThan1000: true,
