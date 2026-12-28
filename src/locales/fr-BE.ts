@@ -153,6 +153,11 @@ export default class Locale implements LocaleInterface {
     // milliard are nouns (deux cents millions), mille is not (deux cent mille).
     trailingBeforeScales: [1000000, 1000000000, 1000000000000, 1000000000000000],
     ordinalWordsMapping: [
+      { number: 10n ** 27n, value: 'Quadrilliardième' },
+      { number: 10n ** 24n, value: 'Quadrillionième' },
+      { number: 10n ** 21n, value: 'Trilliardième' },
+      { number: 10n ** 18n, value: 'Trillionième' },
+      { number: 1000000000000000, value: 'Billiardième' },
       { number: 1000000000000, value: 'Billionième' },
       { number: 1000000000, value: 'Milliardième' },
       { number: 1000000, value: 'Millionième' },
@@ -190,6 +195,11 @@ export default class Locale implements LocaleInterface {
     ],
     // TLFi «millionième»: «qui occupe le rang marqué par le nombre d'un million», so no Un before it.
     ordinalExactWordsMapping: [
+      { number: 10n ** 27n, value: 'Quadrilliardième' },
+      { number: 10n ** 24n, value: 'Quadrillionième' },
+      { number: 10n ** 21n, value: 'Trilliardième' },
+      { number: 10n ** 18n, value: 'Trillionième' },
+      { number: 1000000000000000, value: 'Billiardième' },
       { number: 1000000000000, value: 'Billionième' },
       { number: 1000000000, value: 'Milliardième' },
       { number: 1000000, value: 'Millionième' },

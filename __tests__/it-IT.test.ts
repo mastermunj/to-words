@@ -393,7 +393,7 @@ const testOrdinals: [number, string][] = [
   // Round numbers
   [100, 'Centesimo'],
   [1000, 'Millesimo'],
-  [1000000, 'Un Milionesimo'],
+  [1000000, 'Milionesimo'],
   // Complex numbers
   [101, 'Centounesimo'],
   [110, 'Centodecimo'],
@@ -404,6 +404,26 @@ const testOrdinals: [number, string][] = [
 describe('Test Ordinals', () => {
   test.concurrent.each(testOrdinals)('toOrdinal %d => %s', (input, expected) => {
     expect(toWords.toOrdinal(input as number)).toBe(expected);
+  });
+});
+
+describe('Italian scale ordinals', () => {
+  test.each([
+    [10n ** 6n, 'Milionesimo', 'Milionesima'],
+    [10n ** 9n, 'Miliardesimo', 'Miliardesima'],
+    [10n ** 12n, 'Bilionesimo', 'Bilionesima'],
+    [10n ** 15n, 'Biliardesimo', 'Biliardesima'],
+  ] as const)('inflects the exact scale %s without Un', (scale, masculine, feminine) => {
+    expect(toWords.toOrdinal(scale)).toBe(masculine);
+    expect(toWords.toOrdinal(scale.toString(), { gender: 'feminine' })).toBe(feminine);
+  });
+
+  test('keeps the multiplier and inflects only the last word', () => {
+    const scale = 10n ** 15n;
+    expect(toWords.toOrdinal(2n * scale)).toBe('Due Biliardesimo');
+    expect(toWords.toOrdinal(2n * scale, { gender: 'feminine' })).toBe('Due Biliardesima');
+    expect(toWords.toOrdinal(scale + 1n)).toBe('Un Biliardo Unesimo');
+    expect(toWords.toOrdinal(scale + 1000n)).toBe('Un Biliardo Millesimo');
   });
 });
 

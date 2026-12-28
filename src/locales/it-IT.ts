@@ -169,7 +169,15 @@ export default class Locale implements LocaleInterface {
     ordinalComposition: 'last-token',
     ordinalGenderOnLastTokenOnly: true,
     ordinalGenderSuffixMapping: { masculine: 'o', feminine: 'a' },
+    // Exact scale ordinals omit Un (Treccani: milionesimo). Multiples retain their multiplier.
+    ordinalExactWordsMapping: [
+      { number: 1000000000000000, value: 'Biliardesimo' },
+      { number: 1000000000000, value: 'Bilionesimo' },
+      { number: 1000000000, value: 'Miliardesimo' },
+      { number: 1000000, value: 'Milionesimo' },
+    ],
     ordinalWordsMapping: [
+      { number: 1000000000000000, value: 'Biliardesimo' },
       { number: 1000000000000, value: 'Bilionesimo' },
       { number: 1000000000, value: 'Miliardesimo' },
       { number: 1000000, value: 'Milionesimo' },
