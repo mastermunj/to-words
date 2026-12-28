@@ -300,6 +300,10 @@ describe('Output style options', () => {
       'Vingt et un dinars et cinquante centimes',
     ],
     ['ordinal', () => styled.toOrdinal(21), 'Vingt Et Unième'],
+    ['ordinal of a million', () => styled.toOrdinal(1000000), 'Millionième'],
+    ['ordinal of two million', () => styled.toOrdinal(2000000), 'Deux Millionième'],
+    ['ordinal of a billion', () => styled.toOrdinal(1000000000), 'Milliardième'],
+    ['ordinal of a trillion', () => styled.toOrdinal(1000000000000), 'Billionième'],
     [
       "ordinal with casing 'lower' and hyphenate",
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),

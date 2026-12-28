@@ -199,6 +199,10 @@ describe('Test Ordinals', () => {
     [90, 'Nonantième'],
     [100, 'Centième'],
     [1000, 'Millième'],
+    [1000000, 'Millionième'],
+    [2000000, 'Deux Millionième'],
+    [1000000000, 'Milliardième'],
+    [1000000000000, 'Billionième'],
   ];
 
   test.each(testOrdinals)('toOrdinal %d => %s', (input, expected) => {

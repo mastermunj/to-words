@@ -340,10 +340,14 @@ const testOrdinals: [number, string][] = [
   [10000, 'Dix Millième'],
   [100000, 'Cent Millième'],
   // Millions and beyond
-  [1000000, 'Un Millionième'],
+  [1000000, 'Millionième'],
+  [1000001, 'Un Million Unième'],
+  [1001000, 'Un Million Millième'],
+  [2000000, 'Deux Millionième'],
   [10000000, 'Dix Millionième'],
   [100000000, 'Cent Millionième'],
-  [1000000000, 'Un Milliardième'],
+  [1000000000, 'Milliardième'],
+  [1000000000000, 'Billionième'],
 ];
 
 describe('Test Ordinals', () => {
