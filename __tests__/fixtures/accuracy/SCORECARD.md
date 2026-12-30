@@ -5,7 +5,7 @@
 Counts of independently sourced cases per capability: `✓` the converter matches the source, `✗` a known
 defect, `·` nothing checked yet. An unchecked cell means unknown, not correct.
 
-Locales with sourced cases: 18 of 138. Cases: 113 (113 verified, 0 known-wrong).
+Locales with sourced cases: 21 of 138. Cases: 131 (131 verified, 0 known-wrong).
 
 | Locale | cardinal | scale | ordinal | decimal | currency | gender | formal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ Locales with sourced cases: 18 of 138. Cases: 113 (113 verified, 0 known-wrong).
 | hr-HR | · | · | · | · | · | · | · |
 | hu-HU | 6✓ | 3✓ | 3✓ | · | 1✓ | · | · |
 | id-ID | · | · | · | · | · | · | · |
-| ig-NG | · | · | · | · | · | · | · |
+| ig-NG | · | 2✓ | 2✓ | · | 2✓ | · | · |
 | is-IS | · | · | · | · | · | · | · |
 | it-IT | 6✓ | 6✓ | 1✓ | · | 3✓ | · | · |
 | ja-JP | 1✓ | 5✓ | · | 1✓ | · | · | · |
@@ -132,8 +132,8 @@ Locales with sourced cases: 18 of 138. Cases: 113 (113 verified, 0 known-wrong).
 | sq-AL | · | · | · | · | · | · | · |
 | sr-RS | · | · | · | · | · | · | · |
 | sv-SE | · | 1✓ | · | · | · | · | · |
-| sw-KE | · | · | · | · | · | · | · |
-| sw-TZ | · | · | · | · | · | · | · |
+| sw-KE | · | 2✓ | 2✓ | · | 2✓ | · | · |
+| sw-TZ | · | 2✓ | 2✓ | · | 2✓ | · | · |
 | ta-IN | · | · | · | · | · | · | · |
 | te-IN | · | · | · | · | · | · | · |
 | th-TH | · | · | · | · | · | · | · |

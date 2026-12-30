@@ -35,6 +35,7 @@ export default class Locale implements LocaleInterface {
     },
     namedLessThan1000: true,
     scaleFirst: true,
+    commaBeforeAmbiguousScaleRemainder: true,
     splitWord: 'Na',
     numberWordsMapping: [
       { number: 1000000000000000, value: 'Kuadirilịọn' },

@@ -202,6 +202,8 @@ export type LocaleConfig = {
   namedLessThan1000?: boolean;
   scaleFirst?: boolean;
   splitWord?: string;
+  /** Separate a remainder that could be read as part of a scale-first multiplier (sw Elfu Kumi, Moja). */
+  commaBeforeAmbiguousScaleRemainder?: boolean;
   ignoreZeroInDecimals?: boolean;
   decimalLengthWordMapping?: Record<number, string>;
   fractionDenominatorMapping?: Record<number, { singular: string; plural: string }>; // key = decimal places; used when decimalStyle = 'fraction'

@@ -1972,10 +1972,17 @@ export class ToWordsCore {
       if (andAdded) {
         connectors.push(localeConfig.texts.and);
       }
-      // Use O(1) Set lookup instead of array.includes()
-      // splitWordBeforeSimpleGroup: after a scale word the connector still appears when only one
-      // simple group follows (pt mil e um, mil e cem, but mil cento e um).
-      if (
+      // Some scale-first locales place the scale before its count. A low remainder after a round multiplier can
+      // then look like part of that count (elfu kumi na moja = 11,000). Mark the boundary.
+      const commaBeforeRemainder =
+        localeConfig.commaBeforeAmbiguousScaleRemainder &&
+        matchNumber >= BIGINT_1000 &&
+        ((remainder < BIGINT_100 && quotient % BIGINT_100 === BIGINT_0) ||
+          (remainder < BIGINT_10 && quotient % BIGINT_10 === BIGINT_0));
+      if (commaBeforeRemainder) {
+        words[words.length - 1] += ',';
+      } else if (
+        // After an exempt scale, Portuguese still joins a single group (mil e um, mil e cem).
         localeConfig.splitWord &&
         (!cache.noSplitWordAfterSet.has(match.resolvedValue) ||
           (localeConfig.splitWordBeforeSimpleGroup && isSimpleLastGroup(remainder)))
