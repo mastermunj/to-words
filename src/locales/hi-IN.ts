@@ -88,7 +88,7 @@ export default class Locale implements LocaleInterface {
       { number: 54, value: 'चौवन' },
       { number: 53, value: 'तिरेपन' },
       { number: 52, value: 'बावन' },
-      { number: 51, value: 'इक्याबन' },
+      { number: 51, value: 'इक्यावन' },
       { number: 50, value: 'पचास' },
       { number: 49, value: 'उनचास' },
       { number: 48, value: 'अड़तालीस' },
