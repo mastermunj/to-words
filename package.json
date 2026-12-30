@@ -169,6 +169,7 @@
     }
   },
   "scripts": {
+    "audit:cldr": "npm run --silent build:esm && node scripts/audit-cldr.mjs",
     "bench": "vitest bench",
     "build": "npm run clean && npm run build:cjs && npm run build:esm && npm run build:umd && npm run build:pkgjson && npm run build:cli",
     "build:cjs": "tsc -p tsconfig.cjs.json",
@@ -193,7 +194,7 @@
     "prepare": "husky",
     "size:check": "npm run build:umd -- --verbose",
     "test": "vitest",
-    "test:locale-quality": "vitest --run --coverage.enabled=false __tests__/locale-codes.test.ts __tests__/locale-conformance.test.ts __tests__/locale-contract.test.ts __tests__/locale-invariants.test.ts __tests__/locale-manifest.test.ts",
+    "test:locale-quality": "vitest --run --coverage.enabled=false __tests__/locale-accuracy.test.ts __tests__/locale-codes.test.ts __tests__/locale-collisions.test.ts __tests__/locale-conformance.test.ts __tests__/locale-contract.test.ts __tests__/locale-invariants.test.ts __tests__/locale-manifest.test.ts",
     "test:package": "node scripts/package-smoke.mjs",
     "test:runtime": "node scripts/runtime-smoke.mjs",
     "test:watch": "npm run test -- --watch"

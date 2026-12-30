@@ -18,7 +18,7 @@
  * currency cases use `doNotAddOnly` so the "Only" suffix stays out of the comparison.
  *
  * The test also regenerates `__tests__/fixtures/accuracy/SCORECARD.md`.
- * Update it after a fixture change with: npx vitest --run -u __tests__/locale-accuracy.test.ts
+ * Update it after a fixture change with: npx vitest --run __tests__/locale-accuracy.test.ts --update
  */
 
 import { readdirSync, readFileSync } from 'node:fs';
