@@ -208,7 +208,7 @@ Formal Chinese characters (大写).
 
 ### `decimalStyle`
 
-Choose how to read decimal places. Most locales group the digits by default. [Tamil](/locales/tamil#decimal-numbers) reads them individually. Use `'digit'` for grouped reading, `'digit-by-digit'` for individual digits, or `'fraction'` for positional wording.
+Choose how to read decimal places. Most locales group the digits by default. [Tamil](/locales/tamil#decimal-numbers) and [Telugu](/locales/telugu#decimal-numbers) read them individually. Use `'digit'` for grouped reading, `'digit-by-digit'` for individual digits, or `'fraction'` for positional wording.
 
 **Type** `'digit'` | `'digit-by-digit'` | `'fraction'` · **Default** locale-specific
 
