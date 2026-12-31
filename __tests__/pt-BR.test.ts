@@ -88,7 +88,7 @@ describe('Test Negative Integers with options = {}', () => {
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Reais`;
+    row[1] = row[0] === 0 ? 'Zero Real' : `${row[1]} Reais`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -99,7 +99,7 @@ describe('Test Integers with options = { currency: true }', () => {
 describe('Test Integers with options = { currency: true, doNotAddOnly: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Reais`;
+    row[1] = row[0] === 0 ? 'Zero Real' : `${row[1]} Reais`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -111,7 +111,7 @@ describe('Test Negative Integers with options = { currency: true }', () => {
   const testNegativeIntegersWithCurrency = cloneDeep(testIntegers);
   testNegativeIntegersWithCurrency.map((row, i) => {
     if (i === 0) {
-      row[1] = `${row[1]} Reais`;
+      row[1] = 'Zero Real';
       return;
     }
     row[0] = -row[0];
@@ -157,10 +157,10 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `Cento E Vinte E Três Reais`],
     ['123', `Cento E Vinte E Três Reais`],
-    ['123.0', `Cento E Vinte E Três Reais E Zero Centavos`],
-    ['123.00', `Cento E Vinte E Três Reais E Zero Centavos`],
-    ['0.00', `Zero Reais E Zero Centavos`],
-    ['-123.00', `Menos Cento E Vinte E Três Reais E Zero Centavos`],
+    ['123.0', `Cento E Vinte E Três Reais E Zero Centavo`],
+    ['123.00', `Cento E Vinte E Três Reais E Zero Centavo`],
+    ['0.00', `Zero Real E Zero Centavo`],
+    ['-123.00', `Menos Cento E Vinte E Três Reais E Zero Centavo`],
     ['37.68', `Trinta E Sete Reais E Sessenta E Oito Centavos`],
   ];
 
@@ -181,12 +181,12 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, `Zero Reais`],
-  [0.04, `Zero Reais E Quatro Centavos`],
-  [0.0468, `Zero Reais E Cinco Centavos`],
-  [0.4, `Zero Reais E Quarenta Centavos`],
-  [0.63, `Zero Reais E Sessenta E Três Centavos`],
-  [0.973, `Zero Reais E Noventa E Sete Centavos`],
+  [0.0, `Zero Real`],
+  [0.04, `Zero Real E Quatro Centavos`],
+  [0.0468, `Zero Real E Cinco Centavos`],
+  [0.4, `Zero Real E Quarenta Centavos`],
+  [0.63, `Zero Real E Sessenta E Três Centavos`],
+  [0.973, `Zero Real E Noventa E Sete Centavos`],
   [0.999, `Um Real`],
   [37.06, `Trinta E Sete Reais E Seis Centavos`],
   [37.068, `Trinta E Sete Reais E Sete Centavos`],
@@ -209,7 +209,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
       return;
     }
     if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace(`Zero Reais E `, '');
+      row[1] = (row[1] as string).replace(`Zero Real E `, '');
     }
   });
 
@@ -226,8 +226,8 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
 describe('Test Floats with options = { currency: true, ignoreDecimal: true }', () => {
   const testFloatsWithCurrencyAndIgnoreDecimal = cloneDeep(testFloatsWithCurrency);
   testFloatsWithCurrencyAndIgnoreDecimal.map((row) => {
-    if (row[0] === 0.999) {
-      row[1] = `Zero Reais`;
+    if (row[0] < 1) {
+      row[1] = `Zero Real`;
     } else {
       row[1] = (row[1] as string).replace(new RegExp(`Reais.*`), 'Reais');
     }
@@ -426,8 +426,8 @@ describe('Test Negative Floats', () => {
 
 // Negative Floats with Currency
 const testNegativeFloatsWithCurrency: [number, string][] = [
-  [-0.5, 'Menos Zero Reais E Cinquenta Centavos'],
-  [-0.99, 'Menos Zero Reais E Noventa E Nove Centavos'],
+  [-0.5, 'Menos Zero Real E Cinquenta Centavos'],
+  [-0.99, 'Menos Zero Real E Noventa E Nove Centavos'],
   [-1.5, 'Menos Um Real E Cinquenta Centavos'],
   [-1.01, 'Menos Um Real E Um Centavo'],
   [-100.5, 'Menos Cem Reais E Cinquenta Centavos'],
@@ -473,7 +473,7 @@ describe('Test Negative BigInt Values', () => {
 
 // BigInt with Currency
 const testBigIntsWithCurrency: [bigint, string][] = [
-  [0n, 'Zero Reais'],
+  [0n, 'Zero Real'],
   [1n, 'Um Real'],
   [2n, 'Dois Reais'],
   [100n, 'Cem Reais'],
@@ -529,7 +529,7 @@ describe('Test Zero Variants', () => {
   });
 
   test('converts 0 with currency', () => {
-    expect(toWords.convert(0, { currency: true })).toBe('Zero Reais');
+    expect(toWords.convert(0, { currency: true })).toBe('Zero Real');
   });
 
   test('converts 0 with currency and ignoreZeroCurrency', () => {
@@ -548,11 +548,11 @@ describe('Test Currency Singular/Plural', () => {
   });
 
   test('0.01 Centavo (singular)', () => {
-    expect(toWords.convert(0.01, { currency: true })).toBe('Zero Reais E Um Centavo');
+    expect(toWords.convert(0.01, { currency: true })).toBe('Zero Real E Um Centavo');
   });
 
   test('0.02 Centavos (plural)', () => {
-    expect(toWords.convert(0.02, { currency: true })).toBe('Zero Reais E Dois Centavos');
+    expect(toWords.convert(0.02, { currency: true })).toBe('Zero Real E Dois Centavos');
   });
 
   test('1.01 (singular + singular)', () => {
@@ -737,5 +737,22 @@ describe('Round scale amounts take de before the currency', () => {
   ];
   test.each(cases)('convert %d => %s', (input, expected) => {
     expect(connector.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});
+
+describe('Brazilian currency after zero', () => {
+  const options = { currency: true, includeZeroFractional: 'always' } as const;
+
+  test('uses singular units when a negative amount rounds to zero', () => {
+    expect(toWords.convert(-0.004, options)).toBe('Zero Real E Zero Centavo');
+  });
+
+  test('preserves the sign of a nonzero fraction and respects ignoreZeroCurrency', () => {
+    expect(toWords.convert(-0.005, options)).toBe('Menos Zero Real E Um Centavo');
+    expect(toWords.convert(-0.005, { ...options, ignoreZeroCurrency: true })).toBe('Menos Um Centavo');
+  });
+
+  test('keeps the plural for two reais with a zero fraction', () => {
+    expect(toWords.convert(2, options)).toBe('Dois Reais E Zero Centavo');
   });
 });
