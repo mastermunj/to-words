@@ -1,0 +1,90 @@
+{
+  "locale": "sw-TZ",
+  "sources": {
+    "cldr-sw": {
+      "title": "CLDR 49 Swahili spell-out rules for the thousands scale",
+      "url": "https://github.com/unicode-org/cldr/blob/release-49/common/rbnf/sw.xml",
+      "accessed": "2026-12-30"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-scale-boundary-10001",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "10001",
+      "expected": "Elfu Kumi, Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    },
+    {
+      "id": "ordinal-scale-boundary-10001",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "10001",
+      "expected": "Wa Elfu Kumi, Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    },
+    {
+      "id": "currency-scale-boundary-10001",
+      "capability": "currency",
+      "form": "currency",
+      "input": "10001",
+      "options": {
+        "doNotAddOnly": true
+      },
+      "expected": "Shilingi Elfu Kumi, Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    },
+    {
+      "id": "cardinal-scale-boundary-11000",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "11000",
+      "expected": "Elfu Kumi Na Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    },
+    {
+      "id": "ordinal-scale-boundary-11000",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "11000",
+      "expected": "Wa Elfu Kumi Na Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    },
+    {
+      "id": "currency-scale-boundary-11000",
+      "capability": "currency",
+      "form": "currency",
+      "input": "11000",
+      "options": {
+        "doNotAddOnly": true
+      },
+      "expected": "Shilingi Elfu Kumi Na Moja",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "cldr-sw"
+      ]
+    }
+  ]
+}

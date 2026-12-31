@@ -1,0 +1,90 @@
+{
+  "locale": "ig-NG",
+  "sources": {
+    "igbo-number-groups": {
+      "title": "Igbo JSS3 teaching notes on written number groups, section 23.1",
+      "url": "https://classnotes.com.ng/lesson/296/ndl-igbo-na-ejirimara-ha",
+      "accessed": "2026-12-30"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-scale-boundary-10001",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "10001",
+      "expected": "Puku Iri, Otu",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    },
+    {
+      "id": "ordinal-scale-boundary-10001",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "10001",
+      "expected": "Nke Puku Iri, Otu",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    },
+    {
+      "id": "currency-scale-boundary-10001",
+      "capability": "currency",
+      "form": "currency",
+      "input": "10001",
+      "options": {
+        "doNotAddOnly": true
+      },
+      "expected": "Puku Iri, Otu Naira",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    },
+    {
+      "id": "cardinal-scale-boundary-11000",
+      "capability": "scale",
+      "form": "cardinal",
+      "input": "11000",
+      "expected": "Puku Iri Na Otu",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    },
+    {
+      "id": "ordinal-scale-boundary-11000",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "11000",
+      "expected": "Nke Puku Iri Na Otu",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    },
+    {
+      "id": "currency-scale-boundary-11000",
+      "capability": "currency",
+      "form": "currency",
+      "input": "11000",
+      "options": {
+        "doNotAddOnly": true
+      },
+      "expected": "Puku Iri Na Otu Naira",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "igbo-number-groups"
+      ]
+    }
+  ]
+}

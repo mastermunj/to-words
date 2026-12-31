@@ -67,6 +67,7 @@ export default class Locale implements LocaleInterface {
     // CLDR sw: the scale word comes first (mia moja, elfu mbili, milioni mbili), «na» joins the parts
     // (ishirini na moja, mia moja na ishirini na moja), and an ordinal is «wa» + the cardinal.
     scaleFirst: true,
+    commaBeforeAmbiguousScaleRemainder: true,
     currencyUnitFirst: true,
     splitWord: 'Na',
     ordinalPrefix: 'Wa ',

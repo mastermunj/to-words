@@ -239,6 +239,32 @@ npm run test:package
 
 All tests must pass and coverage must remain at 100% for the files you touched.
 
+### Audit locale wording
+
+`npm run test:locale-quality` runs the sourced fixtures and checks that distinct sampled integers
+produce distinct wording in each locale and form. The collision check covers 1 through 1,000,
+named scale boundaries and the verified ceiling. Known collisions are tracked by input pair so
+the suite catches both new collisions and fixed pairs that can be removed from the list.
+
+For a separate CLDR comparison, use a JDK with Java source-file support and
+[ICU4J 79.1](https://central.sonatype.com/artifact/com.ibm.icu/icu4j/79.1), which includes CLDR 49.
+
+```sh
+npm run --silent audit:cldr -- /path/to/icu4j-79.1.jar sw-KE sw-TZ > cldr-report.json
+```
+
+Omit the locale codes to compare all shipped locales. The report records the resolved CLDR locale
+and rule set for each cardinal and ordinal comparison, including language-level fallbacks. It
+compares a gender-specific ordinal rule when the locale supports that gender or has a documented
+matching default. The report counts unsupported comparisons, range skips and numeric fallbacks
+separately from spell-out differences. Punctuation remains significant. Currency and other locale
+options can be checked with independently sourced fixtures.
+
+Review differences using sources for the requested locale. Record accepted variants and CLDR
+discrepancies separately from `to-words` defects. For a confirmed defect, add a sourced regression
+under `__tests__/fixtures/accuracy/` and update the scorecard with
+`npx vitest --run __tests__/locale-accuracy.test.ts --update`.
+
 ---
 
 ## Coding Guidelines
