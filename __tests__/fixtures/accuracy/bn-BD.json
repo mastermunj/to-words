@@ -1,0 +1,118 @@
+{
+  "locale": "bn-BD",
+  "sources": {
+    "bou": {
+      "title": "Bangladesh Open University, SSC Bengali grammar, unit 3, p. 50 (PDF p. 14)",
+      "url": "https://www.ebookbou.edu.bd/Books/Text/OS/SSC/ssc_2651/Unit-03.pdf#page=14",
+      "accessed": "2026-12-31"
+    },
+    "vayu": {
+      "title": "বায়ু পুরাণ, Bengali edition, chapters 99–110 (একশো in the compound headings)",
+      "url": "https://www.ebanglalibrary.com/topics/বায়ু-পুরাণ-৯৯-১১০/",
+      "accessed": "2026-12-31"
+    },
+    "rta": {
+      "title": "Bangladesh Railway Training Academy, Code and Manual, PDF p. 126",
+      "url": "https://www.rta.gov.bd/storage/documents/Code%20and%20Manual.pdf#page=126",
+      "accessed": "2026-12-31"
+    },
+    "bteb": {
+      "title": "Bangladesh Technical Education Board, information sheet 1.1-3, PDF p. 23",
+      "url": "https://e-learning.bteb.gov.bd/upload/lesson/202504221745305568.pdf#page=23",
+      "accessed": "2026-12-31"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-20",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "20",
+      "expected": "বিশ",
+      "status": "verified",
+      "attested": true,
+      "sources": ["bou"]
+    },
+    {
+      "id": "ordinal-1",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "1",
+      "expected": "প্রথম",
+      "status": "verified",
+      "attested": true,
+      "sources": ["bou"]
+    },
+    {
+      "id": "ordinal-10",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "10",
+      "expected": "দশম",
+      "status": "verified",
+      "attested": true,
+      "sources": ["bou"]
+    },
+    {
+      "id": "ordinal-101",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "101",
+      "expected": "এক শত একতম",
+      "status": "verified",
+      "attested": false,
+      "sources": ["vayu"]
+    },
+    {
+      "id": "ordinal-110",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "110",
+      "expected": "এক শত দশতম",
+      "status": "verified",
+      "attested": false,
+      "sources": ["vayu"]
+    },
+    {
+      "id": "currency-0.01",
+      "capability": "currency",
+      "form": "currency",
+      "input": "0.01",
+      "options": {
+        "ignoreZeroCurrency": true,
+        "doNotAddOnly": true
+      },
+      "expected": "এক পয়সা",
+      "status": "verified",
+      "attested": true,
+      "sources": ["rta"]
+    },
+    {
+      "id": "currency-0.02",
+      "capability": "currency",
+      "form": "currency",
+      "input": "0.02",
+      "options": {
+        "ignoreZeroCurrency": true,
+        "doNotAddOnly": true
+      },
+      "expected": "দুই পয়সা",
+      "status": "verified",
+      "attested": true,
+      "sources": ["rta"]
+    },
+    {
+      "id": "decimal-5.82",
+      "capability": "decimal",
+      "form": "cardinal",
+      "input": "5.82",
+      "options": {
+        "decimalStyle": "digit-by-digit"
+      },
+      "expected": "পাঁচ দশমিক আট দুই",
+      "status": "verified",
+      "attested": false,
+      "sources": ["bteb"]
+    }
+  ]
+}

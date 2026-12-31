@@ -5,7 +5,7 @@
 Counts of independently sourced cases per capability: `✓` the converter matches the source, `✗` a known
 defect, `·` nothing checked yet. An unchecked cell means unknown, not correct.
 
-Locales with sourced cases: 23 of 138. Cases: 148 (148 verified, 0 known-wrong).
+Locales with sourced cases: 25 of 138. Cases: 163 (163 verified, 0 known-wrong).
 
 | Locale | cardinal | scale | ordinal | decimal | currency | gender | formal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,8 +24,8 @@ Locales with sourced cases: 23 of 138. Cases: 148 (148 verified, 0 known-wrong).
 | az-AZ | · | · | · | · | · | · | · |
 | be-BY | · | · | · | · | · | · | · |
 | bg-BG | · | · | · | · | · | · | · |
-| bn-BD | · | · | · | · | · | · | · |
-| bn-IN | · | · | · | · | · | · | · |
+| bn-BD | 1✓ | · | 4✓ | 1✓ | 2✓ | · | · |
+| bn-IN | 2✓ | · | 3✓ | · | 2✓ | · | · |
 | ca-ES | · | · | · | · | 3✓ | · | · |
 | cs-CZ | · | · | · | 2✓ | · | · | · |
 | da-DK | · | 2✓ | · | · | · | · | · |

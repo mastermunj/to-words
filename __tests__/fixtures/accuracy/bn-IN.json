@@ -1,0 +1,104 @@
+{
+  "locale": "bn-IN",
+  "sources": {
+    "scert": {
+      "title": "SCERT Assam, ULLAS Bengali primer, p. 41 (PDF p. 53)",
+      "url": "https://scert.assam.gov.in/sites/default/files/public_utility/Ullas%20Concise%20Primer%20Bengali.pdf#page=53",
+      "accessed": "2026-12-31"
+    },
+    "vayu": {
+      "title": "বায়ু পুরাণ, Bengali edition, chapters 99–110 (একশো in the compound headings)",
+      "url": "https://www.ebanglalibrary.com/topics/বায়ু-পুরাণ-৯৯-১১০/",
+      "accessed": "2026-12-31"
+    },
+    "pmo": {
+      "title": "Prime Minister’s Office, address at the 105th Indian Science Congress (একশো পাঁচতম)",
+      "url": "https://www.pmindia.gov.in/bn/news_updates/মনিপুর-এ-১০৫তমভারতীয়-বিজ/",
+      "accessed": "2026-12-31"
+    },
+    "rbi": {
+      "title": "Reserve Bank of India, new coin series, 22 July 2011",
+      "url": "https://www.rbi.org.in/commonman/Bengali/scripts/PressReleases.aspx?Id=1124",
+      "accessed": "2026-12-31"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-52",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "52",
+      "expected": "বায়ান্ন",
+      "status": "verified",
+      "attested": true,
+      "sources": ["scert"]
+    },
+    {
+      "id": "cardinal-53",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "53",
+      "expected": "তিপ্পান্ন",
+      "status": "verified",
+      "attested": true,
+      "sources": ["scert"]
+    },
+    {
+      "id": "ordinal-100",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "100",
+      "expected": "শততম",
+      "status": "verified",
+      "attested": true,
+      "sources": ["vayu"]
+    },
+    {
+      "id": "ordinal-101",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "101",
+      "expected": "এক শত একতম",
+      "status": "verified",
+      "attested": false,
+      "sources": ["vayu"]
+    },
+    {
+      "id": "ordinal-105",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "105",
+      "expected": "এক শত পাঁচতম",
+      "status": "verified",
+      "attested": false,
+      "sources": ["pmo"]
+    },
+    {
+      "id": "currency-1",
+      "capability": "currency",
+      "form": "currency",
+      "input": "1",
+      "options": {
+        "doNotAddOnly": true
+      },
+      "expected": "এক টাকা",
+      "status": "verified",
+      "attested": true,
+      "sources": ["rbi"]
+    },
+    {
+      "id": "currency-0.50",
+      "capability": "currency",
+      "form": "currency",
+      "input": "0.50",
+      "options": {
+        "ignoreZeroCurrency": true,
+        "doNotAddOnly": true
+      },
+      "expected": "পঞ্চাশ পয়সা",
+      "status": "verified",
+      "attested": true,
+      "sources": ["rbi"]
+    }
+  ]
+}

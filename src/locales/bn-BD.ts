@@ -143,6 +143,20 @@ export default class Locale implements LocaleInterface {
     ],
     // en.wiktionary bn: 100 is said with its «one» (একশ); formal written style keeps শত.
     exactWordsMapping: [{ number: 100, value: 'এক শত' }],
+    // Only standalone 1–10 use irregular forms. Compounds take তম (প্রথম → এক শত একতম).
+    ordinalSuffix: 'তম',
+    ordinalExactWordsMapping: [
+      { number: 10, value: 'দশম' },
+      { number: 9, value: 'নবম' },
+      { number: 8, value: 'অষ্টম' },
+      { number: 7, value: 'সপ্তম' },
+      { number: 6, value: 'ষষ্ঠ' },
+      { number: 5, value: 'পঞ্চম' },
+      { number: 4, value: 'চতুর্থ' },
+      { number: 3, value: 'তৃতীয়' },
+      { number: 2, value: 'দ্বিতীয়' },
+      { number: 1, value: 'প্রথম' },
+    ],
     ordinalWordsMapping: [
       { number: 10000000, value: 'কোটিতম' },
       { number: 100000, value: 'লক্ষতম' },
@@ -237,16 +251,6 @@ export default class Locale implements LocaleInterface {
       { number: 13, value: 'তেরোতম' },
       { number: 12, value: 'বারোতম' },
       { number: 11, value: 'এগারোতম' },
-      { number: 10, value: 'দশম' },
-      { number: 9, value: 'নবম' },
-      { number: 8, value: 'অষ্টম' },
-      { number: 7, value: 'সপ্তম' },
-      { number: 6, value: 'ষষ্ঠ' },
-      { number: 5, value: 'পঞ্চম' },
-      { number: 4, value: 'চতুর্থ' },
-      { number: 3, value: 'তৃতীয়' },
-      { number: 2, value: 'দ্বিতীয়' },
-      { number: 1, value: 'প্রথম' },
       { number: 0, value: 'শূন্যতম' },
     ],
     fractionDenominatorMapping: {

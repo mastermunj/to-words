@@ -35,6 +35,8 @@ describe('Test Locale', () => {
 
 const testIntegers: [number, string][] = [
   [0, 'শূন্য'],
+  [28, 'আঠাশ'],
+  [52, 'বায়ান্ন'],
   [137, 'এক শত সাঁইত্রিশ'],
   [700, 'সাত শত'],
   [4680, 'চার হাজার ছয় শত আশি'],
@@ -69,6 +71,12 @@ describe('Test Negative Integers with options = {}', () => {
   test.each(testNegativeIntegers)('convert %d => %s', (input, expected) => {
     expect(toWords.convert(input as number)).toBe(expected);
   });
+});
+
+test('uses the Indian rupee symbol with Bengali currency words', () => {
+  expect(toWords.getLocale().config.currency.symbol).toBe('₹');
+  expect(localeToCurrency('1.01')).toBe('এক টাকা এবং এক পয়সা');
+  expect(localeToCurrency('2.02')).toBe('দুই টাকা এবং দুই পয়সা');
 });
 
 describe('Test Integers with options = { currency: true }', () => {
@@ -256,19 +264,36 @@ const testOrdinals: [number, string][] = [
   [21, 'একুশতম'],
   [23, 'তেইশতম'],
   [25, 'পঁচিশতম'],
+  [28, 'আটাশতম'],
   [30, 'ত্রিশতম'],
   [50, 'পঞ্চাশতম'],
+  [52, 'বাহান্নতম'],
   [99, 'নিরানব্বইতম'],
   [100, 'শততম'],
-  [101, 'এক শত প্রথম'],
+  [101, 'এক শত একতম'],
+  [102, 'এক শত দুইতম'],
+  [103, 'এক শত তিনতম'],
+  [104, 'এক শত চারতম'],
+  [105, 'এক শত পাঁচতম'],
+  [106, 'এক শত ছয়তম'],
+  [107, 'এক শত সাততম'],
+  [108, 'এক শত আটতম'],
+  [109, 'এক শত নয়তম'],
+  [110, 'এক শত দশতম'],
   [111, 'এক শত এগারোতম'],
   [123, 'এক শত তেইশতম'],
+  [128, 'এক শত আটাশতম'],
+  [152, 'এক শত বাহান্নতম'],
+  [201, 'দুই শত একতম'],
   [500, 'পাঁচ শততম'],
   [1000, 'এক সহস্রতম'],
-  [1001, 'এক হাজার প্রথম'],
+  [1001, 'এক হাজার একতম'],
+  [1010, 'এক হাজার দশতম'],
   [1234, 'এক হাজার দুই শত চৌত্রিশতম'],
   [100000, 'এক লক্ষতম'],
+  [100005, 'এক লাখ পাঁচতম'],
   [10000000, 'এক কোটিতম'],
+  [10000008, 'এক কোটি আটতম'],
 ];
 
 describe('Test Ordinals', () => {
@@ -430,12 +455,16 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('falls back to the default decimal style for unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe('এক দশমিক বারো লাখ চৌত্রিশ হাজার পাঁচ শত সাতষট্টি');
     expect(toWords.convert(1.1234567)).toBe('এক দশমিক বারো লাখ চৌত্রিশ হাজার পাঁচ শত সাতষট্টি');
   });
 
-  test('digit-by-digit style works without decimalStyle option', () => {
+  test('reads each digit after the decimal point with the digit-by-digit option', () => {
+    expect(toWords.convert(5.82, { decimalStyle: 'digit-by-digit' })).toBe('পাঁচ দশমিক আট দুই');
+  });
+
+  test('the default decimal style preserves leading fractional zeros', () => {
     expect(toWords.convert(1.5)).toBe('এক দশমিক পাঁচ');
     expect(toWords.convert(0.05)).toBe('শূন্য দশমিক শূন্য পাঁচ');
   });
