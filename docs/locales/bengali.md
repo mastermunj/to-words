@@ -1,6 +1,6 @@
 ---
 title: Bengali Number to Words in JavaScript (bn-IN, bn-BD) | to-words
-description: Convert numbers to Bengali words in JavaScript for India and Bangladesh. Supports bn-IN, bn-BD, lakh/crore scale, and Taka currency. npm install to-words.
+description: Convert numbers to Bengali words in JavaScript for India and Bangladesh. Supports bn-IN, bn-BD, lakh and crore, Indian rupees and Bangladeshi taka.
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ head:
 
 `to-words` supports Bengali output for both India and Bangladesh, making it practical for invoice totals, educational tools, banking statements, and multilingual commerce flows.
 
-> **Locale codes:** `bn-IN`, `bn-BD` · **Numbering system:** Indian scale · **Currency:** Taka / Poysha · **Script:** Bengali
+> **Locale codes:** `bn-IN`, `bn-BD` · **Numbering system:** Indian scale · **Currencies:** INR (₹), BDT (৳) · **Script:** Bengali
 
 ## Install
 
@@ -28,38 +28,53 @@ const bd = new ToWords({ localeCode: 'bn-BD' });
 const bn = new ToWords({ localeCode: 'bn-IN' });
 
 bd.convert(63892); // "তেষট্টি হাজার আট শত বিরানব্বই"
-bn.convert(100000); // lakh-scale wording
-bn.convert(10000000);
+bn.convert(100000); // "এক লাখ"
+bn.convert(10000000); // "এক কোটি"
 ```
 
-Both Bengali locales expose lakh and crore style grouping, which is what most South Asian finance interfaces expect instead of western million-only phrasing.
+## Currency
 
-## Currency - Taka / Poysha
+Use `bn-IN` for Indian rupees (₹) and `bn-BD` for Bangladeshi taka (৳). In Bengali, both currencies use `টাকা` for the main unit and `পয়সা` for the fractional unit. The symbol is available in the locale configuration. The converted words alone cannot distinguish the currencies.
 
 ```js
-bd.convert(452.36, { currency: true });
-bn.convert('1000.00', { currency: true, includeZeroFractional: true });
+import { toCurrency as rupees } from 'to-words/bn-IN';
+import { toCurrency as taka } from 'to-words/bn-BD';
+
+rupees('1.01'); // "এক টাকা এবং এক পয়সা"
+taka('1.01'); // "এক টাকা এবং এক পয়সা"
+rupees('1000.00', { includeZeroFractional: true }); // "এক হাজার টাকা এবং শূন্য পয়সা"
+```
+
+## Decimal Numbers
+
+Use `decimalStyle: 'digit-by-digit'` to read each digit after the decimal point separately in either locale.
+
+```js
+import { toWords } from 'to-words/bn-BD';
+
+toWords(5.82); // "পাঁচ দশমিক বিরাশি"
+toWords(5.82, { decimalStyle: 'digit-by-digit' }); // "পাঁচ দশমিক আট দুই"
 ```
 
 ## Ordinal Numbers
 
+Both locales use special forms for 1st through 10th. When a larger number ends in a separate word for 1 through 10, that word takes the suffix `তম`.
+
 ```js
-bd.toOrdinal(3);
-bn.toOrdinal(25);
+import { toOrdinal } from 'to-words/bn-IN';
+
+toOrdinal(1); // "প্রথম"
+toOrdinal(101); // "এক শত একতম"
+toOrdinal(105); // "এক শত পাঁচতম"
+toOrdinal(1001); // "এক হাজার একতম"
 ```
-
-## Regional Notes
-
-- `bn-BD` is useful for Bangladesh-specific output
-- `bn-IN` covers Bengali-language output in Indian applications
-- Both locales use Bengali script and Indian-scale words such as `লাখ` and `কোটি`
 
 ## Locale Codes
 
-| Locale code | Country    | Currency      | Notes                                              |
-| ----------- | ---------- | ------------- | -------------------------------------------------- |
-| `bn-BD`     | Bangladesh | Taka / Poysha | Best fit for Bangladesh billing and education apps |
-| `bn-IN`     | India      | Taka / Poysha | Bengali wording with Indian-region locale handling |
+| Locale code | Country    | Currency                  | Fractional unit |
+| ----------- | ---------- | ------------------------- | --------------- |
+| `bn-IN`     | India      | Indian rupee (INR, ₹)     | Paisa           |
+| `bn-BD`     | Bangladesh | Bangladeshi taka (BDT, ৳) | Poisha          |
 
 ## Related
 
