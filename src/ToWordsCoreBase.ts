@@ -1544,10 +1544,20 @@ export class ToWordsCore {
 
     this.assertWithinRange(mainAmount, 'currency', options.rangeMode ?? 'strict', locale);
 
-    const mainAmountNum = mainAmount <= BigInt(Number.MAX_SAFE_INTEGER) ? Number(mainAmount) : -1;
-    if (mainAmountNum !== -1 && currencyOptions.numberSpecificForms?.[mainAmountNum]) {
-      words = [currencyOptions.numberSpecificForms[mainAmountNum]];
-    } else {
+    const unitWords = (amount: bigint): string[] => {
+      // A form given for the whole amount wins over splitting it.
+      const amountNum = amount <= BIGINT_MAX_SAFE ? Number(amount) : -1;
+      if (amountNum !== -1 && currencyOptions.numberSpecificForms?.[amountNum]) {
+        return [currencyOptions.numberSpecificForms[amountNum]];
+      }
+      const split = this.splitTrailingOneOrTwo(amount, localeConfig, currencyOptions);
+      if (split) {
+        // ar مئة دينار ودينار واحد, but مئة ألف وألفا دينار: only a units split repeats the noun.
+        const head = split.repeatsNoun
+          ? unitWords(split.head)
+          : this.convertInternal(split.head, false, undefined, locale, gender, useAnd);
+        return [...head, localeConfig.texts.and, ...unitWords(split.tail)];
+      }
       // Determine if the main currency should be in singular form
       // e.g. 1 Dollar Only instead of 1 Dollars Only
       // Use useTrailingForCurrency config to determine trailing value
@@ -1555,24 +1565,23 @@ export class ToWordsCore {
       // Spanish needs trailing=false to get "Un Euro" (not "Uno Euro")
       const trailing = localeConfig.useTrailingForCurrency ?? false;
       // A unit's declared gender is grammar and wins over the gender option (ru Один Рубль).
-      words = [
-        ...this.convertInternal(mainAmount, trailing, undefined, locale, currencyOptions.gender ?? gender, useAnd),
+      let words = [
+        ...this.convertInternal(amount, trailing, undefined, locale, currencyOptions.gender ?? gender, useAnd),
       ];
       const connector = localeConfig.currencyScaleConnector;
       const unitName =
         localeConfig.pluralRule && currencyOptions.pluralForms
-          ? this.selectUnitForm(currencyOptions, currencyOptions.pluralForms, mainAmount, localeConfig.pluralRule)
-          : mainAmount === 1n && currencyOptions.singular
+          ? this.selectUnitForm(currencyOptions, currencyOptions.pluralForms, amount, localeConfig.pluralRule)
+          : amount === 1n && currencyOptions.singular
             ? currencyOptions.singular
             : currencyOptions.plural;
-      const connect =
-        connector !== undefined && mainAmount > BIGINT_0 && mainAmount % BigInt(connector.minScale) === BIGINT_0;
+      const connect = connector !== undefined && amount > BIGINT_0 && amount % BigInt(connector.minScale) === BIGINT_0;
       if (connect && unitName && connector.elidedWord && VOWEL_INITIAL.test(unitName)) {
         words.push(connector.elidedWord + lowerFirst(unitName));
       } else {
         if (connect) {
           words.push(connector.word);
-        } else if (localeConfig.nounConnector && unitName && takesNounConnector(mainAmount)) {
+        } else if (localeConfig.nounConnector && unitName && takesNounConnector(amount)) {
           words.push(localeConfig.nounConnector);
         }
         if (unitName && localeConfig.currencyUnitFirst) {
@@ -1583,7 +1592,9 @@ export class ToWordsCore {
           words = [...this.link(words, localeConfig), unitName];
         }
       }
-    }
+      return words;
+    };
+    words = unitWords(mainAmount);
     const ignoreZero =
       mainAmount === BIGINT_0 && (options.ignoreZeroCurrency || (localeConfig.ignoreZeroInDecimals && totalIsNonZero));
 
@@ -1692,6 +1703,35 @@ export class ToWordsCore {
    * Unit name for an amount under a plural rule, falling back to `singular` (one) or `plural`.
    * An explicit `zero` form applies to the amount 0 whatever the rule (cs 0,5 → Nula Celá Pět Desetin).
    */
+  /**
+   * Splits the one or two that ends an amount after hundreds or more, for locales that word it on
+   * its own with the unit. `undefined` when the amount reads as it is.
+   */
+  private splitTrailingOneOrTwo(
+    amount: bigint,
+    localeConfig: LocaleConfig,
+    currency: LocaleConfig['currency'],
+  ): { head: bigint; tail: bigint; repeatsNoun: boolean } | undefined {
+    const forms = currency.numberSpecificForms;
+    if (!localeConfig.currencyRepeatsAfterOneOrTwo || !forms?.[1] || !forms[2]) {
+      return undefined;
+    }
+    // The lowest group that is not zero: units, thousands, millions and up.
+    let scale = BIGINT_1;
+    while (amount > BIGINT_0 && amount % (scale * BIGINT_1000) === BIGINT_0) {
+      scale *= BIGINT_1000;
+    }
+    const group = (amount / scale) % BIGINT_1000;
+    const rest = group % BIGINT_100;
+    const tail = rest * scale;
+    // Units split after a hundred; a scale word also after a bigger one (مليون وألفا دينار).
+    const hasMoreBefore = scale === BIGINT_1 ? amount > BIGINT_100 : amount > tail;
+    if ((rest !== BIGINT_1 && rest !== BIGINT_2) || !hasMoreBefore) {
+      return undefined;
+    }
+    return { head: amount - tail, tail, repeatsNoun: scale === BIGINT_1 };
+  }
+
   private selectUnitForm(
     unit: { singular?: string; plural: string },
     forms: Partial<Record<PluralCategory, string>>,

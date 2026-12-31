@@ -15,7 +15,10 @@ export default class Locale implements LocaleInterface {
       plural: 'Dinars',
       singular: 'Dinar',
       symbol: 'DZD',
+      // French reads zero with a singular noun.
+      numberSpecificForms: { 0: 'Zéro Dinar' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zéro Centime' },
         name: 'Centime',
         singular: 'Centime',
         plural: 'Centimes',
