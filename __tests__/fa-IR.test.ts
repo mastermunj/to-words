@@ -480,3 +480,30 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Custom currencies in Persian', () => {
+  const currencyOptions = {
+    name: 'دلار',
+    singular: 'دلار',
+    plural: 'دلار',
+    symbol: '$',
+    fractionalUnit: { name: 'سنت', singular: 'سنت', plural: 'سنت', symbol: '' },
+  };
+
+  test.each([
+    ['1', 'یک دلار'],
+    ['1.50', 'یک دلار و پنجاه سنت'],
+    ['0.05', 'پنج سنت'],
+    ['-1.005', 'منفی یک دلار و یک سنت'],
+    ['1.999', 'دو دلار'],
+  ])('uses the supplied currency for %s', (amount, expected) => {
+    expect(localeToCurrency(amount, { currencyOptions })).toBe(expected);
+  });
+
+  test('respects explicit zero subunits and custom precision', () => {
+    expect(localeToCurrency('1.00', { currencyOptions, includeZeroFractional: true })).toBe('یک دلار و صفر سنت');
+    expect(localeToCurrency('1.05', { currencyOptions: { ...currencyOptions, precision: 3 } })).toBe(
+      'یک دلار و پنجاه سنت',
+    );
+  });
+});

@@ -1520,6 +1520,8 @@ export class ToWordsCore {
     const gender = options.gender;
     const useAnd = options.useAnd ?? localeConfig.useAndByDefault;
 
+    // Native decimal labels describe fractions of the locale's own currency.
+    const decimalLengthWordMapping = options.currencyOptions ? undefined : localeConfig.decimalLengthWordMapping;
     const currencyOptions = options.currencyOptions ?? localeConfig.currency;
     const fractionalUnitConnector = currencyOptions.fractionalUnitConnector ?? localeConfig.texts.and;
     const precision = currencyOptions.precision ?? 2;
@@ -1589,17 +1591,17 @@ export class ToWordsCore {
         wordsWithDecimal.push(fractionalUnitConnector);
       }
       const decimalBase =
-        !localeConfig.decimalLengthWordMapping && fractionalPart.length
+        !decimalLengthWordMapping && fractionalPart.length
           ? BIGINT_10 ** BigInt(Math.max(0, precision - fractionalPart.length))
           : BIGINT_1;
       const decimalPart = BigInt(fractionalPart) * decimalBase;
       const decimalPartNumber = decimalPart <= BIGINT_MAX_SAFE ? Number(decimalPart) : -1;
 
-      const decimalLengthWord = localeConfig?.decimalLengthWordMapping?.[fractionalPart.length];
+      const decimalLengthWord = decimalLengthWordMapping?.[fractionalPart.length];
 
       const fractionalUnit = currencyOptions.fractionalUnit;
       const fractionalGender = fractionalUnit.gender ?? gender;
-      const largerUnit = localeConfig.decimalLengthWordMapping ? undefined : fractionalUnit.largerUnit;
+      const largerUnit = decimalLengthWordMapping ? undefined : fractionalUnit.largerUnit;
       if (decimalPartNumber !== -1 && fractionalUnit.numberSpecificForms?.[decimalPartNumber]) {
         wordsWithDecimal.push(fractionalUnit.numberSpecificForms[decimalPartNumber]);
       } else if (largerUnit) {
@@ -1640,7 +1642,7 @@ export class ToWordsCore {
     } else if (
       forceZeroFractional &&
       !ignoreZero &&
-      !localeConfig.decimalLengthWordMapping &&
+      !decimalLengthWordMapping &&
       !!currencyOptions.fractionalUnit.plural
     ) {
       if (fractionalUnitConnector) {
@@ -1655,7 +1657,7 @@ export class ToWordsCore {
           ...(localeConfig.currencyUnitFirst ? [unit, ...zeroWords] : [...this.link(zeroWords, localeConfig), unit]),
         );
       }
-    } else if (localeConfig.decimalLengthWordMapping && words.length) {
+    } else if (decimalLengthWordMapping && words.length) {
       wordsWithDecimal.push(currencyOptions.fractionalUnit.plural);
     }
     const isEmpty = words.length <= 0 && wordsWithDecimal.length <= 0;
