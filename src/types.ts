@@ -226,6 +226,13 @@ export type LocaleConfig = {
    * أحد عشر ألف ريال).
    */
   pluralFormsBeforeNoun?: Record<number, PluralUnitForms>;
+
+  /**
+   * An amount ending in one or two after hundreds or more names the unit for it on its own, as
+   * Arabic does: مئة دينار وديناران, مئة ألف وألفا دينار. Needs `numberSpecificForms` 1 and 2 on the
+   * currency.
+   */
+  currencyRepeatsAfterOneOrTwo?: boolean;
   paucalConfig?: PaucalConfig;
   noSplitWordAfter?: string[];
   onlyInFront?: boolean;

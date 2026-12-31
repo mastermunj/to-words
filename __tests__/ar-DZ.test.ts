@@ -334,3 +334,21 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the dinar for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة دينار جزائري ودينار جزائري واحد'],
+    ['102', 'مائة دينار جزائري وديناران جزائريان'],
+    ['103', 'مائة وثلاثة دنانير جزائرية'],
+    ['2001', 'ألفا دينار جزائري ودينار جزائري واحد'],
+    ['101000', 'مائة ألف وألف دينار جزائري'],
+    ['102000', 'مائة ألف وألفا دينار جزائري'],
+    ['1002000', 'مليون وألفا دينار جزائري'],
+    ['102002', 'مائة ألف وألفا دينار جزائري وديناران جزائريان'],
+    ['-102.02', 'سالب مائة دينار جزائري وديناران جزائريان وسنتيمان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});
