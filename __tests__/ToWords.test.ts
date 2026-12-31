@@ -325,6 +325,20 @@ describe('Valid String Number Inputs', () => {
 
     test('should retain supported JavaScript non-decimal integer syntax', () => {
       expect(toWords.convert('0x10')).toBe('Sixteen');
+      expect(toWords.convert('0b11110')).toBe('Thirty');
+      expect(toWords.convert('0o36')).toBe('Thirty');
+    });
+
+    test.each([
+      ['0x1e', 30n],
+      [' 0XFE ', 254n],
+      ['0x2000000000000e1', 144115188075856097n],
+    ] as const)('treats e and E in %s as hexadecimal digits', (input, expected) => {
+      expect(toWords.isValidNumber(input)).toBe(true);
+      expect(toWords.isFloat(input)).toBe(false);
+      expect(toWords.convert(input)).toBe(toWords.convert(expected));
+      expect(toWords.convert(input, { currency: true })).toBe(toWords.convert(expected, { currency: true }));
+      expect(toWords.toOrdinal(input)).toBe(toWords.toOrdinal(expected));
     });
 
     test('should reject scientific notation that cannot be expanded safely', () => {
