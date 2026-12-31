@@ -657,6 +657,18 @@ describe('Test Zero Variants', () => {
   test('converts 0 with currency and ignoreZeroCurrency', () => {
     expect(toWords.convert(0, { currency: true, ignoreZeroCurrency: true })).toBe('');
   });
+
+  test('does not prefix "Minus" when a negative currency amount rounds to zero', () => {
+    expect(toWords.convert(-0.001, { currency: true })).toBe('Zero Dollars Only');
+    expect(toWords.convert('-0.004', { currency: true })).toBe('Zero Dollars Only');
+    expect(toWords.convert(-0.5, { currency: true, ignoreDecimal: true })).toBe('Zero Dollars Only');
+    expect(toWords.convert(-0.001, { currency: true, ignoreZeroCurrency: true })).toBe('');
+  });
+
+  test('keeps "Minus" when a negative currency amount rounds to a non-zero value', () => {
+    expect(toWords.convert(-0.005, { currency: true })).toBe('Minus Zero Dollars And One Cent Only');
+    expect(toWords.convert(-0.999, { currency: true })).toBe('Minus One Dollar Only');
+  });
 });
 
 // Currency Singular/Plural Tests
