@@ -8,6 +8,28 @@ import {
 } from '../types.js';
 import { ToWordsCore } from '../ToWordsCoreBase.js';
 
+// Single digits and round tens join with ஆயிரம். The same stem gives all three
+// forms, e.g. இரண்டாயிரம், இரண்டாயிரத்து ஒன்று and இரண்டாயிரத்தாவது.
+const THOUSAND_STEMS: [number, string][] = [
+  [2, 'இரண்டாயிர'],
+  [3, 'மூவாயிர'],
+  [4, 'நாலாயிர'],
+  [5, 'ஐயாயிர'],
+  [6, 'ஆறாயிர'],
+  [7, 'ஏழாயிர'],
+  [8, 'எண்ணாயிர'],
+  [9, 'ஒன்பதாயிர'],
+  [10, 'பத்தாயிர'],
+  [20, 'இருபதாயிர'],
+  [30, 'முப்பதாயிர'],
+  [40, 'நாற்பதாயிர'],
+  [50, 'ஐம்பதாயிர'],
+  [60, 'அறுபதாயிர'],
+  [70, 'எழுபதாயிர'],
+  [80, 'எண்பதாயிர'],
+  [90, 'தொண்ணூறாயிர'],
+];
+
 export default class Locale implements LocaleInterface {
   public config: LocaleConfig = {
     currency: {
@@ -15,20 +37,34 @@ export default class Locale implements LocaleInterface {
       plural: 'ரூபாய்',
       singular: 'ரூபாய்',
       symbol: '₹',
+      numberSpecificForms: { 1: 'ஒரு ரூபாய்' },
       fractionalUnit: {
         name: 'பைசா',
         singular: 'பைசா',
         plural: 'பைசா',
         symbol: '',
+        numberSpecificForms: { 1: 'ஒரு பைசா' },
       },
     },
     texts: {
       and: 'மற்றும்',
-      minus: 'கழித்தல்',
+      minus: 'எதிர்ம',
       only: '',
       point: 'புள்ளி',
     },
-    ignoreOneForWords: ['நூறு', 'தொள்ளாயிரம்', 'எண்ணூறு', 'எழுநூறு', 'அறுநூறு', 'ஐநூறு', 'நானூறு', 'முந்நூறு', 'இருநூறு'],
+    defaultDecimalStyle: 'digit-by-digit',
+    ignoreOneForWords: [
+      'நூறு',
+      'தொள்ளாயிரம்',
+      'எண்ணூறு',
+      'எழுநூறு',
+      'அறுநூறு',
+      'ஐநூறு',
+      'நானூறு',
+      'முந்நூறு',
+      'இருநூறு',
+      'ஆயிரம்',
+    ],
     // Above a crore, official Indian usage composes crore-based amounts (Union Budget 2026-27:
     // «₹53.5 lakh crore», no arab/kharab). The range keeps its earlier ceiling, composing «Crore Crore» above.
     maximumSupportedValues: {
@@ -37,20 +73,24 @@ export default class Locale implements LocaleInterface {
       currency: '9999999999999999999',
     },
     numberWordsMapping: [
-      { number: 10000000, value: 'கோடி' },
-      { number: 100000, value: 'லட்சம்' },
-      { number: 1000, value: 'ஆயிரம்' },
-      // CLDR ta: hundreds are one word (இருநூறு, முந்நூறு … தொள்ளாயிரம்); CLDR's நாநூறூ / எண்நூறு are typos for
-      // நானூறு / எண்ணூறு.
-      { number: 900, value: 'தொள்ளாயிரம்' },
-      { number: 800, value: 'எண்ணூறு' },
-      { number: 700, value: 'எழுநூறு' },
-      { number: 600, value: 'அறுநூறு' },
-      { number: 500, value: 'ஐநூறு' },
-      { number: 400, value: 'நானூறு' },
-      { number: 300, value: 'முந்நூறு' },
-      { number: 200, value: 'இருநூறு' },
-      { number: 100, value: 'நூறு' },
+      { number: 10000000, value: 'கோடி', multiplierForms: { 1: 'ஒரு' }, beforeRemainderValue: 'கோடியே' },
+      { number: 100000, value: 'லட்சம்', multiplierForms: { 1: 'ஒரு' }, beforeRemainderValue: 'லட்சத்து' },
+      {
+        number: 1000,
+        value: 'ஆயிரம்',
+        beforeRemainderValue: 'ஆயிரத்து',
+        multiplierPhrases: Object.fromEntries(THOUSAND_STEMS.map(([n, stem]) => [n, stem + 'ம்'])),
+        multiplierPhrasesBeforeRemainder: Object.fromEntries(THOUSAND_STEMS.map(([n, stem]) => [n, stem + 'த்து'])),
+      },
+      { number: 900, value: 'தொள்ளாயிரம்', beforeRemainderValue: 'தொள்ளாயிரத்து' },
+      { number: 800, value: 'எண்ணூறு', beforeRemainderValue: 'எண்ணூற்று' },
+      { number: 700, value: 'எழுநூறு', beforeRemainderValue: 'எழுநூற்று' },
+      { number: 600, value: 'அறுநூறு', beforeRemainderValue: 'அறுநூற்று' },
+      { number: 500, value: 'ஐநூறு', beforeRemainderValue: 'ஐநூற்று' },
+      { number: 400, value: 'நானூறு', beforeRemainderValue: 'நானூற்று' },
+      { number: 300, value: 'முந்நூறு', beforeRemainderValue: 'முந்நூற்று' },
+      { number: 200, value: 'இருநூறு', beforeRemainderValue: 'இருநூற்று' },
+      { number: 100, value: 'நூறு', beforeRemainderValue: 'நூற்று' },
       { number: 99, value: 'தொண்ணூற்றி ஒன்பது' },
       { number: 98, value: 'தொண்ணூற்றி எட்டு' },
       { number: 97, value: 'தொண்ணூற்றி ஏழு' },
@@ -152,6 +192,8 @@ export default class Locale implements LocaleInterface {
       { number: 1, value: 'ஒன்று' },
       { number: 0, value: 'பூஜ்ஜியம்' },
     ],
+    ordinalComposition: 'last-token',
+    ordinalLastTokenForms: Object.fromEntries(THOUSAND_STEMS.map(([, stem]) => [stem + 'ம்', stem + 'த்தாவது'])),
     ordinalWordsMapping: [
       { number: 10000000, value: 'கோடியாவது' },
       { number: 100000, value: 'லட்சத்தாவது' },
@@ -263,7 +305,7 @@ export default class Locale implements LocaleInterface {
       { number: 4, value: 'நான்காவது' },
       { number: 3, value: 'மூன்றாவது' },
       { number: 2, value: 'இரண்டாவது' },
-      { number: 1, value: 'முதல்' },
+      { number: 1, value: 'முதல்', compoundValue: 'ஒன்றாவது' },
       { number: 0, value: 'பூஜ்ஜியமாவது' },
     ],
     fractionDenominatorMapping: {
