@@ -2,6 +2,37 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.7.6](https://github.com/mastermunj/to-words/compare/v7.7.5...v7.7.6) (2026-12-31)
+
+
+### Bug Fixes
+
+* **as-IN:** correct Assamese hundreds and compound ordinals ([#2628](https://github.com/mastermunj/to-words/issues/2628)) ([8c6e13b](https://github.com/mastermunj/to-words/commit/8c6e13b10ef23d345f8f62e1d7a225e53954ca6e))
+* **bn:** correct compound ordinals and the Indian rupee symbol ([#2627](https://github.com/mastermunj/to-words/issues/2627)) ([905a9aa](https://github.com/mastermunj/to-words/commit/905a9aaf55072ec85c4011e5f4abfb7e13844255))
+* correct Italian and French large-scale ordinals ([#2621](https://github.com/mastermunj/to-words/issues/2621)) ([b6c59c0](https://github.com/mastermunj/to-words/commit/b6c59c05ed696cadcf8c33f235e12d59110e5f31))
+* disambiguate Swahili and Igbo numbers and add locale audits ([#2622](https://github.com/mastermunj/to-words/issues/2622)) ([ddb9e11](https://github.com/mastermunj/to-words/commit/ddb9e1154091883c8d102915c5d301525202af55))
+* **docs:** distinguish grouped digits from the playground locale default ([#2638](https://github.com/mastermunj/to-words/issues/2638)) ([1e5297a](https://github.com/mastermunj/to-words/commit/1e5297a906c9f4f1d4a43c71deebacd347e2fe13))
+* **fa-IR:** respect custom currency units and precision ([#2637](https://github.com/mastermunj/to-words/issues/2637)) ([ea27625](https://github.com/mastermunj/to-words/commit/ea276251ef98c44d6c140ecb8b734cfeabb63347))
+* **fa-IR:** use یکم instead of اول in compound ordinals (بیست و یکم) ([#2619](https://github.com/mastermunj/to-words/issues/2619)) ([1e49298](https://github.com/mastermunj/to-words/commit/1e49298dc8e46e7dfa4ded565adbbdfe2b049413))
+* **fi-FI:** write compound numbers as one word (Kolmekymmentäviisi) ([#2609](https://github.com/mastermunj/to-words/issues/2609)) ([ec49744](https://github.com/mastermunj/to-words/commit/ec49744a03aa0f148ea8f859a381d973ab86ae14))
+* **fr:** drop "Un" from the ordinals of a million, a billion and a trillion ([#2618](https://github.com/mastermunj/to-words/issues/2618)) ([4f98f99](https://github.com/mastermunj/to-words/commit/4f98f9981ea7f6e9b48d90ef48042862586dae6b))
+* **gu-IN:** use પૈસો for one paisa in Gujarati currency amounts ([#2626](https://github.com/mastermunj/to-words/issues/2626)) ([947c136](https://github.com/mastermunj/to-words/commit/947c1366c6555a3beaeedfc05ec0171d64f1f19c))
+* **hi-IN:** correct the spelling of 51 (इक्यावन) ([#2623](https://github.com/mastermunj/to-words/issues/2623)) ([3b7107f](https://github.com/mastermunj/to-words/commit/3b7107f749d105cbed55cb50c0de07ad2fb3e928))
+* **hi-IN:** standardize number spellings and correct compound ordinals ([#2624](https://github.com/mastermunj/to-words/issues/2624)) ([7c952a4](https://github.com/mastermunj/to-words/commit/7c952a4d48b73a910bb468f07834642ad1bb248a))
+* **hu-HU:** write compound numbers as one word, with hyphens above 2000 (Kétezer-Egy) ([#2610](https://github.com/mastermunj/to-words/issues/2610)) ([7415692](https://github.com/mastermunj/to-words/commit/741569252120e009803f9c29c9db28d531ea41f8))
+* **kn-IN:** correct Kannada ordinals for zero, compound numbers and crores ([#2631](https://github.com/mastermunj/to-words/issues/2631)) ([4431d31](https://github.com/mastermunj/to-words/commit/4431d310cd17d993eeb4cbf91ce8ef6b8bc55b21))
+* **ml-IN:** correct Malayalam currency wording and ordinals ending in 900 ([#2632](https://github.com/mastermunj/to-words/issues/2632)) ([62c4dfd](https://github.com/mastermunj/to-words/commit/62c4dfdf5b1d16bb9df6b25aefacd7e33616a5b6))
+* **mr-IN:** correct Marathi cardinal and ordinal spellings ([#2625](https://github.com/mastermunj/to-words/issues/2625)) ([ac4aae7](https://github.com/mastermunj/to-words/commit/ac4aae7e875091573f613100ec957d6183d9af25))
+* **nl:** keep "een" inside a multiplier in ordinals (Honderdeenduizendste) ([#2613](https://github.com/mastermunj/to-words/issues/2613)) ([00edd8f](https://github.com/mastermunj/to-words/commit/00edd8f08da5b9fadd9c36befe653832689a56f5))
+* omit Minus for negative currency amounts that round to zero ([#2611](https://github.com/mastermunj/to-words/issues/2611)) ([2609063](https://github.com/mastermunj/to-words/commit/2609063b069a16829813dad5844e518808221f13))
+* omit the minus sign when ignoreDecimal truncates a number to zero ([#2635](https://github.com/mastermunj/to-words/issues/2635)) ([f83e6df](https://github.com/mastermunj/to-words/commit/f83e6df4c0f35aa1b4721e11791c56197b30503b))
+* **or-IN:** correct Odia hundred forms and compound ordinals ([#2629](https://github.com/mastermunj/to-words/issues/2629)) ([d839157](https://github.com/mastermunj/to-words/commit/d839157e1891a09337d3b17525f29a26b5dde5b1))
+* **pa-IN:** correct Punjabi number spellings and ordinal forms ([#2630](https://github.com/mastermunj/to-words/issues/2630)) ([b8d240d](https://github.com/mastermunj/to-words/commit/b8d240dc5f3edf9313f21f292f4b1968013eb502))
+* parse hexadecimal inputs containing e or E as integers ([#2636](https://github.com/mastermunj/to-words/issues/2636)) ([6bf1374](https://github.com/mastermunj/to-words/commit/6bf1374c4ea4a9933d231a74d1c9552c41c7f1b0))
+* **ta-IN:** correct Tamil number forms, ordinals and currency ([#2633](https://github.com/mastermunj/to-words/issues/2633)) ([0b78bff](https://github.com/mastermunj/to-words/commit/0b78bffedf7390f637b8746d8f91aebbc11394e1))
+* **te-IN:** correct Telugu ordinals, negative numbers and decimal readings ([#2634](https://github.com/mastermunj/to-words/issues/2634)) ([78092f2](https://github.com/mastermunj/to-words/commit/78092f2f5c73c7aebc7753022318ce675eb9743d))
+* use the locale digit style when a fraction has no denominator mapping ([#2639](https://github.com/mastermunj/to-words/issues/2639)) ([a29cd47](https://github.com/mastermunj/to-words/commit/a29cd479e656655636578db647a3627baa3ea922))
+
 ## [7.7.5](https://github.com/mastermunj/to-words/compare/v7.7.4...v7.7.5) (2026-12-22)
 
 
