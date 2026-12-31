@@ -46,6 +46,11 @@ const GLUE_HYPHEN = '\uE001';
 // No "y": French writes «de yens», «de yaourts» (y-initial words take no elision).
 const VOWEL_INITIAL = /^[aeiouàâäéèêëîïôöùûüœæ]/iu;
 
+// Validated hexadecimal integers can contain e or E without an exponent.
+function isIntegerLiteral(input: string): boolean {
+  return !/[.eE]/.test(input) || /^0x/i.test(input);
+}
+
 /**
  * True when the number is one additive component: a unit, a teen, a round ten or a round hundred,
  * optionally times one power of 1000 with nothing below it (100, 20, 15, 100 000, 2 000 000).
@@ -1291,7 +1296,7 @@ export class ToWordsCore {
 
     // Integer strings are both common and exactly representable by BigInt, including
     // the hexadecimal/octal/binary forms already accepted by Number().
-    if (typeof number === 'string' && !input.includes('.') && !/[eE]/.test(input)) {
+    if (typeof number === 'string' && isIntegerLiteral(input)) {
       const integer = BigInt(input);
       return {
         isNegative: integer < BIGINT_0,
@@ -1389,7 +1394,7 @@ export class ToWordsCore {
       fractionalPart = '';
     } else if (typeof number === 'string') {
       const input = number.trim();
-      if (!input.includes('.') && !/[eE]/.test(input)) {
+      if (isIntegerLiteral(input)) {
         const integer = BigInt(input);
         isNegativeNumber = integer < BIGINT_0;
         integerPart = isNegativeNumber ? -integer : integer;
