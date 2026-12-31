@@ -239,6 +239,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true,
 });
 
 const testOrdinals: [number, string][] = [
+  [0, 'ಶೂನ್ಯನೇ'],
   [1, 'ಮೊದಲನೇ'],
   [2, 'ಎರಡನೇ'],
   [3, 'ಮೂರನೇ'],
@@ -250,11 +251,26 @@ const testOrdinals: [number, string][] = [
   [25, 'ಇಪ್ಪತ್ತೈದನೇ'],
   [50, 'ಐವತ್ತನೇ'],
   [55, 'ಐವತ್ತೈದನೇ'],
+  [60, 'ಅರುವತ್ತನೇ'],
+  [80, 'ಎಂಭತ್ತನೇ'],
   [99, 'ತೊಂಬತ್ತೊಂಬತ್ತನೇ'],
   [100, 'ನೂರನೇ'],
+  [101, 'ನೂರ ಒಂದನೇ'],
+  [102, 'ನೂರ ಎರಡನೇ'],
+  [111, 'ನೂರ ಹನ್ನೊಂದನೇ'],
+  [121, 'ನೂರ ಇಪ್ಪತ್ತೊಂದನೇ'],
   [123, 'ನೂರ ಇಪ್ಪತ್ತಮೂರನೇ'],
+  [201, 'ಇನ್ನೂರ ಒಂದನೇ'],
+  [901, 'ಒಂಬೈನೂರ ಒಂದನೇ'],
   [1000, 'ಸಾವಿರನೇ'],
-  [1001, 'ಸಾವಿರದ ಮೊದಲನೇ'],
+  [1001, 'ಸಾವಿರದ ಒಂದನೇ'],
+  [1101, 'ಸಾವಿರದ ನೂರ ಒಂದನೇ'],
+  [100000, 'ಒಂದು ಲಕ್ಷನೇ'],
+  [100001, 'ಒಂದು ಲಕ್ಷದ ಒಂದನೇ'],
+  [10000000, 'ಒಂದು ಕೋಟಿಯನೇ'],
+  [10000001, 'ಒಂದು ಕೋಟಿ ಒಂದನೇ'],
+  [10100000, 'ಒಂದು ಕೋಟಿ ಒಂದು ಲಕ್ಷನೇ'],
+  [20000000, 'ಎರಡು ಕೋಟಿಯನೇ'],
 ];
 
 describe('Test Ordinals', () => {
@@ -346,6 +362,26 @@ describe('Invalid Input Tests', () => {
 });
 
 describe('Functional helpers (locale-level)', () => {
+  test('preserves Kannada cardinal spellings and crore before a remainder', () => {
+    expect(localeToWords(60)).toBe('ಅರುವತ್ತು');
+    expect(localeToWords(80)).toBe('ಎಂಭತ್ತು');
+    expect(localeToWords(10100000)).toBe('ಒಂದು ಕೋಟಿ ಒಂದು ಲಕ್ಷ');
+  });
+
+  test('uses ordinal endings for string and BigInt inputs', () => {
+    expect(localeToOrdinal('0')).toBe('ಶೂನ್ಯನೇ');
+    expect(localeToOrdinal('101')).toBe('ನೂರ ಒಂದನೇ');
+    expect(localeToOrdinal(1000000000n)).toBe('ನೂರು ಕೋಟಿಯನೇ');
+  });
+
+  test('uses cardinal words for rupees and paise, including after rounding', () => {
+    expect(localeToCurrency('1.01')).toBe('ಒಂದು ರೂಪಾಯಿ ಮತ್ತು ಒಂದು ಪೈಸೆ');
+    expect(localeToCurrency('2.01')).toBe('ಎರಡು ರೂಪಾಯಿಗಳು ಮತ್ತು ಒಂದು ಪೈಸೆ');
+    expect(localeToCurrency('0.01', { ignoreZeroCurrency: true })).toBe('ಒಂದು ಪೈಸೆ');
+    expect(localeToCurrency('1.995')).toBe('ಎರಡು ರೂಪಾಯಿಗಳು');
+    expect(localeToCurrency('10000000.50')).toBe('ಒಂದು ಕೋಟಿ ರೂಪಾಯಿಗಳು ಮತ್ತು ಐವತ್ತು ಪೈಸೆಗಳು');
+  });
+
   test('toWords() matches new ToWords().convert()', () => {
     const tw = new LocaleToWords();
     expect(localeToWords(1)).toBe(tw.convert(1));
@@ -386,20 +422,22 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('falls back to the default grouped reading for 7 decimal places', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
       'ಒಂದು ದಶಾಂಶ ಹನ್ನೆರಡು ಲಕ್ಷದ ಮೂವತ್ತನಾಲ್ಕು ಸಾವಿರದ ಐನೂರ ಅರುವತ್ತೇಳು',
     );
     expect(toWords.convert(1.1234567)).toBe('ಒಂದು ದಶಾಂಶ ಹನ್ನೆರಡು ಲಕ್ಷದ ಮೂವತ್ತನಾಲ್ಕು ಸಾವಿರದ ಐನೂರ ಅರುವತ್ತೇಳು');
   });
-
-  test('digit-by-digit style works without decimalStyle option', () => {
-    expect(toWords.convert(1.5)).toBe('ಒಂದು ದಶಾಂಶ ಐದು');
-    expect(toWords.convert(0.05)).toBe('ಶೂನ್ಯ ದಶಾಂಶ ಶೂನ್ಯ ಐದು');
-  });
 });
 
 describe('Output style options', () => {
+  test('groups decimal digits by default and preserves leading zeros', () => {
+    expect(toWords.convert(1.5)).toBe('ಒಂದು ದಶಾಂಶ ಐದು');
+    expect(toWords.convert(2.35)).toBe('ಎರಡು ದಶಾಂಶ ಮೂವತ್ತೈದು');
+    expect(toWords.convert(2.35, { decimalStyle: 'digit-by-digit' })).toBe('ಎರಡು ದಶಾಂಶ ಮೂರು ಐದು');
+    expect(toWords.convert(0.05)).toBe('ಶೂನ್ಯ ದಶಾಂಶ ಶೂನ್ಯ ಐದು');
+  });
+
   const styled = new ToWords({ localeCode });
   // hyphenate applies to English only, so the output is unchanged.
   // This script has no capital letters, so every casing leaves the output unchanged.

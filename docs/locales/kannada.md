@@ -9,9 +9,9 @@ head:
 
 # Kannada Number to Words in JavaScript (kn-IN)
 
-Use `kn-IN` when your application needs Kannada number words with Indian number scale (lakh, crore) and Rupee currency.
+Use `kn-IN` to write numbers and Indian rupee amounts in Kannada. It follows the Indian numbering system with lakh and crore.
 
-> **Locale codes:** `kn-IN` · **Numbering system:** Indian · **Currency:** ರೂಪಾಯಿ (Rupee) / ಪೈಸೆ (Paise) · **Script:** Kannada
+> **Locale code:** `kn-IN` · **Numbering system:** Indian · **Currency:** INR (₹) · **Script:** Kannada
 
 ## Install
 
@@ -26,23 +26,51 @@ import { ToWords } from 'to-words';
 
 const tw = new ToWords({ localeCode: 'kn-IN' });
 
-tw.convert(100);
-tw.convert(100000); // one lakh
-tw.convert(10000000); // one crore
+tw.convert(0); // "ಶೂನ್ಯ"
+tw.convert(100); // "ನೂರು"
+tw.convert(101); // "ನೂರ ಒಂದು"
+tw.convert(100000); // "ಒಂದು ಲಕ್ಷ"
+tw.convert(10000000); // "ಒಂದು ಕೋಟಿ"
+tw.convert(10100000); // "ಒಂದು ಕೋಟಿ ಒಂದು ಲಕ್ಷ"
 ```
 
-## Currency - Rupee / Paise
+## Indian Rupees and Paise
+
+The converter uses `ರೂಪಾಯಿ` for one rupee and `ರೂಪಾಯಿಗಳು` for multiple rupees. It uses `ಪೈಸೆ` for one paisa and `ಪೈಸೆಗಳು` for multiple paise.
 
 ```js
-tw.convert(1234.56, { currency: true });
-tw.convert('500.00', { currency: true, includeZeroFractional: true });
+import { toCurrency } from 'to-words/kn-IN';
+
+toCurrency('1.01'); // "ಒಂದು ರೂಪಾಯಿ ಮತ್ತು ಒಂದು ಪೈಸೆ"
+toCurrency('2.50'); // "ಎರಡು ರೂಪಾಯಿಗಳು ಮತ್ತು ಐವತ್ತು ಪೈಸೆಗಳು"
+toCurrency('500.00', { includeZeroFractional: true }); // "ಐನೂರು ರೂಪಾಯಿಗಳು ಮತ್ತು ಶೂನ್ಯ ಪೈಸೆಗಳು"
+```
+
+## Decimal Numbers
+
+By default, the converter reads the fractional part of 2.35 as 35. Use `decimalStyle: 'digit-by-digit'` to read the 3 and 5 separately.
+
+```js
+import { toWords } from 'to-words/kn-IN';
+
+toWords(2.35); // "ಎರಡು ದಶಾಂಶ ಮೂವತ್ತೈದು"
+toWords(2.35, { decimalStyle: 'digit-by-digit' }); // "ಎರಡು ದಶಾಂಶ ಮೂರು ಐದು"
 ```
 
 ## Ordinal Numbers
 
+The standalone ordinal for 1 is `ಮೊದಲನೇ`. When one is a separate word at the end of a larger number, as in 101 or 1,001, it becomes `ಒಂದನೇ`. Numbers like 21 have a single-word ordinal. Exact multiples of a crore end in `ಕೋಟಿಯನೇ`.
+
 ```js
-tw.toOrdinal(1);
-tw.toOrdinal(10);
+import { toOrdinal } from 'to-words/kn-IN';
+
+toOrdinal(0); // "ಶೂನ್ಯನೇ"
+toOrdinal(1); // "ಮೊದಲನೇ"
+toOrdinal(21); // "ಇಪ್ಪತ್ತೊಂದನೇ"
+toOrdinal(101); // "ನೂರ ಒಂದನೇ"
+toOrdinal(1001); // "ಸಾವಿರದ ಒಂದನೇ"
+toOrdinal(10000000); // "ಒಂದು ಕೋಟಿಯನೇ"
+toOrdinal(10000001); // "ಒಂದು ಕೋಟಿ ಒಂದನೇ"
 ```
 
 ## Tree-shakeable (single-locale) import
@@ -50,15 +78,16 @@ tw.toOrdinal(10);
 ```js
 import { toWords, toCurrency, toOrdinal } from 'to-words/kn-IN';
 
-toWords(100000);
-toCurrency(999.99);
+toWords(201); // "ಇನ್ನೂರ ಒಂದು"
+toCurrency('0.01', { ignoreZeroCurrency: true }); // "ಒಂದು ಪೈಸೆ"
+toOrdinal(201); // "ಇನ್ನೂರ ಒಂದನೇ"
 ```
 
 ## Locale Codes
 
-| Locale code | Country | Currency  | Notes                        |
-| ----------- | ------- | --------- | ---------------------------- |
-| `kn-IN`     | India   | ರೂಪಾಯಿ / ಪೈಸೆ | Indian scale; Kannada script |
+| Locale code | Country | Currency | Notes                        |
+| ----------- | ------- | -------- | ---------------------------- |
+| `kn-IN`     | India   | INR (₹)  | Indian scale, Kannada script |
 
 ## Related
 

@@ -152,8 +152,10 @@ export default class Locale implements LocaleInterface {
     // K: hundreds are single words (ಇನ್ನೂರು, ಮುನ್ನೂರು) with a short form before more (ನೂರ ಒಂದು);
     // a lone hundred or thousand has no «one».
     ignoreOneForWords: ['ನೂರು', 'ಒಂಬೈನೂರು', 'ಎಂಟುನೂರು', 'ಏಳುನೂರು', 'ಆರುನೂರು', 'ಐನೂರು', 'ನಾನೂರು', 'ಮುನ್ನೂರು', 'ಇನ್ನೂರು', 'ಸಾವಿರ'],
+    // Standalone 1st uses ಮೊದಲನೇ, while a separate final one uses ಒಂದನೇ (101st → ನೂರ ಒಂದನೇ).
+    ordinalExactWordsMapping: [{ number: 1, value: 'ಮೊದಲನೇ' }],
     ordinalWordsMapping: [
-      { number: 10000000, value: 'ಕೋಟಿನೇ' },
+      { number: 10000000, value: 'ಕೋಟಿಯನೇ' },
       { number: 100000, value: 'ಲಕ್ಷನೇ' },
       { number: 1000, value: 'ಸಾವಿರನೇ' },
       { number: 900, value: 'ಒಂಬೈನೂರನೇ' },
@@ -263,7 +265,8 @@ export default class Locale implements LocaleInterface {
       { number: 4, value: 'ನಾಲ್ಕನೇ' },
       { number: 3, value: 'ಮೂರನೇ' },
       { number: 2, value: 'ಎರಡನೇ' },
-      { number: 1, value: 'ಮೊದಲನೇ' },
+      { number: 1, value: 'ಒಂದನೇ' },
+      { number: 0, value: 'ಶೂನ್ಯನೇ' },
     ],
     fractionDenominatorMapping: {
       1: { singular: 'ದಶಾಂಶ', plural: 'ದಶಾಂಶ' },
