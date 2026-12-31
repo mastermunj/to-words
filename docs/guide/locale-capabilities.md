@@ -9,7 +9,7 @@ description: Generated, machine-verifiable feature support for every to-words lo
 
 This reference is generated from the locale configurations shipped by the package. It is checked in CI, so the documentation and runtime manifest cannot silently drift apart.
 
-**138 locales** · **138 ordinal** · **101 fraction style** · **41 cardinal gender** · **27 ordinal gender** · **2 formal numeral locales**
+**139 locales** · **139 ordinal** · **102 fraction style** · **41 cardinal gender** · **27 ordinal gender** · **2 formal numeral locales**
 
 ## Programmatic Usage
 
