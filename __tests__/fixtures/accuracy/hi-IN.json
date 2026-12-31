@@ -1,0 +1,135 @@
+{
+  "locale": "hi-IN",
+  "sources": {
+    "chd": {
+      "title": "Central Hindi Directorate (2024), sections 4.1–4.2, p. 35",
+      "url": "https://chd.education.gov.in/sites/default/files/devanagarilipiandhindivartanikamankikaran.pdf#page=46",
+      "accessed": "2026-12-31"
+    },
+    "amendment-44": {
+      "title": "High Court of Chhattisgarh, 2012:CGHC:2038, p. 6 (चौवालीसवाँ संशोधन)",
+      "url": "https://highcourt.cg.gov.in/hcbspjudgement/judgements_web_hindi/WP%28C%29848_11%2827.01.12%29.pdf#page=6",
+      "accessed": "2026-12-31"
+    },
+    "amendment-91": {
+      "title": "Legislative Department of India, Constitution (Ninety-first Amendment) Act, 2003",
+      "url": "https://www.legislative.gov.in/static/uploads/2025/07/c1fc3d01a3ca9b74121721257e4e738d.pdf#page=1",
+      "accessed": "2026-12-31"
+    },
+    "amendment-101": {
+      "title": "Legislative Department of India, Constitution (One Hundred and First Amendment) Act, 2016",
+      "url": "https://www.legislative.gov.in/static/uploads/2025/07/8b32d6520e976f52efdc700d321ecf9b.pdf#page=2",
+      "accessed": "2026-12-31"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-5",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "5",
+      "expected": "पाँच",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "cardinal-44",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "44",
+      "expected": "चौवालीस",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "cardinal-51",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "51",
+      "expected": "इक्यावन",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "cardinal-91",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "91",
+      "expected": "इक्यानवे",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "ordinal-5",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "5",
+      "expected": "पाँचवाँ",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "ordinal-7",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "7",
+      "expected": "सातवाँ",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "chd"
+      ]
+    },
+    {
+      "id": "ordinal-44",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "44",
+      "expected": "चौवालीसवाँ",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "amendment-44"
+      ]
+    },
+    {
+      "id": "ordinal-91",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "91",
+      "expected": "इक्यानवेवाँ",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "amendment-91"
+      ]
+    },
+    {
+      "id": "ordinal-101",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "101",
+      "expected": "एक सौ एकवाँ",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "amendment-101"
+      ]
+    }
+  ]
+}
