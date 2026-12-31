@@ -1545,6 +1545,11 @@ export class ToWordsCore {
     this.assertWithinRange(mainAmount, 'currency', options.rangeMode ?? 'strict', locale);
 
     const unitWords = (amount: bigint): string[] => {
+      // A form given for the whole amount wins over splitting it.
+      const amountNum = amount <= BIGINT_MAX_SAFE ? Number(amount) : -1;
+      if (amountNum !== -1 && currencyOptions.numberSpecificForms?.[amountNum]) {
+        return [currencyOptions.numberSpecificForms[amountNum]];
+      }
       const split = this.splitTrailingOneOrTwo(amount, localeConfig, currencyOptions);
       if (split) {
         // ar مئة دينار ودينار واحد, but مئة ألف وألفا دينار: only a units split repeats the noun.
@@ -1552,10 +1557,6 @@ export class ToWordsCore {
           ? unitWords(split.head)
           : this.convertInternal(split.head, false, undefined, locale, gender, useAnd);
         return [...head, localeConfig.texts.and, ...unitWords(split.tail)];
-      }
-      const amountNum = amount <= BIGINT_MAX_SAFE ? Number(amount) : -1;
-      if (amountNum !== -1 && currencyOptions.numberSpecificForms?.[amountNum]) {
-        return [currencyOptions.numberSpecificForms[amountNum]];
       }
       // Determine if the main currency should be in singular form
       // e.g. 1 Dollar Only instead of 1 Dollars Only
