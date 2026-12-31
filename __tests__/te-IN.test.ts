@@ -490,10 +490,8 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to grouped digits for unmapped decimal length (7 places)', () => {
-    expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
-      'ఒకటి పాయింట్ పన్నెండు లక్షల ముప్పై నాలుగు వేల ఐదు వందల అరవై ఏడు',
-    );
+  test('reads individual digits when the fraction has no denominator mapping', () => {
+    expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe('ఒకటి పాయింట్ ఒకటి రెండు మూడు నాలుగు ఐదు ఆరు ఏడు');
     expect(toWords.convert(1.1234567)).toBe('ఒకటి పాయింట్ ఒకటి రెండు మూడు నాలుగు ఐదు ఆరు ఏడు');
   });
 

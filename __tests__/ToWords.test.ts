@@ -13,6 +13,15 @@ import {
   NumberOutOfRangeError,
 } from '../src/ToWords';
 
+describe('Fraction fallback', () => {
+  test.each(['ja-JP', 'zh-CN', 'zh-TW', 'yue-HK'] as const)('%s falls back to individual digits', (localeCode) => {
+    const tw = new ToWords({ localeCode });
+    const input = '1.25';
+    expect(tw.convert(input, { decimalStyle: 'fraction' })).toBe(tw.convert(input, { decimalStyle: 'digit-by-digit' }));
+    expect(tw.convert(input, { decimalStyle: 'digit' })).not.toBe(tw.convert(input));
+  });
+});
+
 describe('Wrong Locale', () => {
   const localeCode = 'xx-XX';
   test(`With Locale: ${localeCode}`, () => {

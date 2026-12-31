@@ -526,9 +526,9 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('keeps the grouped fraction fallback for an unmapped length (7 places)', () => {
+  test('reads individual digits when the fraction has no denominator mapping', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
-      'ஒன்று புள்ளி பன்னிரண்டு லட்சத்து முப்பத்தி நான்கு ஆயிரத்து ஐநூற்று அறுபத்தி ஏழு',
+      'ஒன்று புள்ளி ஒன்று இரண்டு மூன்று நான்கு ஐந்து ஆறு ஏழு',
     );
     expect(toWords.convert(1.1234567)).toBe('ஒன்று புள்ளி ஒன்று இரண்டு மூன்று நான்கு ஐந்து ஆறு ஏழு');
   });
