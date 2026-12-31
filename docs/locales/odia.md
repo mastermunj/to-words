@@ -9,9 +9,9 @@ head:
 
 # Odia Number to Words in JavaScript (or-IN)
 
-Use `or-IN` when your application needs Odia number words with Indian number scale (lakh, crore) and Rupee currency.
+Use `or-IN` to write numbers and Indian rupee amounts in Odia. It follows the Indian numbering system with lakh and crore.
 
-> **Locale codes:** `or-IN` · **Numbering system:** Indian · **Currency:** ଟଙ୍କା (Tanka) / ପଇସା (Paisa) · **Script:** Odia
+> **Locale code:** `or-IN` · **Numbering system:** Indian · **Currency:** INR (₹) · **Script:** Odia
 
 ## Install
 
@@ -21,28 +21,56 @@ npm install to-words
 
 ## Basic Conversion
 
+Odia uses `ଶହେ` for exactly 100, including the last 100 in 1,100. Numbers such as 101 and 200 use `ଶହ` with a multiplier.
+
 ```js
 import { ToWords } from 'to-words';
 
 const tw = new ToWords({ localeCode: 'or-IN' });
 
-tw.convert(100);
-tw.convert(100000); // one lakh
-tw.convert(10000000); // one crore
+tw.convert(100); // "ଶହେ"
+tw.convert(101); // "ଏକ ଶହ ଏକ"
+tw.convert(200); // "ଦୁଇ ଶହ"
+tw.convert(1100); // "ଏକ ହଜାର ଶହେ"
+tw.convert(100000); // "ଏକ ଲକ୍ଷ"
+tw.convert(10000000); // "ଏକ କୋଟି"
 ```
 
-## Currency - Tanka / Paisa
+## Indian Rupees and Paise
+
+Odia uses `ଟଙ୍କା` for rupees and `ପଇସା` for paise. Both unit names stay the same for singular and plural amounts.
 
 ```js
-tw.convert(1234.56, { currency: true });
-tw.convert('500.00', { currency: true, includeZeroFractional: true });
+import { toCurrency } from 'to-words/or-IN';
+
+toCurrency('100.01'); // "ଶହେ ଟଙ୍କା ଏବଂ ଏକ ପଇସା"
+toCurrency('1234.56'); // "ଏକ ହଜାର ଦୁଇ ଶହ ଚଉତିରିଶି ଟଙ୍କା ଏବଂ ଛପନ ପଇସା"
+toCurrency('500.00', { includeZeroFractional: true }); // "ପାଞ୍ଚ ଶହ ଟଙ୍କା ଏବଂ ଶୂନ ପଇସା"
+```
+
+## Decimal Numbers
+
+By default, the converter reads the fractional part of 2.35 as 35. Use `decimalStyle: 'digit-by-digit'` to read the 3 and 5 separately.
+
+```js
+import { toWords } from 'to-words/or-IN';
+
+toWords(2.35); // "ଦୁଇ ଦଶମିକ ପଞ୍ଚତିରିଶି"
+toWords(2.35, { decimalStyle: 'digit-by-digit' }); // "ଦୁଇ ଦଶମିକ ତିନି ପାଞ୍ଚ"
 ```
 
 ## Ordinal Numbers
 
+The ordinals for 1 through 10 have special standalone forms. When a larger number ends with a separate word for 1 through 10, that word takes the suffix `ତମ`.
+
 ```js
-tw.toOrdinal(1);
-tw.toOrdinal(10);
+import { toOrdinal } from 'to-words/or-IN';
+
+toOrdinal(1); // "ପ୍ରଥମ"
+toOrdinal(100); // "ଶତତମ"
+toOrdinal(101); // "ଏକ ଶହ ଏକତମ"
+toOrdinal(105); // "ଏକ ଶହ ପାଞ୍ଚତମ"
+toOrdinal(1001); // "ଏକ ହଜାର ଏକତମ"
 ```
 
 ## Tree-shakeable (single-locale) import
@@ -50,15 +78,16 @@ tw.toOrdinal(10);
 ```js
 import { toWords, toCurrency, toOrdinal } from 'to-words/or-IN';
 
-toWords(100000);
-toCurrency(999.99);
+toWords(100000); // "ଏକ ଲକ୍ଷ"
+toCurrency('0.01', { ignoreZeroCurrency: true }); // "ଏକ ପଇସା"
+toOrdinal(10); // "ଦଶମ"
 ```
 
 ## Locale Codes
 
-| Locale code | Country | Currency  | Notes                     |
-| ----------- | ------- | --------- | ------------------------- |
-| `or-IN`     | India   | ଟଙ୍କା / ପଇସା | Indian scale; Odia script |
+| Locale code | Country | Currency | Notes                     |
+| ----------- | ------- | -------- | ------------------------- |
+| `or-IN`     | India   | INR (₹)  | Indian scale, Odia script |
 
 ## Related
 
