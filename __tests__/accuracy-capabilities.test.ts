@@ -909,6 +909,20 @@ describe('ordinalScaleStemsMaxScale', () => {
   });
 });
 
+describe('fractionalUnitConnector', () => {
+  test('overrides the currency connector independently of fractions and other locales', () => {
+    const custom = variant(EnUs, ({ currency }) => ({ currency: { ...currency, fractionalUnitConnector: 'Plus' } }));
+    const original = new ToWordsCore().setLocale(EnUs, 'en-US');
+    expect(custom.convert('1.01', { currency: true })).toBe('One Dollar Plus One Cent Only');
+    expect(custom.convert('1.00', { currency: true, includeZeroFractional: true })).toBe(
+      'One Dollar Plus Zero Cents Only',
+    );
+    expect(custom.convert('0.01', { currency: true, ignoreZeroCurrency: true })).toBe('One Cent Only');
+    expect(custom.convert(1.5, { decimalStyle: 'fraction' })).toBe(original.convert(1.5, { decimalStyle: 'fraction' }));
+    expect(original.convert('1.01', { currency: true })).toBe('One Dollar And One Cent Only');
+  });
+});
+
 describe('multiplierPhrasesBeforeRemainder', () => {
   test('a fused multiplier phrase takes its joining form when more follows (ml)', () => {
     const malayalam = new ToWordsCore().setLocale(MlIn, 'ml-IN');

@@ -126,11 +126,11 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ`],
     ['123', `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ`],
-    ['123.0', `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ ഉം പൂജ്യം പൈസ`],
-    ['123.00', `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ ഉം പൂജ്യം പൈസ`],
-    ['0.00', `പൂജ്യം രൂപ ഉം പൂജ്യം പൈസ`],
-    ['-123.00', `മൈനസ് നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ ഉം പൂജ്യം പൈസ`],
-    ['37.68', `മുപ്പത്തി ഏഴ് രൂപ ഉം അറുപത്തി എട്ട് പൈസ`],
+    ['123.0', `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ പൂജ്യം പൈസ`],
+    ['123.00', `നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ പൂജ്യം പൈസ`],
+    ['0.00', `പൂജ്യം രൂപ പൂജ്യം പൈസ`],
+    ['-123.00', `മൈനസ് നൂറ്റി ഇരുപത്തി മൂന്ന് രൂപ പൂജ്യം പൈസ`],
+    ['37.68', `മുപ്പത്തി ഏഴ് രൂപ അറുപത്തി എട്ട് പൈസ`],
   ];
 
   test.concurrent.each(testIncludeZeroFractional)('convert %s => %s', (input, expected) => {
@@ -149,87 +149,70 @@ describe('Test Floats with options = {}', () => {
   });
 });
 
-const testFloatsWithCurrency: [number, string][] = [
-  [0.0, 'പൂജ്യം രൂപ'],
-  [0.04, 'പൂജ്യം രൂപ ഉം നാല് പൈസ'],
-  [0.0468, 'പൂജ്യം രൂപ ഉം അഞ്ച് പൈസ'],
-  [0.4, 'പൂജ്യം രൂപ ഉം നാൽപത് പൈസ'],
-  [0.63, 'പൂജ്യം രൂപ ഉം അറുപത്തി മൂന്ന് പൈസ'],
-  [0.973, 'പൂജ്യം രൂപ ഉം തൊണ്ണൂറ്റി ഏഴ് പൈസ'],
-  [0.999, 'ഒന്ന് രൂപ'],
-  [37.06, 'മുപ്പത്തി ഏഴ് രൂപ ഉം ആറ് പൈസ'],
-  [37.068, 'മുപ്പത്തി ഏഴ് രൂപ ഉം ഏഴ് പൈസ'],
-  [37.68, 'മുപ്പത്തി ഏഴ് രൂപ ഉം അറുപത്തി എട്ട് പൈസ'],
-  [37.683, 'മുപ്പത്തി ഏഴ് രൂപ ഉം അറുപത്തി എട്ട് പൈസ'],
+const testFloatsWithCurrency: [number, string, string][] = [
+  // Input, rounded amount, truncated amount
+  [0.0, 'പൂജ്യം രൂപ', 'പൂജ്യം രൂപ'],
+  [0.04, 'പൂജ്യം രൂപ നാല് പൈസ', 'പൂജ്യം രൂപ'],
+  [0.0468, 'പൂജ്യം രൂപ അഞ്ച് പൈസ', 'പൂജ്യം രൂപ'],
+  [0.4, 'പൂജ്യം രൂപ നാൽപത് പൈസ', 'പൂജ്യം രൂപ'],
+  [0.63, 'പൂജ്യം രൂപ അറുപത്തി മൂന്ന് പൈസ', 'പൂജ്യം രൂപ'],
+  [0.973, 'പൂജ്യം രൂപ തൊണ്ണൂറ്റി ഏഴ് പൈസ', 'പൂജ്യം രൂപ'],
+  [0.999, 'ഒരു രൂപ', 'പൂജ്യം രൂപ'],
+  [37.06, 'മുപ്പത്തി ഏഴ് രൂപ ആറ് പൈസ', 'മുപ്പത്തി ഏഴ് രൂപ'],
+  [37.068, 'മുപ്പത്തി ഏഴ് രൂപ ഏഴ് പൈസ', 'മുപ്പത്തി ഏഴ് രൂപ'],
+  [37.68, 'മുപ്പത്തി ഏഴ് രൂപ അറുപത്തി എട്ട് പൈസ', 'മുപ്പത്തി ഏഴ് രൂപ'],
+  [37.683, 'മുപ്പത്തി ഏഴ് രൂപ അറുപത്തി എട്ട് പൈസ', 'മുപ്പത്തി ഏഴ് രൂപ'],
 ];
 
-describe('Test Floats with options = { currency: true }', () => {
-  test.each(testFloatsWithCurrency)('convert %d => %s', (input, expected) => {
-    expect(toWords.convert(input as number, { currency: true })).toBe(expected);
+describe.each([false, true])('Currency with ignoreZeroCurrency = %s', (ignoreZeroCurrency) => {
+  const options = { currency: true, ignoreZeroCurrency };
+  const format = (amount: string) => (ignoreZeroCurrency ? amount.replace(/^പൂജ്യം രൂപ ?/, '') : amount);
+
+  test.each(testFloatsWithCurrency)('rounds %d to the nearest paisa', (input, rounded) => {
+    expect(toWords.convert(input, options)).toBe(format(rounded));
+  });
+
+  test.each(testFloatsWithCurrency)('truncates %d with ignoreDecimal', (input, _rounded, truncated) => {
+    expect(toWords.convert(input, { ...options, ignoreDecimal: true })).toBe(format(truncated));
   });
 });
 
-describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true }', () => {
-  const testFloatsWithCurrencyAndIgnoreZeroCurrency = cloneDeep(testFloatsWithCurrency);
-  testFloatsWithCurrencyAndIgnoreZeroCurrency[0][1] = '';
-  testFloatsWithCurrencyAndIgnoreZeroCurrency.map((row, i) => {
-    if (i === 0) {
-      row[1] = '';
-      return;
-    }
-    if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace(`പൂജ്യം രൂപ ഉം `, '');
-    }
+describe('Malayalam rupees and paise', () => {
+  test.each([
+    ['1', 'ഒരു രൂപ'],
+    ['1.01', 'ഒരു രൂപ ഒരു പൈസ'],
+    ['2.01', 'രണ്ട് രൂപ ഒരു പൈസ'],
+    ['-1.50', 'മൈനസ് ഒരു രൂപ അമ്പത് പൈസ'],
+    ['0.01', 'പൂജ്യം രൂപ ഒരു പൈസ'],
+    ['21.32', 'ഇരുപത്തി ഒന്ന് രൂപ മുപ്പത്തി രണ്ട് പൈസ'],
+    ['101.21', 'നൂറ്റി ഒന്ന് രൂപ ഇരുപത്തി ഒന്ന് പൈസ'],
+    ['1.005', 'ഒരു രൂപ ഒരു പൈസ'],
+    ['1.995', 'രണ്ട് രൂപ'],
+  ])('converts %s using the rounded unit amounts', (input, expected) => {
+    expect(localeToCurrency(input)).toBe(expected);
+    expect(toWords.convert(input, { currency: true })).toBe(expected);
   });
 
-  test.each(testFloatsWithCurrencyAndIgnoreZeroCurrency)('convert %d => %s', (input, expected) => {
-    expect(
-      toWords.convert(input as number, {
-        currency: true,
-        ignoreZeroCurrency: true,
-      }),
-    ).toBe(expected);
-  });
-});
-
-describe('Test Floats with options = { currency: true, ignoreDecimal: true }', () => {
-  const testFloatsWithCurrencyAndIgnoreDecimal = cloneDeep(testFloatsWithCurrency);
-  testFloatsWithCurrencyAndIgnoreDecimal.map((row) => {
-    if (row[0] === 0.999) {
-      row[1] = `പൂജ്യം രൂപ`;
-    } else {
-      row[1] = (row[1] as string).replace(new RegExp(` ഉം [\u0D00-\u0D7F ]+ പൈസ`), '');
-    }
+  test('keeps standalone one and uses the singular form for one paisa alone', () => {
+    expect(localeToWords(1)).toBe('ഒന്ന്');
+    expect(localeToCurrency('0.01', { ignoreZeroCurrency: true })).toBe('ഒരു പൈസ');
+    expect(localeToCurrency('1.01', { ignoreDecimal: true })).toBe('ഒരു രൂപ');
   });
 
-  test.each(testFloatsWithCurrencyAndIgnoreDecimal)('convert %d => %s', (input, expected) => {
-    expect(
-      toWords.convert(input as number, {
-        currency: true,
-        ignoreDecimal: true,
-      }),
-    ).toBe(expected);
-  });
-});
-
-describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true, ignoreDecimal: true }', () => {
-  const testFloatsWithCurrencyAndIgnoreZeroCurrencyAndIgnoreDecimals = cloneDeep(testFloatsWithCurrency);
-  testFloatsWithCurrencyAndIgnoreZeroCurrencyAndIgnoreDecimals[0][1] = '';
-  testFloatsWithCurrencyAndIgnoreZeroCurrencyAndIgnoreDecimals.map((row) => {
-    if (row[0] > 0 && row[0] < 1) {
-      row[1] = '';
-    }
-    row[1] = (row[1] as string).replace(new RegExp(` ഉം [\u0D00-\u0D7F ]+ പൈസ`), '');
+  test('includes zero paise without a conjunction when requested', () => {
+    expect(localeToCurrency('1.00', { includeZeroFractional: true })).toBe('ഒരു രൂപ പൂജ്യം പൈസ');
+    expect(localeToCurrency('0.999', { includeZeroFractional: 'always' })).toBe('ഒരു രൂപ പൂജ്യം പൈസ');
   });
 
-  test.each(testFloatsWithCurrencyAndIgnoreZeroCurrencyAndIgnoreDecimals)('convert %d => %s', (input, expected) => {
-    expect(
-      toWords.convert(input as number, {
-        currency: true,
-        ignoreZeroCurrency: true,
-        ignoreDecimal: true,
-      }),
-    ).toBe(expected);
+  test('keeps caller-supplied currency forms and the default connector', () => {
+    const currencyOptions = {
+      name: 'Token',
+      plural: 'Tokens',
+      symbol: '',
+      numberSpecificForms: { 1: 'One Token' },
+      fractionalUnit: { name: 'Part', plural: 'Parts', symbol: '', numberSpecificForms: { 1: 'One Part' } },
+    };
+    expect(localeToCurrency('1.01', { currencyOptions })).toBe('One Token ഉം One Part');
   });
 });
 
@@ -275,10 +258,14 @@ const testOrdinals: [number, string][] = [
   [199, 'നൂറ്റി തൊണ്ണൂറ്റി ഒൻപതാം'],
   [200, 'ഇരുന്നൂറാം'],
   [500, 'അഞ്ഞൂറാം'],
+  [899, 'എണ്ണൂറ്റി തൊണ്ണൂറ്റി ഒൻപതാം'],
+  [900, 'തൊള്ളായിരത്താം'],
+  [901, 'തൊള്ളായിരത്തി ഒന്നാം'],
   [1000, 'ആയിരത്താം'],
   [1001, 'ആയിരത്തി ഒന്നാം'],
   [1100, 'ആയിരത്തി നൂറാം'],
   [1234, 'ആയിരത്തി ഇരുന്നൂറ്റി മുപ്പത്തി നാലാം'],
+  [1900, 'ആയിരത്തി തൊള്ളായിരത്താം'],
   [2000, 'രണ്ടായിരത്താം'],
   [2001, 'രണ്ടായിരത്തി ഒന്നാം'],
   [3000, 'മൂവായിരത്താം'],
@@ -294,6 +281,7 @@ const testOrdinals: [number, string][] = [
   [90000, 'തൊണ്ണൂറായിരത്താം'],
   [100000, 'ഒരു ലക്ഷത്താം'],
   [100001, 'ഒരു ലക്ഷത്തി ഒന്നാം'],
+  [100900, 'ഒരു ലക്ഷത്തി തൊള്ളായിരത്താം'],
   [102000, 'ഒരു ലക്ഷത്തി രണ്ടായിരത്താം'],
   [1000000, 'പത്ത് ലക്ഷത്താം'],
   [10000000, 'ഒരു കോടിയാം'],
@@ -415,6 +403,12 @@ describe('Functional helpers (locale-level)', () => {
     expect(localeToWords(100)).toBe(tw.convert(100));
   });
 
+  test('changes only the ordinal ending of 900, including in larger numbers', () => {
+    expect(localeToWords(900)).toBe('തൊള്ളായിരം');
+    expect(localeToOrdinal('900')).toBe('തൊള്ളായിരത്താം');
+    expect(localeToOrdinal(10000900n)).toBe('ഒരു കോടി തൊള്ളായിരത്താം');
+  });
+
   test('toOrdinal() matches new ToWords().toOrdinal()', () => {
     const tw = new LocaleToWords();
     expect(localeToOrdinal(1)).toBe(tw.toOrdinal(1));
@@ -449,38 +443,36 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('falls back to the default grouped reading for 7 decimal places', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
       'ഒന്ന് പോയിന്റ് പന്ത്രണ്ട് ലക്ഷത്തി മുപ്പത്തി നാല് ആയിരത്തി അഞ്ഞൂറ്റി അറുപത്തി ഏഴ്',
     );
     expect(toWords.convert(1.1234567)).toBe('ഒന്ന് പോയിന്റ് പന്ത്രണ്ട് ലക്ഷത്തി മുപ്പത്തി നാല് ആയിരത്തി അഞ്ഞൂറ്റി അറുപത്തി ഏഴ്');
   });
-
-  test('digit-by-digit style works without decimalStyle option', () => {
-    expect(toWords.convert(1.5)).toBe('ഒന്ന് പോയിന്റ് അഞ്ച്');
-    expect(toWords.convert(0.05)).toBe('പൂജ്യം പോയിന്റ് പൂജ്യം അഞ്ച്');
-  });
 });
 
 describe('Output style options', () => {
+  test('groups decimal digits by default and preserves leading zeros', () => {
+    expect(toWords.convert(2.35)).toBe('രണ്ട് പോയിന്റ് മുപ്പത്തി അഞ്ച്');
+    expect(toWords.convert(2.35, { decimalStyle: 'digit-by-digit' })).toBe('രണ്ട് പോയിന്റ് മൂന്ന് അഞ്ച്');
+    expect(toWords.convert(1.5)).toBe('ഒന്ന് പോയിന്റ് അഞ്ച്');
+    expect(toWords.convert(0.05)).toBe('പൂജ്യം പോയിന്റ് പൂജ്യം അഞ്ച്');
+  });
+
   const styled = new ToWords({ localeCode });
   // hyphenate applies to English only, so the output is unchanged.
   // This script has no capital letters, so every casing leaves the output unchanged.
   const cases: [string, () => string, string][] = [
     ['default', () => styled.convert(21), 'ഇരുപത്തി ഒന്ന്'],
     ['hyphenate', () => styled.convert(21, { hyphenate: true }), 'ഇരുപത്തി ഒന്ന്'],
-    ["casing 'title'", () => styled.convert(21.5, { currency: true, casing: 'title' }), 'ഇരുപത്തി ഒന്ന് രൂപ ഉം അമ്പത് പൈസ'],
-    ["casing 'lower'", () => styled.convert(21.5, { currency: true, casing: 'lower' }), 'ഇരുപത്തി ഒന്ന് രൂപ ഉം അമ്പത് പൈസ'],
-    ["casing 'upper'", () => styled.convert(21.5, { currency: true, casing: 'upper' }), 'ഇരുപത്തി ഒന്ന് രൂപ ഉം അമ്പത് പൈസ'],
-    [
-      "casing 'natural'",
-      () => styled.convert(21.5, { currency: true, casing: 'natural' }),
-      'ഇരുപത്തി ഒന്ന് രൂപ ഉം അമ്പത് പൈസ',
-    ],
+    ["casing 'title'", () => styled.convert(21.5, { currency: true, casing: 'title' }), 'ഇരുപത്തി ഒന്ന് രൂപ അമ്പത് പൈസ'],
+    ["casing 'lower'", () => styled.convert(21.5, { currency: true, casing: 'lower' }), 'ഇരുപത്തി ഒന്ന് രൂപ അമ്പത് പൈസ'],
+    ["casing 'upper'", () => styled.convert(21.5, { currency: true, casing: 'upper' }), 'ഇരുപത്തി ഒന്ന് രൂപ അമ്പത് പൈസ'],
+    ["casing 'natural'", () => styled.convert(21.5, { currency: true, casing: 'natural' }), 'ഇരുപത്തി ഒന്ന് രൂപ അമ്പത് പൈസ'],
     [
       "casing 'sentence' with hyphenate",
       () => styled.convert(21.5, { currency: true, casing: 'sentence', hyphenate: true }),
-      'ഇരുപത്തി ഒന്ന് രൂപ ഉം അമ്പത് പൈസ',
+      'ഇരുപത്തി ഒന്ന് രൂപ അമ്പത് പൈസ',
     ],
     ['ordinal', () => styled.toOrdinal(21), 'ഇരുപത്തി ഒന്നാം'],
     [

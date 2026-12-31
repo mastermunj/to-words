@@ -1521,6 +1521,7 @@ export class ToWordsCore {
     const useAnd = options.useAnd ?? localeConfig.useAndByDefault;
 
     const currencyOptions = options.currencyOptions ?? localeConfig.currency;
+    const fractionalUnitConnector = currencyOptions.fractionalUnitConnector ?? localeConfig.texts.and;
     const precision = currencyOptions.precision ?? 2;
     const parsed = this.parseNumberParts(number);
     const rounded = options.ignoreDecimal
@@ -1584,9 +1585,8 @@ export class ToWordsCore {
 
     const wordsWithDecimal = [];
     if (isFloat) {
-      // An empty «and» joins the units with nothing (tr bir lira elli kuruş).
-      if (!ignoreZero && localeConfig.texts.and) {
-        wordsWithDecimal.push(localeConfig.texts.and);
+      if (!ignoreZero && fractionalUnitConnector) {
+        wordsWithDecimal.push(fractionalUnitConnector);
       }
       const decimalBase =
         !localeConfig.decimalLengthWordMapping && fractionalPart.length
@@ -1643,8 +1643,8 @@ export class ToWordsCore {
       !localeConfig.decimalLengthWordMapping &&
       !!currencyOptions.fractionalUnit.plural
     ) {
-      if (localeConfig.texts.and) {
-        wordsWithDecimal.push(localeConfig.texts.and);
+      if (fractionalUnitConnector) {
+        wordsWithDecimal.push(fractionalUnitConnector);
       }
       if (currencyOptions.fractionalUnit.numberSpecificForms?.[0]) {
         wordsWithDecimal.push(currencyOptions.fractionalUnit.numberSpecificForms[0]);

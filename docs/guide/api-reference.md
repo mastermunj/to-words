@@ -176,7 +176,7 @@ Use `true` for an explicit zero fraction in a string like `"123.00"`. Use `'alwa
 
 ### `currencyOptions`
 
-Override currency name, fractional unit, or precision.
+Override the currency name, fractional unit, or precision. Set `currencyOptions.fractionalUnitConnector` to the word between the two amounts, or use `''` to omit it. If omitted from a custom currency, the connector defaults to the locale's word for “and”.
 
 **Type** `CurrencyOptions` · **Default** locale default
 

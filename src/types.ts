@@ -14,6 +14,8 @@ export interface CurrencyOptions {
   singular?: string;
   precision?: number; // Number of decimal places for the fractional unit. Defaults to 2. Set to 3 for 3-decimal currencies (e.g. OMR, KWD, BHD).
   numberSpecificForms?: Record<number, string>;
+  /** Word between the main and fractional amounts. Defaults to the locale's `texts.and`. Use '' to omit it. */
+  fractionalUnitConnector?: string;
   /**
    * Unit name per plural category of the amount (e.g. ru `{ one: 'Рубль', few: 'Рубля', many: 'Рублей' }`).
    * Requires the locale's `pluralRule`; a category without a form falls back along

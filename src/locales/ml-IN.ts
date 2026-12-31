@@ -15,11 +15,15 @@ export default class Locale implements LocaleInterface {
       plural: 'രൂപ',
       singular: 'രൂപ',
       symbol: '₹',
+      numberSpecificForms: { 1: 'ഒരു രൂപ' },
+      // Malayalam writes the two amounts side by side (ഒരു രൂപ അമ്പത് പൈസ).
+      fractionalUnitConnector: '',
       fractionalUnit: {
         name: 'പൈസ',
         singular: 'പൈസ',
         plural: 'പൈസ',
         symbol: '',
+        numberSpecificForms: { 1: 'ഒരു പൈസ' },
       },
     },
     texts: {
@@ -222,7 +226,7 @@ export default class Locale implements LocaleInterface {
       { number: 10000000, value: 'കോടിയാം' },
       { number: 100000, value: 'ലക്ഷത്താം' },
       { number: 1000, value: 'ആയിരത്താം' },
-      { number: 900, value: 'തൊള്ളായിരാം' },
+      { number: 900, value: 'തൊള്ളായിരത്താം' },
       { number: 800, value: 'എണ്ണൂറാം' },
       { number: 700, value: 'എഴുനൂറാം' },
       { number: 600, value: 'അറുനൂറാം' },
