@@ -571,3 +571,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة درهم ودرهم واحد'],
+    ['102', 'مائة درهم ودرهمان'],
+    ['103', 'مائة وثلاثة دراهم'],
+    ['2001', 'ألفا درهم ودرهم واحد'],
+    ['101000', 'مائة ألف وألف درهم'],
+    ['102000', 'مائة ألف وألفا درهم'],
+    ['1002000', 'مليون وألفا درهم'],
+    ['102.02', 'مائة درهم ودرهمان وفلسان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});

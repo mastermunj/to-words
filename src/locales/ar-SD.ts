@@ -52,6 +52,7 @@ export default class Locale implements LocaleInterface {
         symbol: '',
       },
     },
+    currencyRepeatsAfterOneOrTwo: true,
     texts: {
       and: 'و',
       minus: 'سالب',

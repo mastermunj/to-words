@@ -334,3 +334,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة جنيه سوداني وجنيه سوداني واحد'],
+    ['102', 'مائة جنيه سوداني وجنيهان سودانيان'],
+    ['103', 'مائة وثلاثة جنيهات سودانية'],
+    ['2001', 'ألفا جنيه سوداني وجنيه سوداني واحد'],
+    ['101000', 'مائة ألف وألف جنيه سوداني'],
+    ['102000', 'مائة ألف وألفا جنيه سوداني'],
+    ['1002000', 'مليون وألفا جنيه سوداني'],
+    ['102.02', 'مائة جنيه سوداني وجنيهان سودانيان وقرشان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});

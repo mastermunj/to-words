@@ -334,3 +334,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة ريال يمني وريال يمني واحد'],
+    ['102', 'مائة ريال يمني وريالان يمنيان'],
+    ['103', 'مائة وثلاثة ريالات يمنية'],
+    ['2001', 'ألفا ريال يمني وريال يمني واحد'],
+    ['101000', 'مائة ألف وألف ريال يمني'],
+    ['102000', 'مائة ألف وألفا ريال يمني'],
+    ['1002000', 'مليون وألفا ريال يمني'],
+    ['102.02', 'مائة ريال يمني وريالان يمنيان وفلسان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});

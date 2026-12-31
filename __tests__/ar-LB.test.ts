@@ -531,3 +531,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة ليرة وليرة واحدة'],
+    ['102', 'مائة ليرة وليرتان'],
+    ['103', 'مائة وثلاث ليرات'],
+    ['2001', 'ألفا ليرة وليرة واحدة'],
+    ['101000', 'مائة ألف وألف ليرة'],
+    ['102000', 'مائة ألف وألفا ليرة'],
+    ['1002000', 'مليون وألفا ليرة'],
+    ['102.02', 'مائة ليرة وليرتان وقرشان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});
