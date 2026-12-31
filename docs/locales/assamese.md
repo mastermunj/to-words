@@ -9,9 +9,9 @@ head:
 
 # Assamese Number to Words in JavaScript (as-IN)
 
-Use `as-IN` when your application needs Assamese number words with Indian number scale (lakh, crore) and Rupee currency.
+Use `as-IN` to write numbers and Indian rupee amounts in Assamese. It follows the Indian numbering system with lakh and crore.
 
-> **Locale codes:** `as-IN` · **Numbering system:** Indian · **Currency:** টকা (Taka) / পইচা (Poisha) · **Script:** Bengali-Assamese
+> **Locale code:** `as-IN` · **Numbering system:** Indian · **Currency:** INR (₹) · **Script:** Bengali-Assamese
 
 ## Install
 
@@ -21,27 +21,45 @@ npm install to-words
 
 ## Basic Conversion
 
+Each multiple of 100 from 100 to 900 has its own word. The same word appears before a remainder.
+
 ```js
 import { ToWords } from 'to-words';
 
 const tw = new ToWords({ localeCode: 'as-IN' });
 
-tw.convert(100);
-tw.convert(100000); // one lakh
-tw.convert(10000000); // one crore
+tw.convert(100); // "এশ"
+tw.convert(101); // "এশ এক"
+tw.convert(200); // "দুশ"
+tw.convert(1234); // "এক হাজাৰ দুশ চৌত্ৰিছ"
+tw.convert(100000); // "এক লাখ"
+tw.convert(10000000); // "এক কোটি"
 ```
 
-## Currency - Taka / Poisha
+## Indian Rupees and Paise
+
+Assamese uses `টকা` for the Indian rupee and `পইচা` for the paisa. Both words stay the same for singular and plural amounts.
 
 ```js
-tw.convert(1234.56, { currency: true });
+import { toCurrency } from 'to-words/as-IN';
+
+toCurrency('1.01'); // "এক টকা আৰু এক পইচা"
+toCurrency('101.05'); // "এশ এক টকা আৰু পাঁচ পইচা"
+toCurrency('700.50'); // "সাতশ টকা আৰু পঞ্চাছ পইচা"
 ```
 
 ## Ordinal Numbers
 
+The ordinals for 1 through 10 have special standalone forms. When a larger number ends with a separate word for 1 through 10, that word takes the suffix `তম`.
+
 ```js
-tw.toOrdinal(1);
-tw.toOrdinal(10);
+import { toOrdinal } from 'to-words/as-IN';
+
+toOrdinal(1); // "প্ৰথম"
+toOrdinal(101); // "এশ একতম"
+toOrdinal(105); // "এশ পাঁচতম"
+toOrdinal(500); // "পাঁচ শততম"
+toOrdinal(1001); // "এক হাজাৰ একতম"
 ```
 
 ## Tree-shakeable (single-locale) import
@@ -49,15 +67,16 @@ tw.toOrdinal(10);
 ```js
 import { toWords, toCurrency, toOrdinal } from 'to-words/as-IN';
 
-toWords(100000);
-toCurrency(999.99);
+toWords(700); // "সাতশ"
+toCurrency('0.01', { ignoreZeroCurrency: true }); // "এক পইচা"
+toOrdinal(10); // "দশম"
 ```
 
 ## Locale Codes
 
 | Locale code | Country | Currency | Notes                                 |
 | ----------- | ------- | -------- | ------------------------------------- |
-| `as-IN`     | India   | টকা / পইচা | Indian scale; Bengali-Assamese script |
+| `as-IN`     | India   | INR (₹)  | Indian scale, Bengali-Assamese script |
 
 ## Related
 
