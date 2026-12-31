@@ -83,6 +83,29 @@ describe('locale behavioral conformance', () => {
       runCheck(issues, `cardinal ${number} has number parity`, () => toWords.convert(Number(number)) === bigintResult);
     }
 
+    for (const input of ['4.2e1', '420E-1', '0x2a', '0o52', '0b101010']) {
+      runCheck(issues, `${input} is equivalent to 42`, () => toWords.convert(input) === toWords.convert(42));
+    }
+    runCheck(issues, 'digit-by-digit preserves trailing zeros', () => {
+      const options = { decimalStyle: 'digit-by-digit' } as const;
+      return toWords.convert('1.20', options) !== toWords.convert('1.2', options);
+    });
+
+    for (const precision of [0, 2, 3]) {
+      const options = { currency: true, currencyOptions: { ...config.currency, precision } };
+      const halfway = '9.' + '9'.repeat(precision) + '5';
+      runCheck(
+        issues,
+        `currency carries to the next unit at precision ${precision}`,
+        () => toWords.convert(halfway, options) === toWords.convert(10, options),
+      );
+      runCheck(
+        issues,
+        `currency retains the last unit below the midpoint at precision ${precision}`,
+        () => toWords.convert(halfway.slice(0, -1) + '4', options) !== toWords.convert(10, options),
+      );
+    }
+
     const positive = toWords.convert(42);
     runCheck(issues, 'negative cardinal uses the locale minus marker', () =>
       toWords.convert(-42).startsWith(config.texts.minus),
@@ -137,6 +160,23 @@ describe('locale behavioral conformance', () => {
     }
 
     const largestMagnitude = BigInt(metadata.range.largestNamedMagnitude);
+    for (const scale of [100n, 1000n, 100000n, 10000000n]) {
+      if (scale + 1n > BigInt(metadata.range.maximumSupported.cardinal)) {
+        continue;
+      }
+      runCheck(
+        issues,
+        `distinct cardinals around ${scale}`,
+        () => new Set([scale - 1n, scale, scale + 1n].map((n) => toWords.convert(n))).size === 3,
+      );
+      if (capabilities.ordinal && 2n * scale <= BigInt(metadata.range.maximumSupported.ordinal)) {
+        runCheck(
+          issues,
+          `ordinal retains the multiplier of ${scale}`,
+          () => toWords.toOrdinal(scale) !== toWords.toOrdinal(2n * scale),
+        );
+      }
+    }
     for (const boundary of [largestMagnitude - 1n, largestMagnitude, largestMagnitude + 1n]) {
       runCheck(issues, `named-range boundary ${boundary} is non-empty`, () => toWords.convert(boundary).length > 0);
       runCheck(
