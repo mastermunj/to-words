@@ -50,6 +50,21 @@ tw.convert(1234.56, { currency: true });
 // "Mille Deux Cent Trente-Quatre Euros Et Cinquante-Six Centimes"
 ```
 
+## Currency at zero
+
+French uses the singular after zero for both the main currency and its fractional unit.
+Use `includeZeroFractional: true` to keep an explicit zero fraction in a string, or `'always'` to show it even for whole numbers.
+
+```js
+import { ToWords } from 'to-words';
+
+const tw = new ToWords({ localeCode: 'fr-FR', converterOptions: { currency: true } });
+
+tw.convert(0.02); // "Zéro Euro Et Deux Centimes"
+tw.convert('0.00', { includeZeroFractional: true }); // "Zéro Euro Et Zéro Centime"
+tw.convert(2, { includeZeroFractional: 'always' }); // "Deux Euros Et Zéro Centime"
+```
+
 ## Belgium / Switzerland
 
 ```js

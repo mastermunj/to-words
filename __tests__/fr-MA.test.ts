@@ -96,7 +96,7 @@ const scaleConnector = (amount: number): string => (amount !== 0 && amount % 100
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = row[0] === 1 ? `Un Dirham` : `${row[1]}${scaleConnector(row[0] as number)} Dirhams`;
+    row[1] = row[0] === 0 || row[0] === 1 ? `${row[1]} Dirham` : `${row[1]}${scaleConnector(row[0] as number)} Dirhams`;
   });
 
   test.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -107,7 +107,7 @@ describe('Test Integers with options = { currency: true }', () => {
 describe('Test Integers with options = { currency: true, doNotAddOnly: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = row[0] === 1 ? `Un Dirham` : `${row[1]}${scaleConnector(row[0] as number)} Dirhams`;
+    row[1] = row[0] === 0 || row[0] === 1 ? `${row[1]} Dirham` : `${row[1]}${scaleConnector(row[0] as number)} Dirhams`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -150,10 +150,10 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `Cent Vingt-Trois Dirhams`],
     ['123', `Cent Vingt-Trois Dirhams`],
-    ['123.0', `Cent Vingt-Trois Dirhams Et Zéro Centimes`],
-    ['123.00', `Cent Vingt-Trois Dirhams Et Zéro Centimes`],
-    ['0.00', `Zéro Dirhams Et Zéro Centimes`],
-    ['-123.00', `Moins Cent Vingt-Trois Dirhams Et Zéro Centimes`],
+    ['123.0', `Cent Vingt-Trois Dirhams Et Zéro Centime`],
+    ['123.00', `Cent Vingt-Trois Dirhams Et Zéro Centime`],
+    ['0.00', `Zéro Dirham Et Zéro Centime`],
+    ['-123.00', `Moins Cent Vingt-Trois Dirhams Et Zéro Centime`],
     ['37.68', `Trente-Sept Dirhams Et Soixante-Huit Centimes`],
   ];
 
@@ -174,11 +174,11 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, 'Zéro Dirhams'],
-  [0.04, 'Zéro Dirhams Et Quatre Centimes'],
-  [0.4, 'Zéro Dirhams Et Quarante Centimes'],
-  [0.63, 'Zéro Dirhams Et Soixante-Trois Centimes'],
-  [0.973, 'Zéro Dirhams Et Quatre-Vingt-Dix-Sept Centimes'],
+  [0.0, 'Zéro Dirham'],
+  [0.04, 'Zéro Dirham Et Quatre Centimes'],
+  [0.4, 'Zéro Dirham Et Quarante Centimes'],
+  [0.63, 'Zéro Dirham Et Soixante-Trois Centimes'],
+  [0.973, 'Zéro Dirham Et Quatre-Vingt-Dix-Sept Centimes'],
   [0.999, 'Un Dirham'],
   [1, 'Un Dirham'],
   [37.06, 'Trente-Sept Dirhams Et Six Centimes'],
@@ -201,7 +201,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
       return;
     }
     if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace('Zéro Dirhams Et ', '');
+      row[1] = (row[1] as string).replace('Zéro Dirham Et ', '');
     }
   });
 
@@ -219,7 +219,7 @@ describe('Test Floats with options = { currency: true, ignoreDecimal: true }', (
   const testFloatsWithCurrencyAndIgnoreDecimal = cloneDeep(testFloatsWithCurrency);
   testFloatsWithCurrencyAndIgnoreDecimal.map((row) => {
     if (row[0] === 0.999) {
-      row[1] = 'Zéro Dirhams';
+      row[1] = 'Zéro Dirham';
     } else if (row[0] === 1) {
       row[1] = 'Un Dirham';
     } else {
@@ -452,8 +452,8 @@ describe('Test Zero Variants', () => {
     expect(toWords.convert('0')).toBe('Zéro');
   });
 
-  test('convert 0 with currency => Zéro Dirhams', () => {
-    expect(toWords.convert(0, { currency: true })).toBe('Zéro Dirhams');
+  test('convert 0 with currency => Zéro Dirham', () => {
+    expect(toWords.convert(0, { currency: true })).toBe('Zéro Dirham');
   });
 });
 

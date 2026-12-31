@@ -93,7 +93,7 @@ const testIntegersCurrency: [number, string][] = [
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegersCurrency);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Francs`;
+    row[1] = row[0] === 0 ? 'Zéro Franc' : `${row[1]} Francs`;
   });
 
   test.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -144,10 +144,10 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, 'Zéro Francs'],
-  [0.04, 'Zéro Francs Et Quatre Centimes'],
-  [0.4, 'Zéro Francs Et Quarante Centimes'],
-  [0.63, 'Zéro Francs Et Soixante-Trois Centimes'],
+  [0.0, 'Zéro Franc'],
+  [0.04, 'Zéro Franc Et Quatre Centimes'],
+  [0.4, 'Zéro Franc Et Quarante Centimes'],
+  [0.63, 'Zéro Franc Et Soixante-Trois Centimes'],
   [37.06, 'Trente-Sept Francs Et Six Centimes'],
   [37.68, 'Trente-Sept Francs Et Soixante-Huit Centimes'],
 ];

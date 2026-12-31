@@ -87,7 +87,7 @@ describe('Test Negative Integers with options = {}', () => {
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Dollars`;
+    row[1] = row[0] === 0 ? 'Zéro Dollar' : `${row[1]} Dollars`;
   });
 
   test.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -98,7 +98,7 @@ describe('Test Integers with options = { currency: true }', () => {
 describe('Test Integers with options = { currency: true, doNotAddOnly: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Dollars`;
+    row[1] = row[0] === 0 ? 'Zéro Dollar' : `${row[1]} Dollars`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -140,10 +140,10 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `Cent Vingt-Trois Dollars`],
     ['123', `Cent Vingt-Trois Dollars`],
-    ['123.0', `Cent Vingt-Trois Dollars Et Zéro Cents`],
-    ['123.00', `Cent Vingt-Trois Dollars Et Zéro Cents`],
-    ['0.00', `Zéro Dollars Et Zéro Cents`],
-    ['-123.00', `Moins Cent Vingt-Trois Dollars Et Zéro Cents`],
+    ['123.0', `Cent Vingt-Trois Dollars Et Zéro Cent`],
+    ['123.00', `Cent Vingt-Trois Dollars Et Zéro Cent`],
+    ['0.00', `Zéro Dollar Et Zéro Cent`],
+    ['-123.00', `Moins Cent Vingt-Trois Dollars Et Zéro Cent`],
     ['37.68', `Trente-Sept Dollars Et Soixante-Huit Cents`],
   ];
 
@@ -164,12 +164,12 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, `Zéro Dollars`],
-  [0.04, `Zéro Dollars Et Quatre Cents`],
-  [0.0468, `Zéro Dollars Et Cinq Cents`],
-  [0.4, `Zéro Dollars Et Quarante Cents`],
-  [0.63, `Zéro Dollars Et Soixante-Trois Cents`],
-  [0.973, `Zéro Dollars Et Quatre-Vingt-Dix-Sept Cents`],
+  [0.0, `Zéro Dollar`],
+  [0.04, `Zéro Dollar Et Quatre Cents`],
+  [0.0468, `Zéro Dollar Et Cinq Cents`],
+  [0.4, `Zéro Dollar Et Quarante Cents`],
+  [0.63, `Zéro Dollar Et Soixante-Trois Cents`],
+  [0.973, `Zéro Dollar Et Quatre-Vingt-Dix-Sept Cents`],
   [0.999, `Un Dollar`],
   [37.06, `Trente-Sept Dollars Et Six Cents`],
   [37.068, `Trente-Sept Dollars Et Sept Cents`],
@@ -192,7 +192,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
       return;
     }
     if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace(`Zéro Dollars Et `, '');
+      row[1] = (row[1] as string).replace(`Zéro Dollar Et `, '');
     }
   });
 
@@ -210,7 +210,7 @@ describe('Test Floats with options = { currency: true, ignoreDecimal: true }', (
   const testFloatsWithCurrencyAndIgnoreDecimal = cloneDeep(testFloatsWithCurrency);
   testFloatsWithCurrencyAndIgnoreDecimal.map((row) => {
     if (row[0] === 0.999) {
-      row[1] = `Zéro Dollars`;
+      row[1] = `Zéro Dollar`;
     } else {
       row[1] = (row[1] as string).replace(new RegExp(` Et [\\w\\- ]+ Cents`), '');
     }
@@ -478,8 +478,8 @@ describe('Test Negative Floats', () => {
 
 // Negative Floats with Currency
 const testNegativeFloatsWithCurrency: [number, string][] = [
-  [-0.5, 'Moins Zéro Dollars Et Cinquante Cents'],
-  [-0.99, 'Moins Zéro Dollars Et Quatre-Vingt-Dix-Neuf Cents'],
+  [-0.5, 'Moins Zéro Dollar Et Cinquante Cents'],
+  [-0.99, 'Moins Zéro Dollar Et Quatre-Vingt-Dix-Neuf Cents'],
   [-1.5, 'Moins Un Dollar Et Cinquante Cents'],
   [-1.01, 'Moins Un Dollar Et Un Cent'],
   [-100.5, 'Moins Cent Dollars Et Cinquante Cents'],
@@ -525,7 +525,7 @@ describe('Test Negative BigInt Values', () => {
 
 // BigInt with Currency
 const testBigIntsWithCurrency: [bigint, string][] = [
-  [0n, 'Zéro Dollars'],
+  [0n, 'Zéro Dollar'],
   [1n, 'Un Dollar'],
   [2n, 'Deux Dollars'],
   [100n, 'Cent Dollars'],
@@ -581,7 +581,7 @@ describe('Test Zero Variants', () => {
   });
 
   test('converts 0 with currency', () => {
-    expect(toWords.convert(0, { currency: true })).toBe('Zéro Dollars');
+    expect(toWords.convert(0, { currency: true })).toBe('Zéro Dollar');
   });
 
   test('converts 0 with currency and ignoreZeroCurrency', () => {
@@ -600,11 +600,11 @@ describe('Test Currency Singular/Plural', () => {
   });
 
   test('0.01 Cent (singular)', () => {
-    expect(toWords.convert(0.01, { currency: true })).toBe('Zéro Dollars Et Un Cent');
+    expect(toWords.convert(0.01, { currency: true })).toBe('Zéro Dollar Et Un Cent');
   });
 
   test('0.02 Cents (plural)', () => {
-    expect(toWords.convert(0.02, { currency: true })).toBe('Zéro Dollars Et Deux Cents');
+    expect(toWords.convert(0.02, { currency: true })).toBe('Zéro Dollar Et Deux Cents');
   });
 
   test('1.01 (singular + singular)', () => {

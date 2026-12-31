@@ -78,7 +78,8 @@ const scaleConnector = (amount: number): string => (amount !== 0 && amount % 100
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = row[0] === 1 ? `Un Franc CFA` : `${row[1]}${scaleConnector(row[0] as number)} Francs CFA`;
+    row[1] =
+      row[0] === 0 || row[0] === 1 ? `${row[1]} Franc CFA` : `${row[1]}${scaleConnector(row[0] as number)} Francs CFA`;
   });
 
   test.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -89,7 +90,8 @@ describe('Test Integers with options = { currency: true }', () => {
 describe('Test Integers with options = { currency: true, doNotAddOnly: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = row[0] === 1 ? `Un Franc CFA` : `${row[1]}${scaleConnector(row[0] as number)} Francs CFA`;
+    row[1] =
+      row[0] === 0 || row[0] === 1 ? `${row[1]} Franc CFA` : `${row[1]}${scaleConnector(row[0] as number)} Francs CFA`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -121,10 +123,10 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `Cent Vingt-Trois Francs CFA`],
     ['123', `Cent Vingt-Trois Francs CFA`],
-    ['123.0', `Cent Vingt-Trois Francs CFA Et Zéro Centimes`],
-    ['123.00', `Cent Vingt-Trois Francs CFA Et Zéro Centimes`],
-    ['0.00', `Zéro Francs CFA Et Zéro Centimes`],
-    ['-123.00', `Moins Cent Vingt-Trois Francs CFA Et Zéro Centimes`],
+    ['123.0', `Cent Vingt-Trois Francs CFA Et Zéro Centime`],
+    ['123.00', `Cent Vingt-Trois Francs CFA Et Zéro Centime`],
+    ['0.00', `Zéro Franc CFA Et Zéro Centime`],
+    ['-123.00', `Moins Cent Vingt-Trois Francs CFA Et Zéro Centime`],
     ['37.68', `Trente-Sept Francs CFA Et Soixante-Huit Centimes`],
   ];
 
@@ -156,11 +158,11 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, 'Zéro Francs CFA'],
-  [0.04, 'Zéro Francs CFA Et Quatre Centimes'],
-  [0.4, 'Zéro Francs CFA Et Quarante Centimes'],
-  [0.63, 'Zéro Francs CFA Et Soixante-Trois Centimes'],
-  [0.973, 'Zéro Francs CFA Et Quatre-Vingt-Dix-Sept Centimes'],
+  [0.0, 'Zéro Franc CFA'],
+  [0.04, 'Zéro Franc CFA Et Quatre Centimes'],
+  [0.4, 'Zéro Franc CFA Et Quarante Centimes'],
+  [0.63, 'Zéro Franc CFA Et Soixante-Trois Centimes'],
+  [0.973, 'Zéro Franc CFA Et Quatre-Vingt-Dix-Sept Centimes'],
   [0.999, 'Un Franc CFA'],
   [1, 'Un Franc CFA'],
   [37.06, 'Trente-Sept Francs CFA Et Six Centimes'],
@@ -183,7 +185,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
       return;
     }
     if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace('Zéro Francs CFA Et ', '');
+      row[1] = (row[1] as string).replace('Zéro Franc CFA Et ', '');
     }
   });
 
@@ -203,7 +205,7 @@ describe('Test Floats with options = { currency: true, ignoreDecimal: true }', (
 
     switch (true) {
       case value >= 0 && value < 1:
-        return [value, 'Zéro Francs CFA'];
+        return [value, 'Zéro Franc CFA'];
       case value >= 1 && value < 2:
         return [value, 'Un Franc CFA'];
       case value >= 37 && value < 38:
