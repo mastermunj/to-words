@@ -36,6 +36,7 @@ import enJm from './en-JM.js';
 import enKe from './en-KE.js';
 import enLk from './en-LK.js';
 import enMa from './en-MA.js';
+import enDz from './en-DZ.js';
 import enMm from './en-MM.js';
 import enMu from './en-MU.js';
 import enMy from './en-MY.js';
@@ -177,6 +178,7 @@ const LOCALES: Readonly<Record<string, ConstructorOf<LocaleInterface>>> = Object
   'en-KE': enKe,
   'en-LK': enLk,
   'en-MA': enMa,
+  'en-DZ': enDz,
   'en-MM': enMm,
   'en-MU': enMu,
   'en-MY': enMy,

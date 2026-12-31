@@ -1,6 +1,6 @@
 # to-words
 
-Spell out numbers, currency amounts, and ordinals in **138 locales across 73 languages**. Use it in JavaScript or TypeScript with zero runtime dependencies.
+Spell out numbers, currency amounts, and ordinals in **139 locales across 73 languages**. Use it in JavaScript or TypeScript with zero runtime dependencies.
 
 [![npm version](https://img.shields.io/npm/v/to-words.svg)](https://www.npmjs.com/package/to-words)
 [![Monthly npm downloads](https://img.shields.io/npm/dm/to-words)](https://www.npmjs.com/package/to-words)

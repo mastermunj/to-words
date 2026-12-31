@@ -75,7 +75,7 @@ If two locales both read like English, choose the one that matches the deployed 
 
 - Americas: `en-CA`, `en-JM`, `en-TT`, `en-US`
 - Europe: `en-GB`, `en-IE`
-- Middle East and North Africa: `en-AE`, `en-IQ`, `en-MA`, `en-OM`, `en-SA`
+- Middle East and North Africa: `en-AE`, `en-DZ`, `en-IQ`, `en-MA`, `en-OM`, `en-SA`
 - Africa: `en-GH`, `en-KE`, `en-MU`, `en-NG`, `en-TZ`, `en-UG`, `en-ZA`, `en-ZW`
 - South Asia: `en-BD`, `en-IN`, `en-LK`, `en-NP`, `en-PK`
 - Asia-Pacific: `en-AU`, `en-HK`, `en-MM`, `en-MY`, `en-NZ`, `en-PH`, `en-SG`

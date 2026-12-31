@@ -20,6 +20,7 @@ const english: LocaleCode[] = [
   'en-JM',
   'en-KE',
   'en-LK',
+  'en-DZ',
   'en-MA',
   'en-MM',
   'en-MU',
