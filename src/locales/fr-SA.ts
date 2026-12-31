@@ -15,7 +15,9 @@ export default class Locale implements LocaleInterface {
       plural: 'Riyals',
       singular: 'Riyal',
       symbol: 'SAR',
+      numberSpecificForms: { 0: 'Zéro Riyal' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zéro Halala' },
         name: 'Halala',
         singular: 'Halala',
         plural: 'Halalas',

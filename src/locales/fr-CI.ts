@@ -15,7 +15,9 @@ export default class Locale implements LocaleInterface {
       plural: 'Francs CFA',
       singular: 'Franc CFA',
       symbol: 'XOF',
+      numberSpecificForms: { 0: 'Zéro Franc CFA' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zéro Centime' },
         name: 'Centime',
         singular: 'Centime',
         plural: 'Centimes',

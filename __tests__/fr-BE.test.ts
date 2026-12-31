@@ -84,7 +84,7 @@ describe('Test Negative Integers with options = {}', () => {
 describe('Test Integers with options = { currency: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Euros`;
+    row[1] = row[0] === 0 ? 'Zéro Euro' : `${row[1]} Euros`;
   });
 
   test.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -95,7 +95,7 @@ describe('Test Integers with options = { currency: true }', () => {
 describe('Test Integers with options = { currency: true, doNotAddOnly: true }', () => {
   const testIntegersWithCurrency = cloneDeep(testIntegers);
   testIntegersWithCurrency.map((row) => {
-    row[1] = `${row[1]} Euros`;
+    row[1] = row[0] === 0 ? 'Zéro Euro' : `${row[1]} Euros`;
   });
 
   test.concurrent.each(testIntegersWithCurrency)('convert %d => %s', (input, expected) => {
@@ -137,10 +137,10 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
   const testIncludeZeroFractional: [number | string, string][] = [
     [123, `Cent Vingt-Trois Euros`],
     ['123', `Cent Vingt-Trois Euros`],
-    ['123.0', `Cent Vingt-Trois Euros Et Zéro Centimes`],
-    ['123.00', `Cent Vingt-Trois Euros Et Zéro Centimes`],
-    ['0.00', `Zéro Euros Et Zéro Centimes`],
-    ['-123.00', `Moins Cent Vingt-Trois Euros Et Zéro Centimes`],
+    ['123.0', `Cent Vingt-Trois Euros Et Zéro Centime`],
+    ['123.00', `Cent Vingt-Trois Euros Et Zéro Centime`],
+    ['0.00', `Zéro Euro Et Zéro Centime`],
+    ['-123.00', `Moins Cent Vingt-Trois Euros Et Zéro Centime`],
     ['37.68', `Trente-Sept Euros Et Soixante-Huit Centimes`],
   ];
 
@@ -171,12 +171,12 @@ describe('Test Floats with options = {}', () => {
 });
 
 const testFloatsWithCurrency: [number, string][] = [
-  [0.0, `Zéro Euros`],
-  [0.04, `Zéro Euros Et Quatre Centimes`],
-  [0.0468, `Zéro Euros Et Cinq Centimes`],
-  [0.4, `Zéro Euros Et Quarante Centimes`],
-  [0.63, `Zéro Euros Et Soixante-Trois Centimes`],
-  [0.973, `Zéro Euros Et Nonante-Sept Centimes`],
+  [0.0, `Zéro Euro`],
+  [0.04, `Zéro Euro Et Quatre Centimes`],
+  [0.0468, `Zéro Euro Et Cinq Centimes`],
+  [0.4, `Zéro Euro Et Quarante Centimes`],
+  [0.63, `Zéro Euro Et Soixante-Trois Centimes`],
+  [0.973, `Zéro Euro Et Nonante-Sept Centimes`],
   [0.999, `Un Euro`],
   [37.06, `Trente-Sept Euros Et Six Centimes`],
   [37.068, `Trente-Sept Euros Et Sept Centimes`],
@@ -199,7 +199,7 @@ describe('Test Floats with options = { currency: true, ignoreZeroCurrency: true 
       return;
     }
     if (row[0] > 0 && row[0] < 1) {
-      row[1] = (row[1] as string).replace(`Zéro Euros Et `, '');
+      row[1] = (row[1] as string).replace(`Zéro Euro Et `, '');
     }
   });
 
@@ -217,7 +217,7 @@ describe('Test Floats with options = { currency: true, ignoreDecimal: true }', (
   const testFloatsWithCurrencyAndIgnoreDecimal = cloneDeep(testFloatsWithCurrency);
   testFloatsWithCurrencyAndIgnoreDecimal.map((row) => {
     if (row[0] === 0.999) {
-      row[1] = `Zéro Euros`;
+      row[1] = `Zéro Euro`;
     } else {
       row[1] = (row[1] as string).replace(new RegExp(` Et [\\w\\- ]+ Centimes`), '');
     }
@@ -443,8 +443,8 @@ describe('Zero Variants', () => {
     expect(toWords.convert('0')).toBe('Zéro');
   });
 
-  test('convert 0 with currency => Zéro Euros', () => {
-    expect(toWords.convert(0, { currency: true })).toBe('Zéro Euros');
+  test('convert 0 with currency => Zéro Euro', () => {
+    expect(toWords.convert(0, { currency: true })).toBe('Zéro Euro');
   });
 });
 

@@ -15,7 +15,9 @@ export default class Locale implements LocaleInterface {
       plural: 'Dirhams',
       singular: 'Dirham',
       symbol: 'MAD',
+      numberSpecificForms: { 0: 'Zéro Dirham' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zéro Centime' },
         name: 'Centime',
         singular: 'Centime',
         plural: 'Centimes',

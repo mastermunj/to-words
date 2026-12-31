@@ -15,7 +15,9 @@ export default class Locale implements LocaleInterface {
       plural: 'Dollars',
       singular: 'Dollar',
       symbol: '$',
+      numberSpecificForms: { 0: 'Zéro Dollar' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zéro Cent' },
         name: 'Cent',
         singular: 'Cent',
         plural: 'Cents',
