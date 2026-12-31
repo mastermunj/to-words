@@ -16,8 +16,8 @@ export default class Locale implements LocaleInterface {
       singular: 'રૂપિયો',
       symbol: '₹',
       fractionalUnit: {
-        name: 'પૈસા',
-        singular: 'પૈસા',
+        name: 'પૈસો',
+        singular: 'પૈસો',
         plural: 'પૈસા',
         symbol: '',
       },

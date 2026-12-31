@@ -129,6 +129,7 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
     ['123', `એક સો તેવીસ રૂપિયા`],
     ['123.0', `એક સો તેવીસ રૂપિયા અને શૂન્ય પૈસા`],
     ['123.00', `એક સો તેવીસ રૂપિયા અને શૂન્ય પૈસા`],
+    ['1.00', 'એક રૂપિયો અને શૂન્ય પૈસા'],
     ['0.00', `શૂન્ય રૂપિયા અને શૂન્ય પૈસા`],
     ['-123.00', `ઋણ એક સો તેવીસ રૂપિયા અને શૂન્ય પૈસા`],
     ['37.68', `સાડત્રીસ રૂપિયા અને અડસઠ પૈસા`],
@@ -167,6 +168,23 @@ const testFloatsWithCurrency: [number, string][] = [
 describe('Test Floats with options = { currency: true }', () => {
   test.each(testFloatsWithCurrency)('convert %d => %s', (input, expected) => {
     expect(toWords.convert(input as number, { currency: true })).toBe(expected);
+  });
+});
+
+describe('Gujarati paisa agreement', () => {
+  test.each([
+    [0.01, 'શૂન્ય રૂપિયા અને એક પૈસો'],
+    [1.01, 'એક રૂપિયો અને એક પૈસો'],
+    [-2.01, 'ઋણ બે રૂપિયા અને એક પૈસો'],
+    [1.02, 'એક રૂપિયો અને બે પૈસા'],
+    ['1.005', 'એક રૂપિયો અને એક પૈસો'],
+    ['1.015', 'એક રૂપિયો અને બે પૈસા'],
+  ] as const)('uses the rounded number of paise for %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true })).toBe(expected);
+  });
+
+  test('keeps the singular when zero rupees are omitted', () => {
+    expect(localeToCurrency('0.01', { ignoreZeroCurrency: true })).toBe('એક પૈસો');
   });
 });
 
@@ -416,7 +434,7 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('falls back to the default decimal style for unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe('એક દશાંશ બાર લાખ ચોત્રીસ હજાર પાંચ સો સડસઠ');
     expect(toWords.convert(1.1234567)).toBe('એક દશાંશ બાર લાખ ચોત્રીસ હજાર પાંચ સો સડસઠ');
   });
