@@ -352,3 +352,29 @@ describe('Amounts ending in one or two name the dinar for it', () => {
     expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
   });
 });
+
+describe('A form given for the whole amount', () => {
+  const currencyOptions = {
+    name: 'دولار',
+    singular: 'دولار',
+    plural: 'دولار',
+    symbol: '$',
+    numberSpecificForms: {
+      1: 'دولار واحد',
+      2: 'دولاران',
+      101: 'مائة دولار ودولار',
+      102000: 'مائة ألف وألفا دولار بالضبط',
+    },
+    fractionalUnit: { name: 'سنت', plural: 'سنتات', symbol: '' },
+  };
+  const amounts: [string, string][] = [
+    ['101', 'مائة دولار ودولار'],
+    ['102000', 'مائة ألف وألفا دولار بالضبط'],
+    // no form of its own, so it is still split
+    ['201', 'مائتا دولار ودولار واحد'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true, currencyOptions })).toBe(expected);
+  });
+});
