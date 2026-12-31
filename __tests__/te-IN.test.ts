@@ -66,7 +66,7 @@ describe('Test Negative Integers with options = {}', () => {
       return;
     }
     row[0] = -row[0];
-    row[1] = `తీసివేత ${row[1]}`;
+    row[1] = `ఋణ ${row[1]}`;
   });
 
   test.each(testNegativeIntegers)('convert %d => %s', (input, expected) => {
@@ -118,16 +118,16 @@ describe('Test Integers with options = { currency: true, ignoreZeroCurrency: tru
 
 const testFloats: [number, string][] = [
   [0.0, 'సున్నా'],
-  [0.04, 'సున్నా బిందువు సున్నా నాలుగు'],
-  [0.0468, 'సున్నా బిందువు సున్నా నాలుగు ఆరు ఎనిమిది'],
-  [0.4, 'సున్నా బిందువు నాలుగు'],
-  [0.63, 'సున్నా బిందువు అరవై మూడు'],
-  [0.973, 'సున్నా బిందువు తొమ్మిది వందల డెబ్బై మూడు'],
-  [0.999, 'సున్నా బిందువు తొమ్మిది వందల తొంభై తొమ్మిది'],
-  [37.06, 'ముప్పై ఏడు బిందువు సున్నా ఆరు'],
-  [37.068, 'ముప్పై ఏడు బిందువు సున్నా ఆరు ఎనిమిది'],
-  [37.68, 'ముప్పై ఏడు బిందువు అరవై ఎనిమిది'],
-  [37.683, 'ముప్పై ఏడు బిందువు ఆరు వందల ఎనభై మూడు'],
+  [0.04, 'సున్నా పాయింట్ సున్నా నాలుగు'],
+  [0.0468, 'సున్నా పాయింట్ సున్నా నాలుగు ఆరు ఎనిమిది'],
+  [0.4, 'సున్నా పాయింట్ నాలుగు'],
+  [0.63, 'సున్నా పాయింట్ ఆరు మూడు'],
+  [0.973, 'సున్నా పాయింట్ తొమ్మిది ఏడు మూడు'],
+  [0.999, 'సున్నా పాయింట్ తొమ్మిది తొమ్మిది తొమ్మిది'],
+  [37.06, 'ముప్పై ఏడు పాయింట్ సున్నా ఆరు'],
+  [37.068, 'ముప్పై ఏడు పాయింట్ సున్నా ఆరు ఎనిమిది'],
+  [37.68, 'ముప్పై ఏడు పాయింట్ ఆరు ఎనిమిది'],
+  [37.683, 'ముప్పై ఏడు పాయింట్ ఆరు ఎనిమిది మూడు'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
@@ -137,7 +137,7 @@ describe('Test with options = { currency: true, includeZeroFractional: true }', 
     ['123.0', `నూట ఇరవై మూడు రూపాయలు మరియు సున్నా పైసలు`],
     ['123.00', `నూట ఇరవై మూడు రూపాయలు మరియు సున్నా పైసలు`],
     ['0.00', `సున్నా రూపాయలు మరియు సున్నా పైసలు`],
-    ['-123.00', `తీసివేత నూట ఇరవై మూడు రూపాయలు మరియు సున్నా పైసలు`],
+    ['-123.00', `ఋణ నూట ఇరవై మూడు రూపాయలు మరియు సున్నా పైసలు`],
     ['37.68', `ముప్పై ఏడు రూపాయలు మరియు అరవై ఎనిమిది పైసలు`],
   ];
 
@@ -262,36 +262,47 @@ const testOrdinals: [number, string][] = [
   [17, 'పదిహేడవ'],
   [18, 'పద్దెనిమిదవ'],
   [19, 'పందొమ్మిదవ'],
-  [20, 'ఇరవైవ'],
+  [20, 'ఇరవయ్యవ'],
   [21, 'ఇరవై ఒకటవ'],
   [22, 'ఇరవై రెండవ'],
   [23, 'ఇరవై మూడవ'],
   [24, 'ఇరవై నాలుగవ'],
   [25, 'ఇరవై ఐదవ'],
-  [30, 'ముప్పైవ'],
-  [40, 'నలభైవ'],
-  [50, 'యాభైవ'],
-  [60, 'అరవైవ'],
-  [70, 'డెబ్బైవ'],
-  [80, 'ఎనభైవ'],
-  [90, 'తొంభైవ'],
+  [30, 'ముప్పయ్యవ'],
+  [40, 'నలభయ్యవ'],
+  [50, 'యాభయ్యవ'],
+  [60, 'అరవయ్యవ'],
+  [70, 'డెబ్బయ్యవ'],
+  [80, 'ఎనభయ్యవ'],
+  [90, 'తొంభయ్యవ'],
   [99, 'తొంభై తొమ్మిదవ'],
   [100, 'వందవ'],
-  [101, 'నూట మొదటి'],
+  [101, 'నూట ఒకటవ'],
   [111, 'నూట పదకొండవ'],
+  [120, 'నూట ఇరవయ్యవ'],
+  [121, 'నూట ఇరవై ఒకటవ'],
   [123, 'నూట ఇరవై మూడవ'],
   [199, 'నూట తొంభై తొమ్మిదవ'],
-  [200, 'రెండు వందవ'],
-  [500, 'ఐదు వందవ'],
+  [200, 'రెండు వందలవ'],
+  [201, 'రెండు వందల ఒకటవ'],
+  [250, 'రెండు వందల యాభయ్యవ'],
+  [500, 'ఐదు వందలవ'],
   [1000, 'వెయ్యవ'],
-  [1001, 'వెయ్యి మొదటి'],
+  [1001, 'వెయ్యి ఒకటవ'],
   [1100, 'వెయ్యి వందవ'],
+  [1200, 'వెయ్యి రెండు వందలవ'],
   [1234, 'వెయ్యి రెండు వందల ముప్పై నాలుగవ'],
-  [10000, 'పది వెయ్యవ'],
+  [2000, 'రెండు వేలవ'],
+  [2001, 'రెండు వేల ఒకటవ'],
+  [10000, 'పది వేలవ'],
   [100000, 'ఒక లక్షవ'],
-  [100001, 'ఒక లక్ష మొదటి'],
-  [1000000, 'పది లక్షవ'],
+  [100001, 'ఒక లక్ష ఒకటవ'],
+  [102000, 'ఒక లక్ష రెండు వేలవ'],
+  [200000, 'రెండు లక్షలవ'],
+  [1000000, 'పది లక్షలవ'],
   [10000000, 'ఒక కోటవ'],
+  [10000001, 'ఒక కోటి ఒకటవ'],
+  [20000000, 'రెండు కోట్లవ'],
 ];
 
 describe('Test Ordinals', () => {
@@ -340,9 +351,9 @@ describe('Test BigInt', () => {
 });
 
 const testNegativeBigInt: [bigint, string][] = [
-  [-1n, 'తీసివేత ఒకటి'],
-  [-100n, 'తీసివేత వంద'],
-  [-1000n, 'తీసివేత వెయ్యి'],
+  [-1n, 'ఋణ ఒకటి'],
+  [-100n, 'ఋణ వంద'],
+  [-1000n, 'ఋణ వెయ్యి'],
 ];
 
 describe('Test Negative BigInt', () => {
@@ -355,7 +366,7 @@ const testStringInput: [string, string][] = [
   ['0', 'సున్నా'],
   ['1', 'ఒకటి'],
   ['100', 'వంద'],
-  ['-100', 'తీసివేత వంద'],
+  ['-100', 'ఋణ వంద'],
 ];
 
 describe('Test String Input', () => {
@@ -413,6 +424,32 @@ describe('Test Invalid Input', () => {
 });
 
 describe('Functional helpers (locale-level)', () => {
+  test('preserves cardinal spellings and reads each decimal digit by default', () => {
+    expect(localeToWords(19)).toBe('పందొమ్మిది');
+    expect(localeToWords(285.143)).toBe('రెండు వందల ఎనభై ఐదు పాయింట్ ఒకటి నాలుగు మూడు');
+    expect(localeToWords('-2.50')).toBe('ఋణ రెండు పాయింట్ ఐదు సున్నా');
+  });
+
+  test('uses compound ordinals for string and BigInt inputs', () => {
+    expect(localeToOrdinal('101')).toBe('నూట ఒకటవ');
+    expect(localeToOrdinal(20000000n)).toBe('రెండు కోట్లవ');
+  });
+
+  test.each([
+    ['1.01', 'ఒక రూపాయి మరియు ఒక పైసా'],
+    ['-1.005', 'ఋణ ఒక రూపాయి మరియు ఒక పైసా'],
+    ['-200', 'ఋణ రెండు వందల రూపాయలు'],
+    ['21.50', 'ఇరవై ఒక్క రూపాయలు మరియు యాభై పైసలు'],
+    ['101', 'నూట ఒక రూపాయలు'],
+    ['2000', 'రెండు వేల రూపాయలు'],
+  ])('keeps currency forms for %s', (amount, expected) => {
+    expect(localeToCurrency(amount)).toBe(expected);
+  });
+
+  test('keeps the sign when zero rupees are omitted', () => {
+    expect(localeToCurrency('-0.01', { ignoreZeroCurrency: true })).toBe('ఋణ ఒక పైసా');
+  });
+
   test('toWords() matches new ToWords().convert()', () => {
     const tw = new LocaleToWords();
     expect(localeToWords(1)).toBe(tw.convert(1));
@@ -453,16 +490,16 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('falls back to grouped digits for unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
-      'ఒకటి బిందువు పన్నెండు లక్షల ముప్పై నాలుగు వేల ఐదు వందల అరవై ఏడు',
+      'ఒకటి పాయింట్ పన్నెండు లక్షల ముప్పై నాలుగు వేల ఐదు వందల అరవై ఏడు',
     );
-    expect(toWords.convert(1.1234567)).toBe('ఒకటి బిందువు పన్నెండు లక్షల ముప్పై నాలుగు వేల ఐదు వందల అరవై ఏడు');
+    expect(toWords.convert(1.1234567)).toBe('ఒకటి పాయింట్ ఒకటి రెండు మూడు నాలుగు ఐదు ఆరు ఏడు');
   });
 
   test('digit-by-digit style works without decimalStyle option', () => {
-    expect(toWords.convert(1.5)).toBe('ఒకటి బిందువు ఐదు');
-    expect(toWords.convert(0.05)).toBe('సున్నా బిందువు సున్నా ఐదు');
+    expect(toWords.convert(1.5)).toBe('ఒకటి పాయింట్ ఐదు');
+    expect(toWords.convert(0.05)).toBe('సున్నా పాయింట్ సున్నా ఐదు');
   });
 });
 
@@ -492,11 +529,11 @@ describe('Output style options', () => {
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),
       'ఇరవై ఒకటవ',
     ],
-    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), 'ఒకటి బిందువు ఇరవై ఐదు'],
+    ["decimalStyle 'digit'", () => styled.convert(1.25, { decimalStyle: 'digit' }), 'ఒకటి పాయింట్ ఇరవై ఐదు'],
     [
       "decimalStyle 'digit-by-digit'",
       () => styled.convert(1.25, { decimalStyle: 'digit-by-digit' }),
-      'ఒకటి బిందువు రెండు ఐదు',
+      'ఒకటి పాయింట్ రెండు ఐదు',
     ],
   ];
 
