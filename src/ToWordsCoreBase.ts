@@ -1469,7 +1469,8 @@ export class ToWordsCore {
             : fracValue === 1;
         wordsWithDecimal.push(useSingular ? denominator.singular : denominator.plural);
       } else {
-        // Default digit-by-digit style
+        // An unmapped fraction uses the locale's usual way of reading digits.
+        const digitStyle = decimalStyle === 'fraction' ? localeConfig.defaultDecimalStyle : decimalStyle;
         // fractionReading.appliesToDigits: the whole part agrees with the whole-unit noun as in
         // the fraction reading, and the digits take the fraction's gender (cs Jedna Celá Dvě Pět).
         const wholeForms = reading?.appliesToDigits && localeConfig.pluralRule ? reading.wholeForms : undefined;
@@ -1490,7 +1491,7 @@ export class ToWordsCore {
           }
         }
         if (
-          decimalStyle === 'digit-by-digit' ||
+          digitStyle === 'digit-by-digit' ||
           (fractionalPart.startsWith('0') && !localeConfig?.decimalLengthWordMapping)
         ) {
           const zeroWords: string[] = [];
