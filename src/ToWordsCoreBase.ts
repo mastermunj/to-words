@@ -1502,7 +1502,7 @@ export class ToWordsCore {
         }
       }
     }
-    if (isNegativeNumber) {
+    if (isNegativeNumber && (integerPart !== BIGINT_0 || isFloat)) {
       words.unshift(localeConfig.texts.minus);
     }
     words.push(...wordsWithDecimal);
@@ -1529,9 +1529,9 @@ export class ToWordsCore {
       : this.roundNumberParts(parsed, precision);
     const mainAmount = rounded.integerPart;
     const fractionalPart = rounded.fractionalPart;
-    // A negative amount that rounds (or is truncated) to zero is plain zero, not "Minus Zero".
-    const isNegativeNumber = rounded.isNegative && (mainAmount !== BIGINT_0 || fractionalPart.length > 0);
     const isFloat = fractionalPart.length > 0;
+    const totalIsNonZero = mainAmount !== BIGINT_0 || isFloat;
+    const isNegativeNumber = rounded.isNegative && totalIsNonZero;
     let words: string[] = [];
 
     this.assertWithinRange(mainAmount, 'currency', options.rangeMode ?? 'strict', locale);
@@ -1576,7 +1576,6 @@ export class ToWordsCore {
         }
       }
     }
-    const totalIsNonZero = mainAmount !== BIGINT_0 || isFloat;
     const ignoreZero =
       mainAmount === BIGINT_0 && (options.ignoreZeroCurrency || (localeConfig.ignoreZeroInDecimals && totalIsNonZero));
 

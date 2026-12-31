@@ -88,6 +88,26 @@ describe('locale behavioral conformance', () => {
       toWords.convert(-42).startsWith(config.texts.minus),
     );
     runCheck(issues, 'negative cardinal differs from positive cardinal', () => toWords.convert(-42) !== positive);
+    for (const input of [-0.5, '-0.99']) {
+      runCheck(
+        issues,
+        `truncating ${input} gives unsigned zero`,
+        () => toWords.convert(input, { ignoreDecimal: true }) === toWords.convert(0),
+      );
+    }
+    runCheck(
+      issues,
+      'truncating a negative number to a non-zero integer preserves its sign',
+      () => toWords.convert(-1.5, { ignoreDecimal: true }) === toWords.convert(-1),
+    );
+    runCheck(issues, 'a negative fraction keeps its sign without truncation', () =>
+      toWords.convert(-0.5).startsWith(config.texts.minus),
+    );
+    runCheck(
+      issues,
+      'truncating negative currency to zero gives unsigned zero',
+      () => toWords.convert('-0.5', { currency: true, ignoreDecimal: true }) === toWords.convert(0, { currency: true }),
+    );
     runCheck(issues, 'currency conversion is non-empty', () => Boolean(toWords.convert('1.01', { currency: true })));
 
     if (capabilities.ordinal) {
