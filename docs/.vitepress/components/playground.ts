@@ -1,4 +1,4 @@
-import type { CurrencyOptions } from '../../../src/types';
+import type { ConverterOptions, CurrencyOptions } from '../../../src/types';
 
 export const presets = [
   ['Indian invoice', 'locale=en-IN&mode=currency&value=125000.50&doNotAddOnly=true'],
@@ -12,6 +12,10 @@ export const presets = [
   ['Ordinal', 'locale=en-US&mode=ordinal&value=21&hyphenate=true'],
   ['Small amount', 'locale=en-US&mode=currency&value=0.05&ignoreZeroCurrency=true'],
 ] as const;
+
+export function parseDecimalStyle(raw: string | null): ConverterOptions['decimalStyle'] {
+  return raw === 'digit' || raw === 'digit-by-digit' || raw === 'fraction' ? raw : undefined;
+}
 
 export function defaultMoney(): CurrencyOptions {
   return {

@@ -4,7 +4,7 @@ import { withBase } from 'vitepress';
 import { ToWords as English } from '../../../src/locales/en-US.ts';
 import type { ConverterOptions, LetterCase } from '../../../src/types';
 import { data as locales } from '../data/locales.data';
-import { presets, defaultMoney, parseMoney, literal, differences } from './playground';
+import { presets, defaultMoney, parseMoney, parseDecimalStyle, literal, differences } from './playground';
 import CurrencyEditor from './CurrencyEditor.vue';
 import CopyButton from './CopyButton.vue';
 import LocalePicker from './LocalePicker.vue';
@@ -45,13 +45,13 @@ const omitOnly = ref(false);
 const zeroFraction = ref('');
 const gender = ref<'masculine' | 'feminine' | ''>('');
 const formal = ref(false);
-const decimal = ref<ConverterOptions['decimalStyle']>('digit');
+const decimal = ref<ConverterOptions['decimalStyle']>();
 
 const row = computed(() => locales.find((item) => item.code === locale.value)!);
 const hasGender = computed(() => (mode.value === 'ordinal' ? row.value.ordinalGender : row.value.gender));
 watch(row, () => {
   if (!row.value.fractionStyle && decimal.value === 'fraction') {
-    decimal.value = 'digit';
+    decimal.value = undefined;
   }
 });
 const options = computed<ConverterOptions>(() => ({
@@ -75,7 +75,7 @@ const options = computed<ConverterOptions>(() => ({
   ...(row.value.formal && formal.value && { formal: true }),
   ...(hasGender.value && gender.value && { gender: gender.value }),
   ...(mode.value === 'words' &&
-    decimal.value !== 'digit' &&
+    decimal.value !== undefined &&
     (decimal.value !== 'fraction' || row.value.fractionStyle) && { decimalStyle: decimal.value }),
 }));
 const english = new English();
@@ -176,7 +176,7 @@ function reset() {
   money.value = defaultMoney();
   useAnd.value = zeroFraction.value = '';
   gender.value = '';
-  decimal.value = 'digit';
+  decimal.value = undefined;
 }
 const fn = computed(() => ({ words: 'toWords', currency: 'toCurrency', ordinal: 'toOrdinal' })[mode.value]);
 const custom = computed(() =>
@@ -282,10 +282,7 @@ function load(params: URLSearchParams) {
   omitOnly.value = params.get('doNotAddOnly') === 'true';
   const zero = params.get('includeZeroFractional');
   zeroFraction.value = zero === 'always' || zero === 'true' ? zero : '';
-  const style = params.get('decimalStyle');
-  if (style === 'fraction' || style === 'digit-by-digit') {
-    decimal.value = style;
-  }
+  decimal.value = parseDecimalStyle(params.get('decimalStyle'));
   const selectedGender = params.get('gender');
   if (selectedGender === 'masculine' || selectedGender === 'feminine') {
     gender.value = selectedGender;
@@ -458,7 +455,8 @@ watch([link, ready, remember], () => {
         >
         <label v-if="mode === 'words'"
           >Decimal style<select v-model="decimal" class="tw-field">
-            <option value="digit">Locale default</option>
+            <option :value="undefined">Locale default</option>
+            <option value="digit">Grouped digits</option>
             <option value="digit-by-digit">Digit by digit</option>
             <option v-if="row.fractionStyle" value="fraction">Fraction</option>
           </select></label
