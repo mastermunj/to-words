@@ -6,12 +6,12 @@ const ALWAYS = { currency: true, doNotAddOnly: true, includeZeroFractional: 'alw
 
 describe("includeZeroFractional: 'always'", () => {
   test.each([
-    [1500, 'Mille Cinq Cents Dinars Et Zéro Centimes'],
-    ['1500', 'Mille Cinq Cents Dinars Et Zéro Centimes'],
-    ['1500.00', 'Mille Cinq Cents Dinars Et Zéro Centimes'],
-    [1500.004, 'Mille Cinq Cents Dinars Et Zéro Centimes'], // rounds to 1500.00 at precision 2
-    [0, 'Zéro Dinars Et Zéro Centimes'],
-    ['0.00', 'Zéro Dinars Et Zéro Centimes'],
+    [1500, 'Mille Cinq Cents Dinars Et Zéro Centime'],
+    ['1500', 'Mille Cinq Cents Dinars Et Zéro Centime'],
+    ['1500.00', 'Mille Cinq Cents Dinars Et Zéro Centime'],
+    [1500.004, 'Mille Cinq Cents Dinars Et Zéro Centime'], // rounds to 1500.00 at precision 2
+    [0, 'Zéro Dinar Et Zéro Centime'],
+    ['0.00', 'Zéro Dinar Et Zéro Centime'],
     [1500.04, 'Mille Cinq Cents Dinars Et Quatre Centimes'],
   ] as [number | string, string][])('convert %s => %s', (input, expected) => {
     expect(tw.convert(input, ALWAYS)).toBe(expected);
@@ -20,9 +20,9 @@ describe("includeZeroFractional: 'always'", () => {
   test('true keeps legacy string-only behavior, incl. "0.00"', () => {
     expect(tw.convert(1500, { currency: true, includeZeroFractional: true })).toBe('Mille Cinq Cents Dinars');
     expect(tw.convert('1500.00', { currency: true, includeZeroFractional: true })).toBe(
-      'Mille Cinq Cents Dinars Et Zéro Centimes',
+      'Mille Cinq Cents Dinars Et Zéro Centime',
     );
-    expect(tw.convert('0.00', { currency: true, includeZeroFractional: true })).toBe('Zéro Dinars Et Zéro Centimes');
+    expect(tw.convert('0.00', { currency: true, includeZeroFractional: true })).toBe('Zéro Dinar Et Zéro Centime');
   });
 
   test("'always' is a superset of true, incl. zero", () => {
@@ -36,8 +36,8 @@ describe("includeZeroFractional: 'always'", () => {
       localeCode: 'fr-DZ',
       converterOptions: { currency: true, doNotAddOnly: true, includeZeroFractional: 'always' },
     });
-    expect(fromConstructor.convert(1500)).toBe('Mille Cinq Cents Dinars Et Zéro Centimes');
-    expect(fromConstructor.convert(0)).toBe('Zéro Dinars Et Zéro Centimes');
+    expect(fromConstructor.convert(1500)).toBe('Mille Cinq Cents Dinars Et Zéro Centime');
+    expect(fromConstructor.convert(0)).toBe('Zéro Dinar Et Zéro Centime');
   });
 
   test("'always' is suppressed by ignoreDecimal", () => {
