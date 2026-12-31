@@ -35,14 +35,19 @@ describe('Test Locale', () => {
 
 const testIntegers: [number, string][] = [
   [0, 'ଶୂନ'],
+  [100, 'ଶହେ'],
+  [101, 'ଏକ ଶହ ଏକ'],
   [137, 'ଏକ ଶହ ସଇଁତିରିଶି'],
+  [200, 'ଦୁଇ ଶହ'],
   [700, 'ସାତ ଶହ'],
+  [1100, 'ଏକ ହଜାର ଶହେ'],
   [4680, 'ଚାରି ହଜାର ଛଅ ଶହ ଅଶୀ'],
   [63892, 'ତେଷଠି ହଜାର ଆଠ ଶହ ବୟାନବେ'],
   [792581, 'ସାତ ଲକ୍ଷ ବୟାନବେ ହଜାର ପାଞ୍ଚ ଶହ ଏକାଅଶୀ'],
   [2741034, 'ସତେଇଶି ଲକ୍ଷ ଏକଚାଳିଶି ହଜାର ଚଉତିରିଶି'],
   [86429753, 'ଆଠ କୋଟି ଚଉଷଠି ଲକ୍ଷ ଅଣତିରିଶି ହଜାର ସାତ ଶହ ତେପନ'],
   [975310864, 'ସତାନବେ କୋଟି ତେପନ ଲକ୍ଷ ଦଶ ହଜାର ଆଠ ଶହ ଚଉଷଠି'],
+  [1000000000, 'ଶହେ କୋଟି'],
 ];
 
 describe('Test Integers with options = {}', () => {
@@ -151,6 +156,7 @@ describe('Test Floats with options = {}', () => {
 
 const testFloatsWithCurrency: [number, string][] = [
   [0.0, 'ଶୂନ ଟଙ୍କା'],
+  [0.01, 'ଶୂନ ଟଙ୍କା ଏବଂ ଏକ ପଇସା'],
   [0.04, 'ଶୂନ ଟଙ୍କା ଏବଂ ଚାରି ପଇସା'],
   [0.0468, 'ଶୂନ ଟଙ୍କା ଏବଂ ପାଞ୍ଚ ପଇସା'],
   [0.4, 'ଶୂନ ଟଙ୍କା ଏବଂ ଚାଳିଶ ପଇସା'],
@@ -161,7 +167,14 @@ const testFloatsWithCurrency: [number, string][] = [
   [37.068, 'ସଇଁତିରିଶି ଟଙ୍କା ଏବଂ ସାତ ପଇସା'],
   [37.68, 'ସଇଁତିରିଶି ଟଙ୍କା ଏବଂ ଅଠଷଠି ପଇସା'],
   [37.683, 'ସଇଁତିରିଶି ଟଙ୍କା ଏବଂ ଅଠଷଠି ପଇସା'],
+  [100.01, 'ଶହେ ଟଙ୍କା ଏବଂ ଏକ ପଇସା'],
+  [1100.5, 'ଏକ ହଜାର ଶହେ ଟଙ୍କା ଏବଂ ପଚାଶ ପଇସା'],
 ];
+
+test('uses the exact hundred word when rounding paise carries into rupees', () => {
+  expect(localeToCurrency('99.995')).toBe('ଶହେ ଟଙ୍କା');
+  expect(localeToCurrency('99.995', { ignoreDecimal: true })).toBe('ଅନେଶତ ଟଙ୍କା');
+});
 
 describe('Test Floats with options = { currency: true }', () => {
   test.each(testFloatsWithCurrency)('convert %d => %s', (input, expected) => {
@@ -259,19 +272,32 @@ const testOrdinals: [number, string][] = [
   [90, 'ନବେତମ'],
   [99, 'ଅନେଶତତମ'],
   [100, 'ଶତତମ'],
-  [101, 'ଏକ ଶହ ପ୍ରଥମ'],
+  [101, 'ଏକ ଶହ ଏକତମ'],
+  [102, 'ଏକ ଶହ ଦୁଇତମ'],
+  [103, 'ଏକ ଶହ ତିନିତମ'],
+  [104, 'ଏକ ଶହ ଚାରିତମ'],
+  [105, 'ଏକ ଶହ ପାଞ୍ଚତମ'],
+  [106, 'ଏକ ଶହ ଛଅତମ'],
+  [107, 'ଏକ ଶହ ସାତତମ'],
+  [108, 'ଏକ ଶହ ଆଠତମ'],
+  [109, 'ଏକ ଶହ ନଅତମ'],
+  [110, 'ଏକ ଶହ ଦଶତମ'],
   [111, 'ଏକ ଶହ ଏଗାରତମ'],
   [123, 'ଏକ ଶହ ତେଇଶିତମ'],
   [200, 'ଦୁଇ ଶତତମ'],
+  [201, 'ଦୁଇ ଶହ ଏକତମ'],
   [500, 'ପାଞ୍ଚ ଶତତମ'],
   [1000, 'ଏକ ସହସ୍ରତମ'],
-  [1001, 'ଏକ ହଜାର ପ୍ରଥମ'],
+  [1001, 'ଏକ ହଜାର ଏକତମ'],
+  [1100, 'ଏକ ହଜାର ଶତତମ'],
   [1234, 'ଏକ ହଜାର ଦୁଇ ଶହ ଚଉତିରିଶିତମ'],
   [10000, 'ଦଶ ସହସ୍ରତମ'],
   [100000, 'ଏକ ଲକ୍ଷତମ'],
-  [100001, 'ଏକ ଲକ୍ଷ ପ୍ରଥମ'],
+  [100001, 'ଏକ ଲକ୍ଷ ଏକତମ'],
   [1000000, 'ଦଶ ଲକ୍ଷତମ'],
   [10000000, 'ଏକ କୋଟିତମ'],
+  [10000010, 'ଏକ କୋଟି ଦଶତମ'],
+  [1000000000, 'ଶହେ କୋଟିତମ'],
 ];
 
 describe('Test Ordinals', () => {
@@ -292,7 +318,7 @@ describe('Test Ordinal Error Cases', () => {
 
 const testPowersOfTen: [number, string][] = [
   [10, 'ଦଶ'],
-  [100, 'ଶହ'],
+  [100, 'ଶହେ'],
   [1000, 'ଏକ ହଜାର'],
   [10000, 'ଦଶ ହଜାର'],
   [100000, 'ଏକ ଲକ୍ଷ'],
@@ -309,7 +335,7 @@ describe('Test Powers of Ten', () => {
 const testBigInts: [bigint, string][] = [
   [0n, 'ଶୂନ'],
   [1n, 'ଏକ'],
-  [100n, 'ଶହ'],
+  [100n, 'ଶହେ'],
   [1000n, 'ଏକ ହଜାର'],
 ];
 
@@ -321,7 +347,7 @@ describe('Test BigInt', () => {
 
 const testNegativeBigInts: [bigint, string][] = [
   [-1n, 'ଋଣ ଏକ'],
-  [-100n, 'ଋଣ ଶହ'],
+  [-100n, 'ଋଣ ଶହେ'],
   [-1000n, 'ଋଣ ଏକ ହଜାର'],
 ];
 
@@ -334,8 +360,8 @@ describe('Test Negative BigInt', () => {
 const testStringInputs: [string, string][] = [
   ['0', 'ଶୂନ'],
   ['1', 'ଏକ'],
-  ['100', 'ଶହ'],
-  ['-100', 'ଋଣ ଶହ'],
+  ['100', 'ଶହେ'],
+  ['-100', 'ଋଣ ଶହେ'],
 ];
 
 describe('Test String Input', () => {
@@ -424,12 +450,17 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
     expect(toWords.convert(input as number, { decimalStyle: 'fraction' })).toBe(expected);
   });
 
-  test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
+  test('uses the exact hundred word in grouped decimals and fractions', () => {
+    expect(toWords.convert('1.100')).toBe('ଏକ ଦଶମିକ ଶହେ');
+    expect(toWords.convert('1.100', { decimalStyle: 'fraction' })).toBe('ଏକ ଏବଂ ଶହେ ସହସ୍ରାଂଶ');
+  });
+
+  test('falls back to the default grouped reading for an unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe('ଏକ ଦଶମିକ ବାର ଲକ୍ଷ ଚଉତିରିଶି ହଜାର ପାଞ୍ଚ ଶହ ସତଷଠି');
     expect(toWords.convert(1.1234567)).toBe('ଏକ ଦଶମିକ ବାର ଲକ୍ଷ ଚଉତିରିଶି ହଜାର ପାଞ୍ଚ ଶହ ସତଷଠି');
   });
 
-  test('digit-by-digit style works without decimalStyle option', () => {
+  test('reads leading fractional zeros individually by default', () => {
     expect(toWords.convert(1.5)).toBe('ଏକ ଦଶମିକ ପାଞ୍ଚ');
     expect(toWords.convert(0.05)).toBe('ଶୂନ ଦଶମିକ ଶୂନ ପାଞ୍ଚ');
   });
@@ -437,6 +468,11 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
 
 describe('Output style options', () => {
   const styled = new ToWords({ localeCode });
+  test('reads 2.35 as separate digits only when requested', () => {
+    expect(styled.convert(2.35)).toBe('ଦୁଇ ଦଶମିକ ପଞ୍ଚତିରିଶି');
+    expect(styled.convert(2.35, { decimalStyle: 'digit-by-digit' })).toBe('ଦୁଇ ଦଶମିକ ତିନି ପାଞ୍ଚ');
+  });
+
   // hyphenate applies to English only, so the output is unchanged.
   // This script has no capital letters, so every casing leaves the output unchanged.
   const cases: [string, () => string, string][] = [
