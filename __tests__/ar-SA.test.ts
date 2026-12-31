@@ -643,3 +643,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة ريال وريال واحد'],
+    ['102', 'مائة ريال وريالان'],
+    ['103', 'مائة وثلاثة ريالات'],
+    ['2001', 'ألفا ريال وريال واحد'],
+    ['101000', 'مائة ألف وألف ريال'],
+    ['102000', 'مائة ألف وألفا ريال'],
+    ['1002000', 'مليون وألفا ريال'],
+    ['102.02', 'مائة ريال وريالان وهللتان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});

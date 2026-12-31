@@ -338,3 +338,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة جنيه مصري وجنيه مصري واحد'],
+    ['102', 'مائة جنيه مصري وجنيهان مصريان'],
+    ['103', 'مائة وثلاثة جنيهات مصرية'],
+    ['2001', 'ألفا جنيه مصري وجنيه مصري واحد'],
+    ['101000', 'مائة ألف وألف جنيه مصري'],
+    ['102000', 'مائة ألف وألفا جنيه مصري'],
+    ['1002000', 'مليون وألفا جنيه مصري'],
+    ['102.02', 'مائة جنيه مصري وجنيهان مصريان وقرشان'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});

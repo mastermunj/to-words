@@ -336,3 +336,20 @@ describe('Output style options', () => {
     expect(run()).toBe(expected);
   });
 });
+
+describe('Amounts ending in one or two name the unit for it', () => {
+  const amounts: [string, string][] = [
+    ['101', 'مائة دينار عراقي ودينار عراقي واحد'],
+    ['102', 'مائة دينار عراقي وديناران عراقيان'],
+    ['103', 'مائة وثلاثة دنانير عراقية'],
+    ['2001', 'ألفا دينار عراقي ودينار عراقي واحد'],
+    ['101000', 'مائة ألف وألف دينار عراقي'],
+    ['102000', 'مائة ألف وألفا دينار عراقي'],
+    ['1002000', 'مليون وألفا دينار عراقي'],
+    ['102.02', 'مائة دينار عراقي وديناران عراقيان وعشرون فلسًا'],
+  ];
+
+  test.each(amounts)('convert %s => %s', (input, expected) => {
+    expect(toWords.convert(input, { currency: true, doNotAddOnly: true })).toBe(expected);
+  });
+});
