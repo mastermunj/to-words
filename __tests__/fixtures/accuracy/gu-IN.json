@@ -1,0 +1,137 @@
+{
+  "locale": "gu-IN",
+  "sources": {
+    "balbharati": {
+      "title": "Balbharati, Gujarati mathematics, Standard 1, PDF p. 67",
+      "url": "https://ebooks.ebalbharati.in/pdfs/105050004.pdf#page=67",
+      "accessed": "2026-12-31"
+    },
+    "gujarat-maths-2": {
+      "title": "Samagra Shiksha Gujarat, Standard 2 mathematics workbook, PDF p. 116",
+      "url": "https://samagrashiksha.ssagujarat.org/document/ABL_Work_Book_Maths_Std_2.pdf#page=116",
+      "accessed": "2026-12-31"
+    },
+    "padmapuran": {
+      "title": "Padmapuran, Gujarati edition, table of contents, PDF p. 19",
+      "url": "https://www.atmadharma.com/shastras/padmapuran_guj_txt.pdf#page=19",
+      "accessed": "2026-12-31"
+    },
+    "taylor": {
+      "title": "G. P. Taylor, The Student’s Gujarati Grammar, §42, p. 39",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fa/The_student%27s_Gujaratii_grammar%3B_with_exercises_and_vocabulary_%28IA_studentsgujarati00tayl%29.pdf#page=73",
+      "accessed": "2026-12-31"
+    },
+    "gujarat-maths-5": {
+      "title": "Samagra Shiksha Gujarat, Standard 5 mathematics, chapter 10, PDF p. 6 (એક પૈસો and 99 પૈસા)",
+      "url": "https://samagrashiksha.ssagujarat.org/E_Content/std5/maths/10/story_content/external_files/Chap%2010.pdf#page=6",
+      "accessed": "2026-12-31"
+    }
+  },
+  "cases": [
+    {
+      "id": "cardinal-69",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "69",
+      "expected": "ઓગણોસિત્તેર",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "balbharati"
+      ]
+    },
+    {
+      "id": "cardinal-85",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "85",
+      "expected": "પંચ્યાસી",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "gujarat-maths-2"
+      ]
+    },
+    {
+      "id": "cardinal-99",
+      "capability": "cardinal",
+      "form": "cardinal",
+      "input": "99",
+      "expected": "નવ્વાણું",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "gujarat-maths-2"
+      ]
+    },
+    {
+      "id": "ordinal-91",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "91",
+      "expected": "એકાણુંમું",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "padmapuran"
+      ]
+    },
+    {
+      "id": "ordinal-100",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "100",
+      "expected": "સોમું",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "padmapuran"
+      ]
+    },
+    {
+      "id": "ordinal-101",
+      "capability": "ordinal",
+      "form": "ordinal",
+      "input": "101",
+      "expected": "એક સો પહેલું",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "taylor"
+      ]
+    },
+    {
+      "id": "currency-0.01",
+      "capability": "currency",
+      "form": "currency",
+      "input": "0.01",
+      "options": {
+        "ignoreZeroCurrency": true,
+        "doNotAddOnly": true
+      },
+      "expected": "એક પૈસો",
+      "status": "verified",
+      "attested": true,
+      "sources": [
+        "gujarat-maths-5"
+      ]
+    },
+    {
+      "id": "currency-0.99",
+      "capability": "currency",
+      "form": "currency",
+      "input": "0.99",
+      "options": {
+        "ignoreZeroCurrency": true,
+        "doNotAddOnly": true
+      },
+      "expected": "નવ્વાણું પૈસા",
+      "status": "verified",
+      "attested": false,
+      "sources": [
+        "gujarat-maths-5",
+        "gujarat-maths-2"
+      ]
+    }
+  ]
+}
