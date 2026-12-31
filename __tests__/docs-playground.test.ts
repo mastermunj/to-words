@@ -1,5 +1,12 @@
 import { describe, expect, test } from 'vitest';
-import { defaultMoney, differences, literal, parseMoney, presets } from '../docs/.vitepress/components/playground';
+import {
+  defaultMoney,
+  differences,
+  literal,
+  parseMoney,
+  parseDecimalStyle,
+  presets,
+} from '../docs/.vitepress/components/playground';
 import options from '../docs/.vitepress/data/options.data';
 import { SUPPORTED_LOCALES } from '../src/locale-manifest';
 
@@ -49,4 +56,12 @@ describe('interactive documentation', () => {
     expect(parts.map((part) => part.text).join('')).toEqual(text);
     expect(parts.filter((part) => part.changed).map((part) => part.text)).toEqual(['Pound', 'Penny']);
   });
+});
+
+test('playground links distinguish grouped digits from the locale default', () => {
+  expect(parseDecimalStyle(null)).toBeUndefined();
+  expect(parseDecimalStyle('unknown')).toBeUndefined();
+  for (const style of ['digit', 'digit-by-digit', 'fraction']) {
+    expect(parseDecimalStyle(style)).toBe(style);
+  }
 });
