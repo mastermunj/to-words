@@ -1669,7 +1669,7 @@ export class ToWordsCore {
         wordsWithDecimal.push(currencyOptions.fractionalUnit.numberSpecificForms[0]);
       } else {
         const zeroWords = this.convertInternal(0n, false, undefined, locale, gender);
-        const unit = currencyOptions.fractionalUnit.plural;
+        const unit = this.selectFractionalUnitName(currencyOptions.fractionalUnit, BIGINT_0, localeConfig);
         wordsWithDecimal.push(
           ...(localeConfig.currencyUnitFirst ? [unit, ...zeroWords] : [...this.link(zeroWords, localeConfig), unit]),
         );

@@ -15,7 +15,9 @@ export default class Locale implements LocaleInterface {
       plural: 'Reais',
       singular: 'Real',
       symbol: 'R$',
+      numberSpecificForms: { 0: 'Zero Real' },
       fractionalUnit: {
+        numberSpecificForms: { 0: 'Zero Centavo' },
         name: 'Centavo',
         singular: 'Centavo',
         plural: 'Centavos',

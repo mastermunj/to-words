@@ -44,3 +44,41 @@ describe("includeZeroFractional: 'always'", () => {
     expect(tw.convert(1500, { ...ALWAYS, ignoreDecimal: true })).toBe('Mille Cinq Cents Dinars');
   });
 });
+
+describe('fractional unit agreement at zero', () => {
+  const br = new ToWords({ localeCode: 'pt-BR' });
+  const lb = new ToWords({ localeCode: 'ar-LB' });
+  const currencyOptions = {
+    name: 'Real',
+    singular: 'Real',
+    plural: 'Reais',
+    symbol: 'R$',
+    fractionalUnit: {
+      name: 'Centavo',
+      singular: 'Centavo',
+      plural: 'Centavos',
+      symbol: '',
+      pluralForms: { zero: 'Centavo' },
+    },
+  };
+
+  test('uses the custom zero form for explicit and rounded zero fractions', () => {
+    expect(br.convert('2.00', { currency: true, includeZeroFractional: true, currencyOptions })).toBe(
+      'Dois Reais E Zero Centavo',
+    );
+    expect(br.convert(1.999, { ...ALWAYS, currencyOptions })).toBe('Dois Reais E Zero Centavo');
+    expect(br.convert(2.02, { ...ALWAYS, currencyOptions })).toBe('Dois Reais E Dois Centavos');
+  });
+
+  test('a complete number-specific phrase takes precedence over the zero noun', () => {
+    const fractionalUnit = { ...currencyOptions.fractionalUnit, numberSpecificForms: { 0: 'Nenhum Centavo' } };
+    expect(br.convert(2, { ...ALWAYS, currencyOptions: { ...currencyOptions, fractionalUnit } })).toBe(
+      'Dois Reais E Nenhum Centavo',
+    );
+  });
+
+  test('Lebanese Arabic falls back from zero to other and keeps the plural for three', () => {
+    expect(lb.convert(0, ALWAYS)).toBe('صفر ليرة وصفر قرش');
+    expect(lb.convert(0.03, ALWAYS)).toBe('صفر ليرة وثلاثة قروش');
+  });
+});
