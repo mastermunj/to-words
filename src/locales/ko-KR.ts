@@ -30,6 +30,8 @@ export default class Locale implements LocaleInterface {
     // 일 is not spoken before 십, 백, 천, 만 (백십, 천, 만; CLDR ko), but is before 억 (일억).
     ignoreOneForWords: ['십', '백', '천', '만'],
     trim: true,
+    // Decimal digits are read one by one (CLDR ko: 3.14 → 삼점일사).
+    defaultDecimalStyle: 'digit-by-digit',
     ordinalExactWordsMapping: [
       // CLDR ko (spellout-ordinal-sinokorean-count): native numerals below 50 (열한 번째, 스물한 번째).
       { number: 49, value: '마흔아홉번째' },
