@@ -40,6 +40,17 @@ tw.convert(1234, { currency: true }); // "천이백삼십사원"
 | 10^8  | 억        |
 | 10^12 | 조        |
 
+## Decimal Numbers
+
+Korean reads each digit after the decimal point separately by default. Use `decimalStyle: 'digit'` for grouped reading.
+
+```js
+import { toWords } from 'to-words/ko-KR';
+
+toWords(3.14); // "삼점일사"
+toWords(3.14, { decimalStyle: 'digit' }); // "삼점십사"
+```
+
 ## Related
 
 - [Chinese](/locales/chinese)

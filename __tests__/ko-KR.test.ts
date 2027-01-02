@@ -132,13 +132,13 @@ const testFloats: [number, string][] = [
   [0.04, '영점영사'],
   [0.0468, '영점영사육팔'],
   [0.4, '영점사'],
-  [0.63, '영점육십삼'],
-  [0.973, '영점구백칠십삼'],
-  [0.999, '영점구백구십구'],
+  [0.63, '영점육삼'],
+  [0.973, '영점구칠삼'],
+  [0.999, '영점구구구'],
   [37.06, '삼십칠점영육'],
   [37.068, '삼십칠점영육팔'],
-  [37.68, '삼십칠점육십팔'],
-  [37.683, '삼십칠점육백팔십삼'],
+  [37.68, '삼십칠점육팔'],
+  [37.683, '삼십칠점육팔삼'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
@@ -489,8 +489,8 @@ describe('Output style options', () => {
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),
       '스물한번째',
     ],
-    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), '일점이십오'],
-    ["decimalStyle 'digit-by-digit'", () => styled.convert(1.25, { decimalStyle: 'digit-by-digit' }), '일점이오'],
+    ["decimalStyle 'digit'", () => styled.convert(1.25, { decimalStyle: 'digit' }), '일점이십오'],
+    ["decimalStyle 'digit-by-digit' (default)", () => styled.convert(1.25), '일점이오'],
   ];
 
   test.each(cases)('%s', (_name, run, expected) => {
