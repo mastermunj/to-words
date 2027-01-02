@@ -107,12 +107,12 @@ const testFloats: [number, string][] = [
   [0.0, 'ศูนย์'],
   [0.4, 'ศูนย์จุดสี่'],
   [0.04, 'ศูนย์จุดศูนย์สี่'],
-  [0.63, 'ศูนย์จุดหกสิบสาม'],
-  [0.973, 'ศูนย์จุดเก้าร้อยเจ็ดสิบสาม'],
-  [0.999, 'ศูนย์จุดเก้าร้อยเก้าสิบเก้า'],
+  [0.63, 'ศูนย์จุดหกสาม'],
+  [0.973, 'ศูนย์จุดเก้าเจ็ดสาม'],
+  [0.999, 'ศูนย์จุดเก้าเก้าเก้า'],
   [37.06, 'สามสิบเจ็ดจุดศูนย์หก'],
-  [37.68, 'สามสิบเจ็ดจุดหกสิบแปด'],
-  [37.683, 'สามสิบเจ็ดจุดหกร้อยแปดสิบสาม'],
+  [37.68, 'สามสิบเจ็ดจุดหกแปด'],
+  [37.683, 'สามสิบเจ็ดจุดหกแปดสาม'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
@@ -440,6 +440,24 @@ describe('Functional helpers (locale-level)', () => {
   });
 });
 
+describe('Decimal pronunciation', () => {
+  test.each([
+    [25.75, 'ยี่สิบห้าจุดเจ็ดห้า'],
+    [-3.101, 'ลบสามจุดหนึ่งศูนย์หนึ่ง'],
+    ['2.50', 'สองจุดห้าศูนย์'],
+  ] as [number | string, string][])('reads each decimal digit in %s', (input, expected) => {
+    expect(toWords.convert(input)).toBe(expected);
+  });
+
+  test('falls back to individual digits without a denominator', () => {
+    expect(toWords.convert(3.14, { decimalStyle: 'fraction' })).toBe('สามจุดหนึ่งสี่');
+  });
+
+  test('keeps the currency subunit grouped', () => {
+    expect(toWords.convert(3.14, { currency: true })).toBe('สามบาทสิบสี่สตางค์');
+  });
+});
+
 describe('Output style options', () => {
   const styled = new ToWords({ localeCode });
   // hyphenate applies to English only, so the output is unchanged.
@@ -462,7 +480,7 @@ describe('Output style options', () => {
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),
       'ที่ยี่สิบเอ็ด',
     ],
-    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), 'หนึ่งจุดยี่สิบห้า'],
+    ["decimalStyle 'digit'", () => styled.convert(1.25, { decimalStyle: 'digit' }), 'หนึ่งจุดยี่สิบห้า'],
     ["decimalStyle 'digit-by-digit'", () => styled.convert(1.25, { decimalStyle: 'digit-by-digit' }), 'หนึ่งจุดสองห้า'],
   ];
 

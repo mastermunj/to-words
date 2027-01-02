@@ -28,6 +28,8 @@ export default class Locale implements LocaleInterface {
       only: 'Saja',
       point: 'Koma',
     },
+    // Sukayati, Pembelajaran Operasi Penjumlahan Pecahan di SD (0,25 → nol koma dua lima).
+    defaultDecimalStyle: 'digit-by-digit',
     numberWordsMapping: [
       { number: 1000000000000000, value: 'Kuadriliun' },
       { number: 1000000000000, value: 'Triliun' },

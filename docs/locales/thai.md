@@ -34,6 +34,17 @@ tw.convert(1000000);
 
 Thai uses native grouping words such as `หมื่น`, `แสน`, and `ล้าน`, which is why a locale-aware library is more reliable than generic English-first number formatters.
 
+## Decimal Numbers
+
+`th-TH` reads each digit after the decimal point separately by default. Use `decimalStyle: 'digit'` to group the digits. Thai has no fraction denominators, so `'fraction'` also reads individual digits.
+
+```js
+import { toWords } from 'to-words/th-TH';
+
+toWords(3.14); // "สามจุดหนึ่งสี่"
+toWords(3.14, { decimalStyle: 'digit' }); // "สามจุดสิบสี่"
+```
+
 ## Currency - Baht / Satang
 
 ```js
