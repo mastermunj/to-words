@@ -51,6 +51,14 @@ function isIntegerLiteral(input: string): boolean {
   return !/[.eE]/.test(input) || /^0x/i.test(input);
 }
 
+/** The part of a number below 1000 that is said first: 345 → 300, 45 → 40, 19 → 19. */
+function leadingPart(value: bigint): bigint {
+  if (value >= BIGINT_100) {
+    return value - (value % BIGINT_100);
+  }
+  return value > 20n ? value - (value % BIGINT_10) : value;
+}
+
 /**
  * True when the number is one additive component: a unit, a teen, a round ten or a round hundred,
  * optionally times one power of 1000 with nothing below it (100, 20, 15, 100 000, 2 000 000).
@@ -983,7 +991,8 @@ export class ToWordsCore {
         .map(BigInt)
         .sort((left, right) => Number(right - left));
       for (const key of keys) {
-        if (key <= rest) {
+        // Without a stem for 20, 25 has to fall back and not be summed up from 10, 9 and 6.
+        if (key === rest || key === leadingPart(rest)) {
           // A hundreds component followed by more of the group may take its own stem
           // (uk 530 000 → П'ятсоттридцятитисячний, Український правопис 2019 §38); a component
           // after more of the group may too (sk 2000. → Dvojtisíci, but 22 000. → Dvadsaťdvatisíci).
