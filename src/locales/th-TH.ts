@@ -33,6 +33,8 @@ export default class Locale implements LocaleInterface {
     // ถ้วน ("exactly") closes a whole-baht amount only; with satang the amount ends on สตางค์
     // (Excel BAHTTEXT: หนึ่งพันสองร้อยห้าบาทห้าสิบสตางค์).
     onlyWhenWhole: true,
+    // DLTV, lesson K21101, decimals and place value (25.75 → ยี่สิบห้าจุดเจ็ดห้า).
+    defaultDecimalStyle: 'digit-by-digit',
     numberWordsMapping: [
       { number: 1000000000000, value: 'ล้านล้าน' },
       { number: 1000000, value: 'ล้าน' },

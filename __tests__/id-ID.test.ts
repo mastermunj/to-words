@@ -178,13 +178,13 @@ const testFloats: [number, string][] = [
   [0.04, 'Nol Koma Nol Empat'],
   [0.0468, 'Nol Koma Nol Empat Enam Delapan'],
   [0.4, 'Nol Koma Empat'],
-  [0.63, 'Nol Koma Enam Puluh Tiga'],
-  [0.973, 'Nol Koma Sembilan Ratus Tujuh Puluh Tiga'],
-  [0.999, 'Nol Koma Sembilan Ratus Sembilan Puluh Sembilan'],
+  [0.63, 'Nol Koma Enam Tiga'],
+  [0.973, 'Nol Koma Sembilan Tujuh Tiga'],
+  [0.999, 'Nol Koma Sembilan Sembilan Sembilan'],
   [37.06, 'Tiga Puluh Tujuh Koma Nol Enam'],
   [37.068, 'Tiga Puluh Tujuh Koma Nol Enam Delapan'],
-  [37.68, 'Tiga Puluh Tujuh Koma Enam Puluh Delapan'],
-  [37.683, 'Tiga Puluh Tujuh Koma Enam Ratus Delapan Puluh Tiga'],
+  [37.68, 'Tiga Puluh Tujuh Koma Enam Delapan'],
+  [37.683, 'Tiga Puluh Tujuh Koma Enam Delapan Tiga'],
 ];
 
 describe('Test with options = { currency: true, includeZeroFractional: true }', () => {
@@ -552,16 +552,32 @@ describe("Test Floats with options = { decimalStyle: 'fraction' }", () => {
 
   test('falls back to digit-by-digit for unmapped decimal length (7 places)', () => {
     expect(toWords.convert(1.1234567, { decimalStyle: 'fraction' })).toBe(
-      'Satu Koma Satu Juta Dua Ratus Tiga Puluh Empat Ribu Lima Ratus Enam Puluh Tujuh',
+      'Satu Koma Satu Dua Tiga Empat Lima Enam Tujuh',
     );
-    expect(toWords.convert(1.1234567)).toBe(
-      'Satu Koma Satu Juta Dua Ratus Tiga Puluh Empat Ribu Lima Ratus Enam Puluh Tujuh',
-    );
+    expect(toWords.convert(1.1234567)).toBe('Satu Koma Satu Dua Tiga Empat Lima Enam Tujuh');
   });
 
   test('digit-by-digit style works without decimalStyle option', () => {
     expect(toWords.convert(1.5)).toBe('Satu Koma Lima');
     expect(toWords.convert(0.05)).toBe('Nol Koma Nol Lima');
+  });
+});
+
+describe('Decimal pronunciation', () => {
+  test.each([
+    [0.375, 'Nol Koma Tiga Tujuh Lima'],
+    [-3.101, 'Minus Tiga Koma Satu Nol Satu'],
+    ['2.50', 'Dua Koma Lima Nol'],
+  ] as [number | string, string][])('reads each decimal digit in %s', (input, expected) => {
+    expect(toWords.convert(input)).toBe(expected);
+  });
+
+  test('keeps the numerator grouped for mapped fractions', () => {
+    expect(toWords.convert(3.14, { decimalStyle: 'fraction' })).toBe('Tiga Dan Empat Belas Perseratus');
+  });
+
+  test('keeps the currency subunit grouped', () => {
+    expect(toWords.convert(3.14, { currency: true })).toBe('Tiga Rupiah Dan Empat Belas Sen Saja');
   });
 });
 
@@ -602,7 +618,7 @@ describe('Output style options', () => {
       () => styled.toOrdinal(21, { casing: 'lower', hyphenate: true }),
       'kedua puluh satu',
     ],
-    ["decimalStyle 'digit' (default)", () => styled.convert(1.25), 'Satu Koma Dua Puluh Lima'],
+    ["decimalStyle 'digit'", () => styled.convert(1.25, { decimalStyle: 'digit' }), 'Satu Koma Dua Puluh Lima'],
     [
       "decimalStyle 'digit-by-digit'",
       () => styled.convert(1.25, { decimalStyle: 'digit-by-digit' }),

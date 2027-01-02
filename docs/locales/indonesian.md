@@ -36,6 +36,18 @@ jv.convert(1000000);
 
 `id-ID` is the safest default when your UI copy is in Indonesian. `jv-ID` is useful for region-specific experiences where Javanese phrasing matters.
 
+## Decimal Numbers
+
+`id-ID` reads each digit after the decimal point separately by default. Use `decimalStyle: 'digit'` to group the digits. Use `'fraction'` for denominators up to six decimal places. Longer fractions fall back to individual digits.
+
+```js
+import { toWords } from 'to-words/id-ID';
+
+toWords(3.14); // "Tiga Koma Satu Empat"
+toWords(3.14, { decimalStyle: 'digit' }); // "Tiga Koma Empat Belas"
+toWords(3.14, { decimalStyle: 'fraction' }); // "Tiga Dan Empat Belas Perseratus"
+```
+
 ## Currency - Rupiah / Sen
 
 ```js
