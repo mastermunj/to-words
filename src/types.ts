@@ -264,7 +264,8 @@ export type LocaleConfig = {
   /**
    * Combining stems by number (below 1000) for ordinals that end in a round scale group: the
    * group fuses with the scale's ordinal word (ru { 25 → 'двадцати' + 'пяти' }: 25 000 →
-   * Двадцатипятитысячный). Stems are joined greedily from the largest key down.
+   * Двадцатипятитысячный). Stems are joined as hundreds, tens and unit; 11 to 19 need
+   * their own key. If a stem is missing, the multiplier stays cardinal.
    * With `ordinalComposition: 'every-component'`, only a multiplier that is itself a key fuses
    * (cs 2000 → Dvoutisící, 100 000 → Stotisící); other multipliers stay cardinal.
    */
