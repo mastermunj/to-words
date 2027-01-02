@@ -2,6 +2,23 @@
 
 All notable changes to this project are documented here. Releases and this changelog are managed by [Release Please](https://github.com/googleapis/release-please).
 
+## [7.8.0](https://github.com/mastermunj/to-words/compare/v7.7.6...v7.8.0) (2027-01-02)
+
+
+### Features
+
+* **locales:** add en-DZ (English Algeria) locale ([#2641](https://github.com/mastermunj/to-words/issues/2641)) ([dc3a2c0](https://github.com/mastermunj/to-words/commit/dc3a2c03903e4a3f4b25068829b36ab00d3b111e))
+
+
+### Bug Fixes
+
+* **currency:** honor zero forms for fractional units and Brazilian reais ([#2646](https://github.com/mastermunj/to-words/issues/2646)) ([1b231d1](https://github.com/mastermunj/to-words/commit/1b231d1662c5be98ee61d734b50b051bde76e3f5))
+* **fr:** use singular currency denominations for zero ([#2645](https://github.com/mastermunj/to-words/issues/2645)) ([0cbb721](https://github.com/mastermunj/to-words/commit/0cbb721eaab512269e84503090c02d725f5acc52))
+* **ko-KR:** read decimal digits one by one ([#2648](https://github.com/mastermunj/to-words/issues/2648)) ([4cd97c5](https://github.com/mastermunj/to-words/commit/4cd97c57660a89e172c2cc1845845c305ef58d9f))
+* **locales:** Algerian dinar wording for one, two and zero ([#2642](https://github.com/mastermunj/to-words/issues/2642)) ([e654af1](https://github.com/mastermunj/to-words/commit/e654af19d604afc7c71e1d038cc1b92e356afed8))
+* **locales:** Arabic amounts ending in one or two ([#2643](https://github.com/mastermunj/to-words/issues/2643)) ([dc4402b](https://github.com/mastermunj/to-words/commit/dc4402bef978263e03caeed93c653a8cb565084e))
+* **locales:** read Thai and Indonesian decimal digits individually ([#2649](https://github.com/mastermunj/to-words/issues/2649)) ([b82f4d7](https://github.com/mastermunj/to-words/commit/b82f4d797bd083cf6f497cedc4c5d23d21205484))
+
 ## [7.7.6](https://github.com/mastermunj/to-words/compare/v7.7.5...v7.7.6) (2026-12-31)
 
 
